@@ -389,9 +389,9 @@ function buildCaso(t, x){
 function buildLeer(t, x, m){
   const p = document.getElementById('p-leer');
   const head = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Leé en tu epub'), h('h2', {}, m.modo === 'completo' ? 'Texto completo' : 'Solo estas partes'),
-    h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque),
+    h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque + (m.esencial ? ' Tenés una versión recortada en epub con solo estas partes.' : '')),
     m.nota ? h('div', {class:'warn'}, m.nota) : null,
-    h('div', {class:'links'}, link(driveFile(m.epub), 'Abrir epub en Drive ↗', 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')),
+    h('div', {class:'links'}, m.esencial ? link(driveFile(m.esencial), 'Abrir epub esencial ↗', 'btn') : null, link(driveFile(m.epub), m.esencial ? 'Epub completo ↗' : 'Abrir epub en Drive ↗', m.esencial ? 'btn sec' : 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')),
     h('p', {class:'lead'}, 'Abrí cada sección y marcala cuando la termines. La sección te dice cómo empieza en el epub, qué argumenta el autor y qué es dato u opinión.'));
   p.append(head);
   t.secciones.forEach((s, i) => {

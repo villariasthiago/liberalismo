@@ -4,6 +4,7 @@ window.LIB = {
   folders: {
     root:  { name: 'Carpeta Liberalismo (todo)', id: '1RQhUH7Z1TXQa-ziryEmcKZBjX7gkzEPt', sub: 'La carpeta madre, con epub y pdf' },
     epub:  { name: 'Carpeta EPUB (para la tablet)', id: '1YTNTwzhUwdv7zCYQlAvJ3kn4P5Hgi86J', sub: '13 libros en epub' },
+    esencial: { name: 'Carpeta Esenciales (epubs recortados)', id: '1ZMkW8TFQeyeDpP9EpcrEQJPTu6VYnKmh', sub: '3 epubs con solo lo necesario: Bastiat, Hazlitt y Ravier' },
     pdf:   { name: 'Carpeta PDF', id: '1RMrC-I3cUx8aPPnlaPVEEFgflQYnqDdH', sub: '11 PDF originales' }
   },
   corrientes: [
@@ -22,7 +23,7 @@ window.LIB = {
       corriente:'Liberalismo clásico', area:'Estado e instituciones',
       epub:'1IbeykZI4ioFEVx_jrkZttmeeOANo1YkJ', pdf:'1HdiaTlrU6VCdjw1VHZYgiQg6ow9kmsrb',
       porque:'Breve, con ironía, y pega de lleno con presupuesto y deuda.' },
-    { id:'seve',     n:3, title:'Lo que se ve y lo que no se ve', author:'Frédéric Bastiat', year:1850, nivel:1, modo:'partes',
+    { id:'seve', esencial:'1Qm9ByheQAL2hHr4KFJf4ICxPiU2FWVEg',     n:3, title:'Lo que se ve y lo que no se ve', author:'Frédéric Bastiat', year:1850, nivel:1, modo:'partes',
       partes:'Capítulos I (El cristal roto), II (El despido), III (Los impuestos), V (Obras públicas), IX (El crédito) y XII (Derecho al trabajo).', mins:35,
       corriente:'Liberalismo clásico', area:'Estado e instituciones',
       epub:'1vUOmJM9SGoK9F5yJLANWYXzIQnkmC5Wp', pdf:'1x52Ot0dBErXMIf1Qt6gUJCdIMGEFdozm',
@@ -48,12 +49,12 @@ window.LIB = {
       corriente:'Libertarismo', area:'Estado e instituciones',
       epub:'19ayx2OO-_szAPUMEJgUGtnygwfimKs8V', pdf:'1h17erNA6nSqSZOA4Axciau7b8_y8UQxN',
       porque:'Va más lejos que Bastiat. Conviene leerlo con Bastiat y Hayek ya hechos, para notar las diferencias entre corrientes.' },
-    { id:'hazlitt',  n:9, title:'La economía en una lección', author:'Henry Hazlitt', year:1946, nivel:2, modo:'partes',
-      partes:'Capítulos 1 (La lección), 3 (Las obras públicas), 4 (Los impuestos), 8 (Soldados y burócratas), 9 (El empleo total), 17 (Salario mínimo) y 21 (La inflación).', mins:70,
+    { id:'hazlitt', esencial:'11dGJj009CjME44jnAKkx_uTWzVEY2-P1',  n:9, title:'La economía en una lección', author:'Henry Hazlitt', year:1946, nivel:2, modo:'partes',
+      partes:'Capítulos 1 (La lección), 3 (Las obras públicas), 4 (Los impuestos), 8 (Soldados y burócratas), 9 (El empleo total), 17 (Salario mínimo) y 21 (La inflación).', mins:60,
       corriente:'Economía de mercado divulgativa', area:'Estado e instituciones',
       epub:'16YFJrL9Gvt_uUZGkH0QesZgBv0Dgujdj', pdf:'1L4TBFs_AkODSGROYlT2zs85uMp9fp1uz',
       porque:'Aplica el método de Bastiat a políticas concretas. Los capítulos elegidos son los que más sirven para analizar presupuesto, empleo y moneda; los demás son parecidos y se pueden dejar.' },
-    { id:'ravier',   n:10, title:'En busca del pleno empleo (Libro Tercero)', author:'Adrián O. Ravier', year:2010, nivel:3, modo:'partes',
+    { id:'ravier', esencial:'1D5lSPIhaCCMuxdpz0RdLBJZneJowHF4T',   n:10, title:'En busca del pleno empleo (Libro Tercero)', author:'Adrián O. Ravier', year:2010, nivel:3, modo:'partes',
       partes:'Introducción y Libro Tercero (regla monetaria versus discrecionalidad). El resto del libro, solo si más adelante te interesa economía en profundidad.', mins:90,
       corriente:'Escuela austríaca / economía monetaria', area:'Estado e instituciones',
       epub:'1kL3-6AyqIFGwlSVA0uzsjcSKUeeCRrIN', pdf:'1EicRiSnIQWLu3XJDMUcsNTCpER0Duh6u',
