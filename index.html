@@ -140,6 +140,14 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .driverow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
 .driverow:first-of-type{border-top:0}
+
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;width:100%}
+.opt .lt{font-weight:700;min-width:1.4em}
+.opt.ok{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.opt.ok .lt::after{content:" ✓"}
+.opt.bad{text-decoration:line-through;opacity:.7}
+.opt:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -156,6 +164,8 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
 <script src="data/rothbard.js"></script>
 <script src="data/hazlitt.js"></script>
 <script src="data/ravier.js"></script>
+<script src="data/pampa.js"></script>
+<script src="data/quiz.js"></script>
 <script>
 "use strict";
 
@@ -187,7 +197,7 @@ function T(id){
   if (!S.texts[id]) S.texts[id] = { hyp:'', read:{}, ans:{}, fb:{}, sum:{tesis:'',a1:'',a2:'',obj:''}, sumfb:'', deb:[], side:'def', t:0 };
   const x = S.texts[id];
   x.read = x.read || {}; x.ans = x.ans || {}; x.fb = x.fb || {}; x.deb = x.deb || [];
-  x.sum = x.sum || {tesis:'',a1:'',a2:'',obj:''}; x.side = x.side || 'def';
+  x.sum = x.sum || {tesis:'',a1:'',a2:'',obj:''}; x.side = x.side || 'def'; x.mc = x.mc || {}; x.ap = x.ap || {}; x.cc = x.cc || {};
   return x;
 }
 let dbRef = null, saveTimer = null;
@@ -265,13 +275,20 @@ function areaCard(label, ph, get, set, rows){
   ta.addEventListener('input', () => { set(ta.value); scheduleSave(); });
   return h('div', {class:'field'}, h('span', {}, label), ta);
 }
+function doneOf(id){
+  const x = S.texts[id] || {};
+  const Q = (window.QUIZ || {})[id];
+  return {
+    caso: !!(x.casoOk || (x.hyp || '').trim()),
+    leer: !!x.leerOk,
+    chequeo: !!Q && Q.mc.every((q,i) => x.mc && x.mc[i] !== undefined),
+    aplicar: !!Q && Q.ap.every((q,i) => x.ap && x.ap[i] !== undefined),
+    resumen: !!x.conOk
+  };
+}
 function progressOf(id){
-  const t = BYID[id]; if (!t) return 0;
-  const x = S.texts[id]; if (!x) return 0;
-  const nr = t.secciones.filter(s => x.read && x.read[s.id]).length;
-  const na = t.preguntas.filter((q,i) => (x.ans && (x.ans[i] || '').trim().length > 0)).length;
-  const hs = (x.sum && (x.sum.tesis || '').trim()) ? 1 : 0;
-  return (nr / t.secciones.length + na / t.preguntas.length + hs + ((x.hyp || '').trim() ? 1 : 0) + ((x.deb || []).length ? 1 : 0)) / 5;
+  if (!BYID[id]) return 0;
+  const d = doneOf(id); return Object.values(d).filter(Boolean).length / 5;
 }
 
 /* ---------- HOME ---------- */
@@ -281,7 +298,7 @@ function renderHome(){
   put(app, h('header', {},
     h('div', {class:'eyebrow'}, 'Compañero de lectura · Liberalismo'),
     h('h1', {}, 'Una hora por día, para entender de verdad'),
-    h('div', {class:'meta'}, 'Thiago · de lo más fácil a lo más difícil · cada texto tiene partida con casos de La Pampa, lectura guiada, chequeo, aplicación al debate y resumen. ', h('b', {}, done + ' de ' + LIB.items.length + ' terminados'), '. ', h('span', {id:'savest', class:'small'}, ''))
+    h('div', {class:'meta'}, 'Thiago · de lo más fácil a lo más difícil · cada texto: partida, lectura, chequeo, aplicación a La Pampa y conclusiones. ', h('b', {}, done + ' de ' + LIB.items.length + ' terminados'), '. ', h('span', {id:'savest', class:'small'}, ''))
   ));
 
   if (!CAN_STORE && !HAS_AI) put(app, h('div', {class:'warn'}, 'Atención: este navegador no permite guardar el progreso (pasa al abrir el archivo desde algunas apps de archivos). Abrí la versión online en Chrome, o usá “Exportar mi progreso” antes de cerrar.'));
@@ -302,6 +319,7 @@ function renderHome(){
     h('div', {class:'row'}, expBtn, h('button', {class:'btn sec', onclick: () => imp.click()}, 'Importar progreso'), imp),
     HAS_AI ? h('div', {class:'small'}, 'Estás dentro de claude.ai: además se guarda en tu cuenta.') : h('div', {class:'small'}, 'Las funciones con Claude son opcionales y solo aparecen si abrís la guía desde claude.ai. Todo lo demás funciona sin conexión.')));
 
+  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Contexto'), h('h2', {}, 'Cómo funciona La Pampa'), h('p', {class:'lead'}, 'Poderes, presupuesto, deuda, municipios y controles, con la Constitución y los apuntes. Sirve para entender los casos de “Aplicar”.'), h('a', {class:'btn', href:'#/pampa'}, 'Abrir la guía de La Pampa')));
   // Drive
   const drv = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Tus textos en Drive'), h('h2', {}, 'Acceso a la carpeta'),
     h('p', {class:'lead'}, 'Los epub son para la tablet; los PDF son los originales. Se abren en Drive (necesitás estar con tu cuenta).'));
@@ -310,7 +328,7 @@ function renderHome(){
 
   // plan
   put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Plan'), h('h2', {}, 'Orden de lectura'),
-    h('p', {class:'lead'}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer; el Chequeo y el Resumen podés dejarlos para el día siguiente.')));
+    h('p', {class:'lead'}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer.')));
   LIB.items.forEach(m => {
     const pr = progressOf(m.id), g = !!BYID[m.id];
     const it = h('button', { class:'item', onclick: () => { location.hash = '#/' + m.id; } },
@@ -375,7 +393,7 @@ function renderText(id){
 function buildCaso(t, x){
   const p = document.getElementById('p-caso');
   const pr = t.primer, ca = t.caso;
-  const hyp = h('textarea', { placeholder:'Escribí 2 o 3 líneas con lo que pensás. No hay respuesta incorrecta: después de leer la vas a comparar.', value:x.hyp, 'aria-label':'Mi hipótesis antes de leer' });
+  const hyp = h('textarea', { placeholder:'Opcional: anotá 2 o 3 líneas con lo que pensás.', value:x.hyp, 'aria-label':'Mi hipótesis antes de leer' });
   hyp.addEventListener('input', () => { x.hyp = hyp.value; scheduleSave(); });
   put(p, 
     h('div', {class:'card'},
@@ -403,7 +421,7 @@ function buildCaso(t, x){
       h('h3', {}, 'Preguntas para llevar a la lectura'),
       h('ol', {}, ca.preguntas.map(s => h('li', {}, s))),
       h('div', {class:'field'}, h('span', {}, 'Mi hipótesis antes de leer: ' + ca.hipotesis), hyp),
-      h('div', {class:'row'}, h('button', {class:'btn', onclick: () => goto('leer')}, 'Listo, a leer →'))
+      h('div', {class:'row'}, h('button', {class:'btn', onclick: () => { x.casoOk = true; scheduleSave(); refreshProgress(); goto('leer'); }}, 'Leí la partida, a leer →'))
     )
   );
 }
@@ -413,85 +431,115 @@ function buildLeer(t, x, m){
   const head = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Leé en tu epub'), h('h2', {}, m.modo === 'completo' ? 'Texto completo' : 'Solo estas partes'),
     h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque + (m.esencial ? ' Tenés una versión recortada en epub con solo estas partes.' : '')),
     m.nota ? h('div', {class:'warn'}, m.nota) : null,
-    h('div', {class:'links'}, m.esencial ? link(driveFile(m.esencial), 'Abrir epub esencial ↗', 'btn') : null, link(driveFile(m.epub), m.esencial ? 'Epub completo ↗' : 'Abrir epub en Drive ↗', m.esencial ? 'btn sec' : 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')),
-    h('p', {class:'lead'}, 'Abrí cada sección y marcala cuando la termines. La sección te dice cómo empieza en el epub, qué argumenta el autor y qué es dato u opinión.'));
+    h('div', {class:'links'}, m.esencial ? link(driveFile(m.esencial), 'Abrir epub esencial ↗', 'btn') : null, link(driveFile(m.epub), m.esencial ? 'Epub completo ↗' : 'Abrir epub en Drive ↗', m.esencial ? 'btn sec' : 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')));
   put(p, head);
-  t.secciones.forEach((s, i) => {
-    const d = h('details', {class: x.read[s.id] ? 'read' : ''},
-      h('summary', {}, h('span', {class:'n'}, String(i+1)),
-        h('span', {}, h('span', {class:'tt'}, s.title), h('span', {class:'st'}, s.start)),
-        h('span', {class:'chev'}, '›')),
-      h('div', {class:'body'},
-        h('div', {}, s.tags.map(tg => h('span', {class:'chip ' + tg[0]}, tg[1]))),
-        h('p', {}, s.resumen),
-        s.ejemplo ? h('div', {class:'ejemplo'}, h('b', {}, 'Ejemplo'), h('div', {}, s.ejemplo)) : null,
-        h('div', {class:'warn'}, h('b', {}, 'Ojo: '), s.nota),
-        (() => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.read[s.id];
-          cb.addEventListener('change', () => { x.read[s.id] = cb.checked; d.classList.toggle('read', cb.checked); scheduleSave(); });
-          return h('label', {class:'chk'}, cb, 'Terminé esta sección'); })()
-      ));
-    put(p, d);
-  });
-  // preguntarle a Claude
-  const q = h('textarea', { placeholder:'Anotá una frase que no entendiste o una duda. Queda guardada para revisarla después.', value:x.dudas || '', 'aria-label':'Dudas de la lectura' });
+  const long = m.mins > 25;
+  const done = h('div', {class:'card'});
+  const paintDone = () => {
+    done.replaceChildren(h('div', {class:'row'}, h('button', {class:'btn ' + (x.leerOk ? 'sec' : ''), onclick: () => { x.leerOk = !x.leerOk; scheduleSave(); paintDone(); refreshProgress(); }}, x.leerOk ? '✓ Leído (tocá para desmarcar)' : 'Terminé de leer'),
+      x.leerOk ? h('button', {class:'btn', onclick: () => goto('chequeo')}, 'Ir al Chequeo →') : null));
+  };
+  if (long) {
+    put(p, h('div', {class:'card'}, h('p', {class:'lead'}, 'Es un texto largo: usá las secciones como guía y como marcador de “por dónde voy”. No hace falta tildarlas todas; al terminar tocá “Terminé de leer”.')));
+    t.secciones.forEach((s, i) => {
+      const d = h('details', {class: x.read[s.id] ? 'read' : ''},
+        h('summary', {}, h('span', {class:'n'}, String(i+1)),
+          h('span', {}, h('span', {class:'tt'}, s.title), h('span', {class:'st'}, s.start)),
+          h('span', {class:'chev'}, '›')),
+        h('div', {class:'body'},
+          h('div', {}, s.tags.map(tg => h('span', {class:'chip ' + tg[0]}, tg[1]))),
+          h('p', {}, s.resumen),
+          s.ejemplo ? h('div', {class:'ejemplo'}, h('b', {}, 'Ejemplo'), h('div', {}, s.ejemplo)) : null,
+          h('div', {class:'warn'}, h('b', {}, 'Ojo: '), s.nota),
+          (() => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.read[s.id];
+            cb.addEventListener('change', () => { x.read[s.id] = cb.checked; d.classList.toggle('read', cb.checked); scheduleSave(); });
+            return h('label', {class:'chk'}, cb, 'Llegué hasta acá'); })()
+        ));
+      put(p, d);
+    });
+  } else {
+    put(p, h('div', {class:'card'}, h('h3', {}, 'Qué mirar mientras leés'),
+      t.secciones.map(s => h('p', {}, h('b', {}, s.title + ': '), s.resumen)),
+      h('div', {class:'small'}, 'Es un texto corto: no hace falta marcar sección por sección.')));
+  }
+  paintDone(); put(p, done);
+  const q = h('textarea', { placeholder:'Anotá una frase que no entendiste o una duda (opcional).', value:x.dudas || '', 'aria-label':'Dudas de la lectura' });
   q.addEventListener('input', () => { x.dudas = q.value; scheduleSave(); });
   const out = h('div', {class:'out'});
   const btn = HAS_AI ? h('button', {class:'btn sec', onclick: () => {
     const v = q.value.trim(); if (!v) return;
     ask(RULES + '\n\n' + ctxOf(t.id) + '\n\nThiago pregunta mientras lee: ' + v + '\nExplicale en simple, con un ejemplo corto. Si no está en el material, decí que no lo sabés.', out, btn);
   }}, 'Preguntarle a Claude') : null;
-  put(p, h('div', {class:'card'}, h('h3', {}, '¿Algo no se entiende?'), h('div', {class:'field'}, q), btn ? h('div', {class:'row'}, btn) : h('div', {class:'small'}, 'Tus dudas quedan guardadas. Si seguís sin entender, releé el glosario de la Partida o llevá la duda a claude.ai.'), out));
+  put(p, h('div', {class:'card'}, h('h3', {}, '¿Algo no se entiende? (opcional)'), h('div', {class:'field'}, q), btn ? h('div', {class:'row'}, btn) : null, out));
   put(p, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('caso')}, '← Partida'), h('button', {class:'btn', onclick: () => goto('chequeo')}, 'Chequeo →')));
+}
+
+/* opciones en orden estable (la correcta cae en una posición que depende de la pregunta) */
+function optsOf(id, i, ok, wrong, salt){
+  const n = wrong.length + 1; let k = 0;
+  const key = id + salt + i; for (let c = 0; c < key.length; c++) k = (k * 31 + key.charCodeAt(c)) % 997;
+  k = k % n; const arr = wrong.slice(); arr.splice(k, 0, ok);
+  return { arr, k };
+}
+function mcBlock(host, id, x, store, i, num, ctxBox, qtext, ok, wrong, why, onAns){
+  const { arr, k } = optsOf(id, i, ok, wrong, store);
+  const box = h('div', {class:'q'});
+  const fb = h('div', {class:'out'});
+  const letters = 'ABCD';
+  const btns = arr.map((o, j) => h('button', {class:'opt', type:'button', onclick: () => pick(j)}, h('span', {class:'lt'}, letters[j]), h('span', {}, o)));
+  function paint(){
+    const a = x[store][i];
+    btns.forEach((b, j) => {
+      b.classList.toggle('ok', a !== undefined && j === k);
+      b.classList.toggle('bad', a !== undefined && j === a && a !== k);
+      b.disabled = a !== undefined;
+    });
+    if (a !== undefined) { fb.classList.add('has'); fb.replaceChildren(h('b', {}, a === k ? '¡Bien! ' : 'No. La correcta es la ' + letters[k] + '. '), why); }
+  }
+  function pick(j){ x[store][i] = j; scheduleSave(); paint(); onAns && onAns(); refreshProgress(); }
+  put(box, h('div', {class:'qn'}, num), ctxBox, h('p', {}, qtext), h('div', {class:'opts'}, btns), fb);
+  paint(); host.append(box);
 }
 
 function buildChequeo(t, x, id){
   const p = document.getElementById('p-chequeo');
-  x.self = x.self || {}; x.shown = x.shown || {};
-  const card = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Chequeo'), h('h2', {}, '5 preguntas'),
-    h('p', {class:'lead'}, 'Contestá con tus palabras, sin mirar el texto. Recién cuando escribas tu respuesta podés ver el criterio de corrección y compararte vos mismo.'));
-  const tally = h('div', {class:'small', style:'margin:6px 0 10px'});
-  const upd = () => { const v = Object.values(x.self); tally.textContent = 'Autoevaluación: ' + v.filter(z => z === 'si').length + ' bien · ' + v.filter(z => z === 'med').length + ' a medias · ' + v.filter(z => z === 'no').length + ' para repasar'; };
-  upd(); put(card, tally);
-  t.preguntas.forEach((qq, i) => {
-    const ta = h('textarea', { placeholder:'Tu respuesta…', value:x.ans[i] || '', 'aria-label':'Respuesta ' + (i+1) });
-    ta.addEventListener('input', () => { x.ans[i] = ta.value; scheduleSave(); });
-    const crit = h('div', {class:'out'});
-    const rate = h('div', {class:'row'});
-    const paint = () => { rate.replaceChildren(); [['si','Lo tenía'],['med','A medias'],['no','No lo tenía']].forEach(([k,l]) => rate.append(h('button', {class:'btn ' + (x.self[i] === k ? '' : 'sec'), onclick: () => { x.self[i] = k; scheduleSave(); paint(); upd(); }}, (x.self[i] === k ? '✓ ' : '') + l))); };
-    const show = () => { crit.classList.add('has'); crit.replaceChildren(h('b', {}, 'Criterio: '), qq.rub); paint(); };
-    if (x.shown[i] || x.self[i]) show();
-    const btn = h('button', {class:'btn', onclick: () => {
-      if (!(x.ans[i] || '').trim()) { crit.classList.add('has'); crit.textContent = 'Escribí primero tu respuesta; después te muestro el criterio.'; return; }
-      x.shown[i] = true; scheduleSave(); show();
-    }}, 'Ver criterio y compararme');
-    const aiOut = h('div', {class:'out' + (x.fb[i] ? ' has' : '')}); aiOut.textContent = x.fb[i] || '';
-    const ai = HAS_AI ? h('button', {class:'btn sec', onclick: async () => {
-      const a = (x.ans[i] || '').trim(); if (!a) { aiOut.textContent = 'Escribí primero tu respuesta.'; aiOut.classList.add('has'); return; }
-      const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nPregunta: ' + qq.q + '\nCriterio de corrección (no lo copies textual): ' + qq.rub + '\nRespuesta de Thiago: ' + a + '\nCorregí en máximo 5 líneas: qué acertó, qué falta o está mal y cómo mejorarla. No pongas puntaje.', aiOut, ai);
-      if (r) { x.fb[i] = r; scheduleSave(); }
-    }}, 'Corregir con Claude (opcional)') : null;
-    put(card, h('div', {class:'q'}, h('div', {class:'qn'}, 'Pregunta ' + (i+1)), h('p', {}, qq.q), h('div', {class:'field'}, ta), h('div', {class:'row'}, btn, ai), crit, rate, (ai || x.fb[i]) ? aiOut : null));
+  const Q = (window.QUIZ || {})[id];
+  x.mc = x.mc || {}; x.cc = x.cc || {};
+  const card = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Chequeo'), h('h2', {}, '5 preguntas de opción múltiple'), h('p', {class:'lead'}, 'Tocá una opción: la respuesta y el porqué aparecen al instante. Pensalo antes de tocar.'));
+  const score = h('div', {class:'small', style:'margin:6px 0 10px'});
+  const upd = () => { const a = Object.keys(x.mc).length; const ok = Q ? Q.mc.filter((q, i) => x.mc[i] !== undefined && x.mc[i] === optsOf(id, i, q[1], q[2], 'mc').k).length : 0; score.textContent = a + ' de ' + (Q ? Q.mc.length : 0) + ' respondidas · ' + ok + ' bien'; };
+  put(card, score);
+  if (Q) Q.mc.forEach((q, i) => mcBlock(card, id, x, 'mc', i, 'Pregunta ' + (i+1), null, q[0], q[1], q[2], q[3], upd));
+  upd(); put(p, card);
+  // conceptos: marcar lo entendido
+  const cc = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Opcional'), h('h2', {}, 'Conceptos: ¿los entendiste?'), h('p', {class:'lead'}, 'Tocá “Entendí” o “Repasar” en cada uno. Los que marques para repasar quedan a mano.'));
+  t.glosario.forEach((g, i) => {
+    const row = h('div', {class:'q'}), r = h('div', {class:'row'});
+    const paint = () => { r.replaceChildren(...[['si','Entendí'],['no','Repasar']].map(([k,l]) => h('button', {class:'btn ' + (x.cc[i] === k ? '' : 'sec'), onclick: () => { x.cc[i] = k; scheduleSave(); paint(); }}, (x.cc[i] === k ? '✓ ' : '') + l))); };
+    paint();
+    put(row, h('details', {}, h('summary', {}, h('span', {class:'tt'}, g[0]), h('span', {class:'chev'}, '›')), h('div', {class:'body'}, h('p', {}, g[1]))), r);
+    cc.append(row);
   });
-  put(p, card, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('leer')}, '← Leer'), h('button', {class:'btn', onclick: () => goto('aplicar')}, 'Aplicar →')));
+  put(p, cc, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('leer')}, '← Leer'), h('button', {class:'btn', onclick: () => goto('aplicar')}, 'Aplicar →')));
 }
 
 function buildAplicar(t, x, id){
   const p = document.getElementById('p-aplicar');
-  x.app = x.app || {};
+  const Q = (window.QUIZ || {})[id];
+  x.ap = x.ap || {};
+  const solo = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Aplicar'), h('h2', {}, '3 casos de La Pampa'),
+    h('p', {class:'lead'}, 'Cada caso trae su contexto. Si algo de La Pampa no te suena, abrí la guía.'),
+    h('div', {class:'row'}, h('a', {class:'btn sec', href:'#/pampa'}, 'Cómo funciona La Pampa →')));
+  const score = h('div', {class:'small', style:'margin:6px 0 10px'});
+  const upd = () => { score.textContent = Object.keys(x.ap).length + ' de ' + (Q ? Q.ap.length : 0) + ' respondidas'; };
+  put(solo, score);
+  if (Q) Q.ap.forEach((q, i) => mcBlock(solo, id, x, 'ap', i, 'Caso ' + (i+1),
+    h('div', {class:'ejemplo'}, h('b', {}, 'Contexto La Pampa'), h('div', {}, q[0])), q[1], q[2], q[3], q[4], upd));
+  upd();
   const colDef = h('div', {class:'col'}, h('h4', {}, t.posturas.def[0]), t.posturas.def[1].map(s => h('p', {}, '• ' + s)));
   const colObj = h('div', {class:'col'}, h('h4', {}, t.posturas.obj[0]), t.posturas.obj[1].map(s => h('p', {}, '• ' + s)));
-  const solo = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Practicá solo'), h('h2', {}, 'Aplicalo a La Pampa'),
-    h('p', {class:'lead'}, 'Respondé con tus palabras. No hay respuesta única: usá las dos posturas de arriba para contrastar.'));
-  (t.caso.preguntas || []).forEach((qq, i) => {
-    const ta = h('textarea', { placeholder:'Tu respuesta…', value:x.app[i] || '', 'aria-label':'Aplicación ' + (i+1) });
-    ta.addEventListener('input', () => { x.app[i] = ta.value; scheduleSave(); });
-    put(solo, h('div', {class:'q'}, h('div', {class:'qn'}, 'Pregunta ' + (i+1)), h('p', {}, qq), h('div', {class:'field'}, ta)));
-  });
-  const st = h('textarea', { placeholder:'Escribí tu defensa en 3 líneas, la mejor objeción que te harían y cómo la responderías.', value:x.steel || '', 'aria-label':'Ejercicio de debate' });
-  st.addEventListener('input', () => { x.steel = st.value; scheduleSave(); });
-  put(solo, h('div', {class:'q'}, h('div', {class:'qn'}, 'Ejercicio de debate'), h('p', {}, 'Elegí una de las dos posturas y defendela. Después ponete del lado contrario y escribí su mejor argumento, como lo diría alguien que de verdad lo cree.'), h('div', {class:'field'}, st)));
-  const cards = [h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cómo lo leerían otros'), h('h2', {}, 'Dos posturas'), h('p', {class:'lead'}, 'Cada una como la defenderían sus propios defensores. No hay una “correcta” acá.'),
-      h('div', {class:'two'}, colDef, colObj)), solo];
+  const cards = [solo, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cómo lo leerían otros'), h('h2', {}, 'Dos posturas'), h('p', {class:'lead'}, 'Cada una como la defenderían sus propios defensores. No hay una “correcta” acá.'),
+      h('div', {class:'two'}, colDef, colObj))];
   if (HAS_AI) {
     const chat = h('div', {class:'chat'});
     const renderChat = () => { chat.replaceChildren(); x.deb.forEach(m => chat.append(h('div', {class:'bub ' + (m.r === 'u' ? 'u' : 'a')}, h('span', {class:'who'}, m.r === 'u' ? 'Vos' : 'Claude'), m.t))); };
@@ -519,32 +567,42 @@ function buildAplicar(t, x, id){
 
 function buildResumen(t, x, id){
   const p = document.getElementById('p-resumen');
-  x.chk = x.chk || {};
-  const f = (k, label, ph) => areaCard(label, ph, () => x.sum[k], v => { x.sum[k] = v; }, 3);
-  const out = h('div', {class:'out' + (x.sumfb ? ' has' : '')}); out.textContent = x.sumfb || '';
-  const btn = HAS_AI ? h('button', {class:'btn sec', onclick: async () => {
-    if (!(x.sum.tesis || '').trim()) { out.textContent = 'Escribí al menos la tesis.'; out.classList.add('has'); return; }
-    const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nResumen de 5 líneas de Thiago.\nTesis: ' + x.sum.tesis + '\nArgumento 1: ' + x.sum.a1 + '\nArgumento 2: ' + x.sum.a2 + '\nObjeción: ' + x.sum.obj + '\nHipótesis que tenía antes de leer: ' + (x.hyp || '(no escribió)') + '\nCorregí: ¿la tesis es la del autor?, ¿los argumentos son del autor?, ¿la objeción es la mejor de la otra postura? Máximo 6 líneas.', out, btn);
-    if (r) { x.sumfb = r; scheduleSave(); }
-  }}, 'Corregir con Claude (opcional)') : null;
-  const ref = h('div', {class:'out'});
-  const refBtn = h('button', {class:'btn', onclick: () => {
-    if (!(x.sum.tesis || '').trim()) { ref.classList.add('has'); ref.textContent = 'Escribí primero al menos la tesis.'; return; }
-    ref.classList.add('has');
-    ref.replaceChildren(h('b', {}, 'Ideas centrales del autor (para comparar):'), h('ol', {}, t.primer.ideas.map(s => h('li', {}, s))), h('b', {}, t.posturas.obj[0]), h('ul', {}, t.posturas.obj[1].map(s => h('li', {}, s))));
-  }}, 'Comparar con la guía');
-  const chks = [['own','Mi tesis es la del autor, no una opinión mía'],['args','Mis dos argumentos son del autor'],['objok','Mi objeción es la mejor de la otra postura'],['words','Lo escribí con mis palabras, sin copiar']];
-  const chkBox = h('div', {}, chks.map(([k,l]) => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.chk[k]; cb.addEventListener('change', () => { x.chk[k] = cb.checked; scheduleSave(); }); return h('label', {class:'chk'}, cb, l); }));
+  const Q = (window.QUIZ || {})[id], c = Q && Q.con;
+  const done = h('div', {class:'row'});
+  const paintDone = () => { done.replaceChildren(h('button', {class:'btn ' + (x.conOk ? 'sec' : ''), onclick: () => { x.conOk = !x.conOk; scheduleSave(); paintDone(); refreshProgress(); }}, x.conOk ? '✓ Terminado (tocá para desmarcar)' : 'Listo, terminé este texto'),
+    x.conOk ? h('a', {class:'btn', href:'#/'}, 'Volver a la biblioteca') : null); };
+  paintDone();
+  const notes = h('textarea', { placeholder:'Si querés, anotá acá tus conclusiones con tus palabras (opcional).', value:x.notes || '', 'aria-label':'Mis notas' });
+  notes.addEventListener('input', () => { x.notes = notes.value; scheduleSave(); });
   put(p,
-    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cierre'), h('h2', {}, 'Resumen de 5 líneas'), h('p', {class:'lead'}, 'Tesis, dos argumentos y una objeción, con tus palabras.'),
-      x.hyp ? h('div', {class:'ejemplo'}, h('b', {}, 'Mi hipótesis inicial'), h('div', {}, x.hyp)) : null,
-      f('tesis', 'Tesis (1 línea)', 'Lo central que sostiene el autor.'),
-      f('a1', 'Argumento 1', 'Una razón que da el autor.'),
-      f('a2', 'Argumento 2', 'Otra razón que da el autor.'),
-      f('obj', 'Objeción', 'La mejor objeción que le harían (de “Cómo lo leerían otros”).'),
-      h('div', {class:'row'}, refBtn, btn), ref, out, h('h3', {}, 'Autoevaluación'), chkBox),
-    h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('aplicar')}, '← Aplicar'), h('a', {class:'btn', href:'#/'}, 'Volver a la biblioteca'))
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cierre'), h('h2', {}, 'Conclusiones'),
+      h('p', {class:'lead'}, 'Esto es lo que te tenés que llevar de este texto.'),
+      c ? [
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'Tesis'), h('p', {}, c.tesis)),
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'Dos argumentos'), h('ol', {}, c.args.map(s => h('li', {}, s)))),
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'La objeción principal'), h('p', {}, c.obj)),
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'En La Pampa'), h('p', {}, c.pampa), h('a', {class:'mini', href:'#/pampa'}, 'Ver cómo funciona La Pampa →')),
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'Cómo conecta con otras lecturas'), h('p', {}, c.conecta))
+      ] : null,
+      h('div', {class:'field'}, h('span', {}, 'Mis notas (opcional)'), notes)),
+    h('div', {class:'card'}, done),
+    h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('aplicar')}, '← Aplicar'))
   );
+}
+
+function renderPampa(){
+  cur = null;
+  const app = document.getElementById('app'); app.replaceChildren();
+  const P = window.PAMPA;
+  put(app, h('a', {class:'back', href: S.last && META[S.last] ? '#/' + S.last : '#/'}, '← Volver'),
+    h('header', {}, h('div', {class:'eyebrow'}, 'Contexto'), h('h1', {}, 'Cómo funciona La Pampa'), h('div', {class:'meta'}, P.intro)));
+  P.secciones.forEach(s => {
+    const d = h('details', {open: false}, h('summary', {}, h('span', {class:'tt'}, s.title), h('span', {class:'chev'}, '›')),
+      h('div', {class:'body'}, s.items.map(i => h('div', {class:'q'}, h('div', {class:'qn'}, i.h), h('p', {}, i.t), h('div', {class:'small'}, 'Fuente: ' + i.src)))));
+    put(app, d);
+  });
+  put(app, h('div', {class:'warn'}, 'Los datos de la Constitución son del texto que subiste; los de “apuntes” vienen de las clases de Derecho Público Provincial; los de “Web” se buscaron en internet. Verificá el artículo vigente antes de citarlo en público.'));
+  window.scrollTo(0, 0);
 }
 
 /* ---------- navegación, temporizador, progreso ---------- */
@@ -568,19 +626,13 @@ function goto(id){
 function refreshProgress(){
   if (!cur) return;
   const t = BYID[cur], x = T(cur);
-  const dn = {
-    caso: !!(x.hyp || '').trim(),
-    leer: t.secciones.every(s => x.read[s.id]),
-    chequeo: t.preguntas.every((q,i) => (x.ans[i] || '').trim()),
-    aplicar: x.deb.length > 0,
-    resumen: !!(x.sum.tesis || '').trim()
-  };
+  const dn = doneOf(cur);
   PHASES.forEach(p => { const b = document.getElementById('ph-' + p.id); if (b) b.classList.toggle('done', !!dn[p.id]); });
 }
 function route(){
   stopTimer();
   const m = location.hash.match(/^#\/(\w+)/);
-  if (m && META[m[1]]) renderText(m[1]); else { cur = null; renderHome(); }
+  if (m && m[1] === 'pampa') { stopTimer(); renderPampa(); } else if (m && META[m[1]]) renderText(m[1]); else { cur = null; renderHome(); }
 }
 window.addEventListener('hashchange', route);
 route();

@@ -140,13 +140,20 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .driverow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
 .driverow:first-of-type{border-top:0}
+
+.opts{display:grid;gap:8px;margin:8px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;width:100%}
+.opt .lt{font-weight:700;min-width:1.4em}
+.opt.ok{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.opt.ok .lt::after{content:" ✓"}
+.opt.bad{text-decoration:line-through;opacity:.7}
+.opt:disabled{cursor:default}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 
-<script>
-/* Biblioteca: metadatos, orden de lectura y accesos a Drive */
+<script>/* Biblioteca: metadatos, orden de lectura y accesos a Drive */
 window.TEXTS = window.TEXTS || [];
 window.LIB = {
   folders: {
@@ -217,10 +224,8 @@ window.LIB = {
       porque:'Novela corta. No es un texto de teoría liberal, pero ilustra el abuso del poder y es una lectura liviana para un día cansado.' }
   ]
 };
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'estado',
   fecha: 'El PDF dice “25 de septiembre de 1948”, pero por el contenido (la revolución de febrero, la Asamblea Nacional) y la vida del autor es 1848: es un error de tipeo del PDF.',
   primer: {
@@ -331,10 +336,8 @@ TEXTS.push({
   },
   ctx: 'Texto: “El Estado”, de Frédéric Bastiat (1848). Caso de La Pampa (de apuntes de clase de Derecho Público Provincial): art. 68 inc. 13 de la Constitución de La Pampa (la Cámara no puede votar aumentos de gasto que excedan el cálculo de recursos; si no se sanciona presupuesto, se prorroga el vigente); art. 46 (el crédito solo para obras públicas, colonización agraria o emergencias; nunca para cubrir déficit de administración); art. 45 (toda ley de empréstito requiere dos tercios de la Cámara, destino específico y recursos asignados para su servicio, los cuales no pueden exceder el 25% de la renta ordinaria anual; la renta ordinaria son los ingresos regulares, sin incluir venta de bienes ni crédito); art. 44 (equidad como base del régimen tributario, con desgravación de artículos de primera necesidad); y la regla de que no hay transferencia de competencias sin reasignación de recursos (art. 75 inc. 2 CN).'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'vargas',
   fecha: 'Conferencia publicada por CADAL (Buenos Aires) el 15 de junio de 2005. El PDF trae letras sueltas de la diagramación mezcladas con el texto: no es del autor.',
   primer: {
@@ -423,10 +426,8 @@ TEXTS.push({
   },
   ctx: 'Texto: “¿Qué significa ser liberal?”, de Mario Vargas Llosa (conferencia, 2005, publicada por CADAL). Caso de La Pampa (apuntes de clase de Derecho Público Provincial): Constitución de 1952 con juicios por jurado; Constitución de 1960 vigente con principio de inocencia, hábeas corpus y amparo; reforma de 1994 con Consejo de la Magistratura, reelección del gobernador y derechos de tercera generación.'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'seve',
   fecha: 'Es un texto de 1850 (Bastiat murió ese año). La edición del epub está organizada en capítulos con números romanos.',
   primer: {
@@ -519,10 +520,8 @@ TEXTS.push({
   },
   ctx: 'Texto: “Lo que se ve y lo que no se ve”, de Frédéric Bastiat (1850). Se leen los capítulos I (El cristal roto), II (El despido), III (Los impuestos), V (Obras públicas), IX (El crédito) y XII (Derecho al trabajo, derecho al beneficio). Caso (apuntes de clase de Derecho Público Provincial): las tasas municipales retribuyen servicios divisibles efectivamente prestados o puestos a disposición, con una “discreta relación” entre costo y monto; el impuesto debe ser por ley, igualitario y no confiscatorio (los apuntes citan el caso Candy, 2009, con límite del 33%). Caso de clase “La salida de emergencia”: un inspector detecta una salida bloqueada, da diez días y no clausura; después hay un incendio con heridos; las víctimas demandan al municipio por falta de servicio.'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'constant',
   fecha: 'Discurso pronunciado en 1819 en París. El PDF trae notas numeradas del traductor/editor.',
   primer: {
@@ -610,10 +609,8 @@ TEXTS.push({
   },
   ctx: 'Texto: “Discurso sobre la libertad de los antiguos comparada con la de los modernos”, de Benjamin Constant (1819). Libertad antigua = participación directa en el poder colectivo con sumisión privada; libertad moderna = derechos individuales (no arbitrariedad, opinión, industria, propiedad, asociación) y representación. Causas del cambio: tamaño de los países, comercio, fin de la esclavitud. Riesgo moderno: renunciar a la participación política. Caso de La Pampa (apuntes de clase de Derecho Público Provincial): diputados elegidos en distrito único con representación proporcional y renovación total cada 4 años; municipios de más de 500 habitantes (art. 115) con autonomía “semiplena” sin carta orgánica propia; inmunidades parlamentarias del art. 63.'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'mill',
   fecha: 'Mill publicó “Sobre la libertad” en 1859. Tu PDF es un extracto reproducido por el Movimiento Libertario de Costa Rica / Cato Institute.',
   primer: {
@@ -702,10 +699,8 @@ TEXTS.push({
   },
   ctx: 'Texto: extractos de “Sobre la libertad”, de John Stuart Mill (1859). Tesis: la única razón para limitar la libertad de alguien es evitar que dañe a otros; no alcanza su propio bien; vale para adultos; se critica la tiranía de la mayoría y de la opinión; libertades: conciencia, gustos y proyectos de vida, asociación. Caso (apuntes de clase de Derecho Público Provincial): poder de policía (limitar derechos para cuidar salud, seguridad, moral y bienestar); principio de razonabilidad del art. 28 CN según el fallo Ponce c/ San Luis (2005); caso de clase “La salida de emergencia”.'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'ley',
   fecha: 'Texto de 1850. Es el más largo de Bastiat de esta lista: leelo en 3 o 4 tandas.',
   primer: {
@@ -797,10 +792,8 @@ TEXTS.push({
   },
   ctx: 'Texto: “La Ley”, de Frédéric Bastiat (1850). Tesis: la ley es la organización colectiva del derecho individual de legítima defensa; se pervierte por egoísmo sin inteligencia y por falsa filantropía; la expoliación legal es usar la ley para que unos vivan a expensas de otros; la ley solo puede ser negativa (impedir la injusticia). Caso de La Pampa (apuntes de clase de Derecho Público Provincial): poder de policía (facultad del Estado de limitar derechos para cuidar salud, seguridad, moral y bienestar); impuestos por ley, igualdad (admitiendo progresividad) y no confiscatoriedad (límite del 33% citado en los apuntes, caso Candy, 2009); coparticipación con criterio redistributivo en el sistema argentino.'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'hayek',
   fecha: 'Ensayo publicado en American Economic Review en 1945 (traducción al español de la edición del PDF).',
   primer: {
@@ -889,10 +882,8 @@ TEXTS.push({
   },
   ctx: 'Texto: “El uso del conocimiento en la sociedad”, de Friedrich A. Hayek (1945). Tesis: el problema económico es usar conocimiento disperso que nadie posee entero; existe el conocimiento científico y el de circunstancias de tiempo y lugar; no se puede centralizar; el sistema de precios comunica información (ejemplo del estaño); se critica el supuesto de conocimiento perfecto de la teoría del equilibrio. Caso (apuntes de clase de Derecho Público Provincial): poderes conservados y delegados; problemas del federalismo (duplicidad regulatoria y burocrática, “lotería del código postal”); art. 42 CN sobre defensa de la competencia y control de monopolios naturales y legales.'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'rothbard',
   fecha: 'Capítulo 3 de “El igualitarismo como una revuelta contra la Naturaleza y otros ensayos” (Mises Institute, 2000 [1974]).',
   primer: {
@@ -981,10 +972,8 @@ TEXTS.push({
   },
   ctx: 'Texto: “Anatomía del Estado”, de Murray N. Rothbard (1974). Tesis: el Estado no es “nosotros”; es la organización que mantiene el monopolio de la fuerza en un territorio y se financia con coerción; hay dos formas de obtener riqueza (medios económicos y medios políticos, de Oppenheimer); el Estado se mantiene con ideología (intelectuales, tradición, miedo, culpa, ciencia), trasciende sus límites (Jouvenel) y es juez de su propia causa. Postura libertaria, más radical que Bastiat, Mill o Hayek. Caso (apuntes de clase de Derecho Público Provincial): reelección del gobernador en La Pampa (reformas de 1994 y 1999); intervención municipal del art. 119; caso Ponce (San Luis, 2005).'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'hazlitt',
   fecha: 'Se lee solo una selección de capítulos: 1, 3, 4, 8, 9, 17 y 21. El libro se publicó en 1946; algunas cifras y ejemplos son de esa época.',
   primer: {
@@ -1082,10 +1071,8 @@ TEXTS.push({
   },
   ctx: 'Texto: “La economía en una lección”, de Henry Hazlitt (1946), capítulos 1, 3, 4, 8, 9, 17 y 21. Tesis: examinar consecuencias de largo plazo y sobre todos los grupos; todo gasto público se paga con impuestos presentes o futuros; el objetivo es la producción, el empleo es el medio; un salario es un precio y el salario mínimo causa paro; la inflación seduce por confundir dinero con riqueza. Caso (apuntes de clase de Derecho Público Provincial): los impuestos también son política económica; coparticipación primaria (art. 3 ley 23.548: Nación 42,34; provincias 54,66; ATN 1,00; otro fondo 2,00) con distribución redistributiva; presupuesto (art. 68 inc. 13 CLP) y límite de deuda (art. 45 CLP).'
 });
-
 </script>
-<script>
-TEXTS.push({
+<script>TEXTS.push({
   id: 'ravier',
   fecha: 'Libro de Adrián O. Ravier. Se lee el Libro Tercero (“Regla monetaria versus discrecionalidad”), que en el PDF empieza hacia la página 218. Es el texto más técnico de la lista.',
   primer: {
@@ -1175,7 +1162,220 @@ TEXTS.push({
   },
   ctx: 'Texto: “En busca del pleno empleo”, de Adrián O. Ravier, Libro Tercero: “Regla monetaria versus discrecionalidad”. Contenido: fin del patrón oro, Keynes y la gestión “científica”, el debate regla vs discrecionalidad (Simons, Keynes, Friedman con crecimiento del dinero del 3 al 5% anual), expectativas racionales (Lucas), inconsistencia temporal (Kydland y Prescott 1977), credibilidad (Barro y Gordon 1983), y la posición de Ravier: tanto la regla como la discrecionalidad son políticas activas que distorsionan precios relativos, y la autoridad no puede acertar (pretensión del conocimiento de Hayek); defensa de la moneda libre. Caso (apuntes de clase de Derecho Público Provincial): art. 75 inc. 19 CN (defensa del valor de la moneda); caso Banco de La Pampa c/ Municipalidad de Santa Rosa (2017); art. 45 CLP (deuda).'
 });
-
+</script>
+<script>window.PAMPA = {
+  intro: 'Para entender las preguntas de “Aplicar” conviene saber cómo está armada la provincia. Esta guía junta lo que dice la Constitución de La Pampa (texto que subiste), lo que figura en los apuntes de clase de Derecho Público Provincial y algunos datos buscados en la web (con su fuente). Cada dato dice de dónde sale. Si vas a usar algo en un debate público, verificá el artículo vigente.',
+  secciones: [
+    { id:'panorama', title:'Panorama general', items: [
+      { h:'Datos básicos', t:'La Pampa tiene 22 departamentos, su capital es Santa Rosa y tenía unos 362.000 habitantes en el Censo 2022 (366.022 en los datos provisionales; unos 361.800 en cifras posteriores). Un informe del Estado nacional de 2022 cuenta 61 municipalidades, 18 comisiones de fomento y 1 ente comunal.', src:'Web: La Nación (Censo 2022), INDEC vía citypopulation.de y telencuestas.com, argentina.gob.ar (informe provincial)' },
+      { h:'Gobierno actual', t:'El anuario estadístico oficial 2022-2023 de la provincia nombra a Sergio Ziliotto como gobernador y a Mariano Fernández como vicegobernador. La Cámara de Diputados tiene 30 miembros; tras las elecciones de 2023 quedó con 15 del FREJUPA, 13 de Juntos por el Cambio y 2 de Comunidad Organizada.', src:'Web: estadistica.lapampa.gob.ar; argentina.gob.ar (elecciones provinciales 2023)' },
+      { h:'Un poco de historia constitucional', t:'La primera Constitución es de 1952 (la provincia se llamaba “Eva Perón”): una sola cámara, función social de la propiedad y juicio por jurados. En 1956 quedó sin constitución. La de 1960 es la que rige hoy: agregó el principio de inocencia, el hábeas corpus y el amparo. La reforma de 1994 permitió la reelección del gobernador, sumó derechos de tercera generación y creó organismos como el Consejo de la Magistratura. En 1999 se modificó el art. 130 (cláusula transitoria sobre la reelección).', src:'Apuntes de clase; Const. art. 130' },
+      { h:'Tres niveles de gobierno', t:'Nación (Congreso, Presidente, Corte), provincia (Cámara de Diputados, Gobernador, Superior Tribunal) y municipio (intendente y concejo deliberante). El art. 121 de la Constitución Nacional dice que las provincias conservan todo el poder que no delegaron a Nación. Por eso cada provincia tiene su propia constitución, su propio presupuesto y su propio régimen municipal.', src:'Apuntes de clase (arts. 5 y 121 CN)' }
+    ]},
+    { id:'legislativo', title:'La Legislatura: Cámara de Diputados', items: [
+      { h:'Cómo está formada', t:'Es una sola cámara (la provincia es “unicameral”). Se elige directamente por el pueblo en un distrito único: quien vive en Santa Rosa vota a los mismos diputados que quien vive en Trenel o Victorica. Se elige un diputado cada diez mil habitantes, con un mínimo de 21 y un máximo de 30.', src:'Const. art. 53' },
+      { h:'Mandato y reelección', t:'Duran cuatro años y son reelegibles indefinidamente. La Cámara se renueva entera el mismo día que el Poder Ejecutivo. Para ser diputado: 25 años al incorporarse, 3 años de residencia en la provincia y ser ciudadano argentino (naturalizado con 4 años de ciudadanía).', src:'Const. arts. 54 y 55' },
+      { h:'Quién la preside y cómo vota', t:'La preside el vicegobernador, que solo vota en caso de empate. Sesiona con mayoría absoluta del total. Para sancionar una ley alcanza la mayoría simple de los presentes, salvo que la Constitución pida otra. Los empréstitos y las consultas populares piden dos tercios.', src:'Const. arts. 56, 62, 69, 45 y 50' },
+      { h:'Cómo se reparten las bancas', t:'Se usa un sistema proporcional (D’Hondt), para que las minorías tengan representación: los escaños se reparten según los votos de cada lista.', src:'Apuntes de clase' },
+      { h:'Inmunidades', t:'Los diputados no pueden ser acusados ni molestados por sus opiniones y votos. La inmunidad de arresto no es impunidad: según los apuntes se levanta con dos tercios de los presentes.', src:'Const. art. 63; apuntes de clase' },
+      { h:'Qué hace', t:'Dicta las leyes, fija cada año el presupuesto (art. 68 inc. 13), dicta la legislación impositiva (inc. 12), aprueba tratados, interpela ministros y pide informes (inc. 8), investiga (inc. 11), inicia el juicio político y dicta la ley orgánica de municipalidades (inc. 1).', src:'Const. art. 68' },
+      { h:'Cómo se hace una ley', t:'El proyecto puede venir de diputados, del Ejecutivo o del Superior Tribunal (en los casos previstos). Aprobada, pasa al gobernador, que la promulga o la veta en 10 días; si no hace nada, queda promulgada. Si veta, la Cámara puede insistir con dos tercios de los presentes dentro de 30 días.', src:'Const. arts. 69 y 70' }
+    ]},
+    { id:'ejecutivo', title:'El Poder Ejecutivo', items: [
+      { h:'Gobernador y vicegobernador', t:'El Ejecutivo lo ejerce el gobernador, o el vicegobernador en su defecto. Se eligen a la vez, directamente por el pueblo, por simple pluralidad de votos (gana el que más votos saca). Duran cuatro años. Se necesitan 30 años de edad, ser argentino nativo o por opción y 5 años de residencia en la provincia.', src:'Const. arts. 71 a 73' },
+      { h:'Reelección', t:'Pueden ser reelectos o sucederse entre sí por un nuevo período consecutivo. Si lo hicieron, solo pueden volver a ser elegidos para cualquiera de los dos cargos con un intervalo de un período. El art. 130 (transitorio) dispone que el período 1995-1999 se considera el primero a esos fines.', src:'Const. arts. 74 y 130' },
+      { h:'Qué hace', t:'Es el jefe de la administración provincial. Envía el proyecto de presupuesto, promulga o veta las leyes, firma convenios con Nación y otras provincias (con aprobación de la Cámara) y convoca a elecciones. Los ministros refrendan (firman) sus decretos, y la Cámara puede interpelarlos.', src:'Const. art. 81; apuntes de clase' },
+      { h:'DNU', t:'Según los apuntes, los decretos de necesidad y urgencia tienen rango constitucional a nivel nacional desde 1994, pero la Constitución de La Pampa no los reconoce.', src:'Apuntes de clase' }
+    ]},
+    { id:'justicia', title:'La Justicia y los controles sobre los poderes', items: [
+      { h:'Dos justicias', t:'Hay justicia federal (casos donde está involucrado el Estado nacional o el orden público nacional) y justicia provincial (todo lo demás). En la provincia, según los apuntes, hay cuatro circunscripciones: Santa Rosa, Pico, Acha y Victorica; en lo penal hay un juez de control, un juez de audiencia y una instancia de impugnación; y el Superior Tribunal de Justicia tiene cinco jueces.', src:'Apuntes de clase' },
+      { h:'Cómo se elige a los jueces', t:'El Consejo de la Magistratura llama a concursos de antecedentes y oposición y eleva ternas al Poder Ejecutivo, que elige con acuerdo de la Cámara. Antes de 1994 decidía el Ejecutivo.', src:'Const. arts. 104 y siguientes; apuntes de clase' },
+      { h:'Cómo se destituye a un funcionario', t:'Hay dos vías. El juicio político alcanza al gobernador, vicegobernador, ministros, jueces del Superior Tribunal, procurador general y fiscal de Estado; cualquier habitante puede denunciar ante la Cámara. El Jurado de Enjuiciamiento alcanza a jueces de primera instancia y fiscales, por mal desempeño o desorden de conducta; lo integran el presidente del Superior Tribunal, dos abogados sorteados y dos diputados.', src:'Const. arts. 110 y 113' },
+      { h:'Principio de legalidad', t:'Para un particular, lo que no está prohibido está permitido. Para el Estado es al revés: solo puede hacer lo que una norma lo habilita expresamente. Es el primer freno al poder.', src:'Apuntes de clase' }
+    ]},
+    { id:'control', title:'Quién controla la plata pública', items: [
+      { h:'Tribunal de Cuentas', t:'Es un control externo (no depende de ningún poder) sobre cómo se perciben e invierten las rentas públicas. Lo integran un presidente (abogado o contador) y dos vocales, designados por el Ejecutivo con acuerdo de la Cámara, de una terna del Consejo de la Magistratura. Según los apuntes, controla antes (para ciertos gastos) y después; si un gasto no se puede justificar, el responsable debe devolverlo. Según los mismos apuntes, no controla a los municipios.', src:'Const. art. 104; apuntes de clase' },
+      { h:'Contaduría y Tesorería', t:'La Contaduría General autoriza los pagos y la Tesorería General los efectúa. Todo pago tiene que estar previsto en la ley de presupuesto. Son controles internos de la administración.', src:'Apuntes de clase' },
+      { h:'Fiscalía de Estado y de Investigaciones Administrativas', t:'La Fiscalía de Estado representa a la provincia en juicio. La Fiscalía de Investigaciones Administrativas (creada en la reforma de 1994) investiga conductas de agentes y funcionarios; recomienda sanciones, pero no las aplica.', src:'Apuntes de clase' },
+      { h:'Lo que no hay', t:'Según los apuntes, La Pampa no tiene Defensor del Pueblo.', src:'Apuntes de clase' }
+    ]},
+    { id:'plata', title:'De dónde sale la plata y cuánto se puede gastar', items: [
+      { h:'Tesoro provincial', t:'Se forma con las contribuciones que impone la provincia, operaciones de crédito, la actividad económica y servicios que presta, la venta o alquiler de bienes propios, regalías y cánones por minas y yacimientos, donaciones y otros recursos que arbitre la Cámara.', src:'Const. art. 43' },
+      { h:'Impuestos', t:'La equidad es la base del régimen tributario; las contribuciones pueden ser proporcionales o progresivas y se busca desgravar lo básico, las utilidades reinvertidas, la investigación científica y las actividades culturales y socialmente útiles. Según los apuntes, los impuestos propios de la provincia son principalmente ingresos brutos, inmuebles, automotores y sellos, además de tasas.', src:'Const. art. 44; apuntes de clase' },
+      { h:'Coparticipación nacional', t:'Nación y provincias reparten lo que se recauda por ciertos impuestos nacionales (como Ganancias e IVA). La Constitución Nacional (art. 75 inc. 2) pide que el reparto sea equitativo y solidario y que no haya transferencia de competencias sin los recursos que las acompañen. Según los apuntes, la coparticipación primaria (ley 23.548) da 42,34 a Nación, 54,66 a las provincias, 1 a Aportes del Tesoro Nacional y 2 a otro fondo, y entre provincias el criterio es redistributivo (busca más igualdad), no devolutivo.', src:'Apuntes de clase (art. 75 inc. 2 CN y ley 23.548)' },
+      { h:'Presupuesto', t:'La Cámara lo fija cada año, a propuesta del Ejecutivo. No puede votar gastos que excedan el cálculo de recursos. Si el Ejecutivo no manda el proyecto antes del 30 de septiembre, la Cámara puede discutir tomando como base el vigente. Si no se sanciona ninguno, queda prorrogado el que está en vigor.', src:'Const. art. 68 inc. 13' },
+      { h:'Deuda', t:'Todo empréstito necesita una ley votada por dos tercios de los diputados, que diga para qué es y con qué recursos se paga, y esos recursos no pueden pasar del 25% de la renta ordinaria anual. El crédito solo puede usarse para obras públicas, colonización agraria o emergencias calificadas por ley, y nunca para cubrir déficit de administración.', src:'Const. arts. 45 y 46' },
+      { h:'Recurso a los municipios', t:'La Constitución manda un sistema de coparticipación obligatoria y automática a las municipalidades, con impuestos provinciales, recursos nacionales coparticipables y aportes del Tesoro Nacional (art. 116). La ley fija los porcentajes.', src:'Const. art. 116' }
+    ]},
+    { id:'municipios', title:'Los municipios', items: [
+      { h:'Qué es un municipio', t:'Todo centro de población de más de 500 habitantes constituye un municipio (art. 115 según los apuntes). Lo gobiernan una rama ejecutiva (intendente) y otra deliberativa (concejo deliberante), elegidas en forma directa, con representación de las minorías. Las comisiones de fomento son centros de población más chicos que no alcanzan el carácter de municipio.', src:'Const. arts. 116 y 118; apuntes de clase' },
+      { h:'Autonomía “semiplena”', t:'La Constitución reconoce autonomía política, administrativa, económica, financiera e institucional. Pero, según los apuntes, ningún municipio ni comisión de fomento puede dictarse su propia carta orgánica: todos se rigen por la ley provincial 1597 (ley orgánica de municipalidades y comisiones de fomento). Por eso se la llama “semiplena”.', src:'Const. art. 115; apuntes de clase' },
+      { h:'Qué pueden hacer', t:'Convocar a elecciones, sancionar su presupuesto, contraer empréstitos, dictar ordenanzas (edilicias, higiene, tránsito, seguridad), recaudar e invertir sus recursos (para comprar o vender bienes hace falta dos tercios), expropiar con autorización legislativa e imponer multas.', src:'Const. art. 123' },
+      { h:'Cómo se financian', t:'Con tasas retributivas de servicios (alumbrado, barrido, etc.), la parte de impuestos que fije la ley, multas, crédito, venta o alquiler de bienes propios, donaciones y la coparticipación provincial.', src:'Const. art. 121' },
+      { h:'Intervención', t:'En caso de acefalía o subversión del régimen municipal, el Ejecutivo, con acuerdo de la Cámara, puede intervenir un municipio hasta 180 días y debe convocar a elecciones en ese plazo.', src:'Const. art. 119' },
+      { h:'Control', t:'Según los apuntes, los municipios son controlados por su concejo deliberante, no por el Tribunal de Cuentas provincial; las faltas municipales las juzga un juzgado de faltas.', src:'Apuntes de clase' }
+    ]},
+    { id:'reforma', title:'Cómo se cambian las reglas', items: [
+      { h:'Reforma de la Constitución', t:'La Cámara declara la necesidad de la reforma por ley con el voto de dos tercios del total de sus miembros y fija qué se puede reformar. Después se elige una Convención con tantos miembros como diputados y no puede tratar otros puntos.', src:'Const. arts. 125 a 127' },
+      { h:'Consulta popular', t:'La Cámara, con una ley aprobada por dos tercios, puede someter a referéndum o consulta cualquier asunto de interés general provincial; el resultado obliga al órgano al que se refiere, según lo que determine la ley.', src:'Const. art. 50' },
+      { h:'El caso del art. 130', t:'La reforma de 1999 modificó la cláusula transitoria del art. 130 para que el período 1995-1999 contara como el primero a los fines de la reelección. Según los apuntes, hubo un desacuerdo sobre si los dos tercios eran 17 o 18 votos y la reforma se aprobó con 17; el Superior Tribunal entendió que no había “caso”.', src:'Const. art. 130; apuntes de clase' }
+    ]}
+  ]
+};
+</script>
+<script>// QUIZ[id] = { mc:[[pregunta, correcta, [3 incorrectas], explicación]], ap:[[contexto La Pampa, pregunta, correcta, [incorrectas], explicación]], con:{tesis,args,obj,pampa,conecta} }
+window.QUIZ = {
+vargas: {
+ mc: [
+  ['¿Qué significa que libertad política y económica sean “anverso y reverso de una medalla”?', 'Que no se sostiene una sin la otra: sin justicia independiente y democracia, la economía libre fracasa; sin economía libre, la democracia produce pobreza e ineficiencia.', ['Que son lo mismo y se pueden usar como sinónimos.','Que la económica siempre debe ir antes que la política.','Que la libertad política solo importa en los países ricos.'], 'Para Vargas Llosa se necesitan mutuamente. (Que sean inseparables es su tesis; hay quienes lo discuten con casos de crecimiento autoritario.)'],
+  ['¿Qué problema marca con la palabra “liberal”?', 'Significa cosas distintas según el lugar (en EE.UU. suena a izquierda; en América Latina se usa a veces para descalificar).', ['Que nadie la usa desde el siglo XIX.','Que solo se usa en economía.','Que todos los liberales coinciden en qué significa.'], 'Además, ni los propios liberales acuerdan con rigor qué significa.'],
+  ['¿Qué crítica hace a los liberales que creen que el mercado lo soluciona todo?', 'Que hicieron más daño a la libertad que los marxistas, porque sin cultura e instituciones el mercado puede volverse una lucha de todos contra todos.', ['Que el mercado nunca produce riqueza.','Que deberían pedir más controles de precios.','Que son demasiado tolerantes con quienes piensan distinto.'], 'La distinción entre civilización y barbarie es cultural, no solo económica.'],
+  ['Según el autor, ¿qué es “básicamente” el liberalismo?', 'Tolerancia y respeto por los demás, sobre todo por quien piensa distinto; de ahí la desconfianza hacia todo poder.', ['Una doctrina cerrada con respuestas fijas para todo.','Defender el mercado sin importar las instituciones.','La obediencia a un líder fuerte que garantice el orden.'], 'Es una doctrina abierta, con desacuerdos internos (aborto, matrimonio igualitario, religión).'],
+  ['¿Cuál de estas es una OPINIÓN del autor y no un dato?', 'Que la libertad es el valor supremo.', ['Que el término “liberal” nació en el siglo XIX.','Que la palabra se usa distinto en EE.UU. y en América Latina.','Que existen desacuerdos entre liberales.'], 'Los otros tres son hechos verificables; la jerarquía de valores es una postura.']
+ ],
+ ap: [
+  ['La Constitución de La Pampa de 1960 incorporó el principio de inocencia, el hábeas corpus y el amparo; la reforma de 1994 sumó el Consejo de la Magistratura (concursos para jueces).', '¿Qué parte de la idea de Vargas Llosa refleja mejor un Consejo de la Magistratura?', 'Que la justicia independiente es condición del orden de libertades.', ['Que el mercado necesita menos regulación.','Que la libertad es solo económica.','Que el Estado debe elegir a los jueces para evitar conflictos.'], 'Antes de 1994 decidía el Ejecutivo; los concursos buscan independencia judicial.'],
+  ['La Cámara de Diputados pampeana es unicameral, de 21 a 30 diputados, elegida por representación proporcional en distrito único.', '¿Qué problema de la “tiranía de la mayoría” ayuda a reducir el sistema proporcional?', 'Que las minorías queden sin representación.', ['Que el Ejecutivo vete las leyes.','Que los municipios no tengan autonomía.','Que se cobren impuestos.'], 'El reparto proporcional (D’Hondt) da bancas a las minorías según sus votos.'],
+  ['En La Pampa, gobernador y diputados son reelegibles; hubo debate público sobre la reelección del gobernador (reformas de 1994 y 1999).', 'Desde la desconfianza liberal hacia el poder, ¿qué pregunta sería central ante la reelección?', '¿Qué contrapesos limitan a quien está en el poder más tiempo?', ['¿Cuánto cobra el gobernador?','¿Qué partido gana más votos?','¿Cuántos ministros tiene?'], 'La clave es el control y la alternancia, no la persona.']
+ ],
+ con: { tesis:'La libertad es el valor central del liberalismo, y la política y la economía libres se necesitan entre sí.', args:['Las democracias sin libertad económica produjeron pobreza y corrupción, y las dictaduras “de mercado” fracasaron sin justicia independiente.','El mercado necesita cultura, democracia e instituciones para no degenerar en una lucha donde ganan los más fuertes.'], obj:'Que sean inseparables es discutible: hay crecimiento con regímenes autoritarios y democracias muy reguladas (debate empírico abierto).', pampa:'En La Pampa el equivalente son los contrapesos: Consejo de la Magistratura (1994), Cámara proporcional, Tribunal de Cuentas.', conecta:'Es la puerta de entrada: define el tono tolerante y abierto. Mill y Constant desarrollan la libertad individual; Bastiat y Hayek la parte económica.' }
+},
+estado: {
+ mc: [
+  ['¿Qué contradicción le marca Bastiat a quienes piden cosas al Estado?', 'Piden más servicios y beneficios y, a la vez, menos impuestos.', ['Piden menos Estado pero más burocracia.','Piden impuestos altos pero sin deuda.','Piden más leyes y menos jueces.'], 'El Estado no puede dar sin antes tomar de alguien.'],
+  ['¿Qué relación hay entre la “mano ruda” y la “mano dulce”?', 'La ruda toma (impuestos), la dulce da (beneficios); la dulce depende de la ruda.', ['La dulce financia a la ruda.','Son independientes entre sí.','La ruda es el gasto y la dulce el ahorro.'], 'El Estado puede tomar sin dar, pero no dar más de lo que tomó.'],
+  ['¿Qué quiere mostrar con la prueba de los preámbulos de Francia y EE.UU.?', 'Que personificar al Estado (“Francia llama a los ciudadanos…”) hace que el pueblo espere todo de él.', ['Que EE.UU. tiene mejor Constitución que Francia.','Que los preámbulos no tienen valor jurídico.','Que ambos países coinciden en el rol del Estado.'], 'El preámbulo de EE.UU. dice “Nosotros, el pueblo”; el francés pone a una abstracción como sujeto.'],
+  ['¿Por qué el endeudamiento no resuelve la contradicción?', 'Porque solo posterga el costo: se hace un bien hoy a costa de un mal mayor mañana.', ['Porque la deuda siempre se perdona.','Porque la deuda baja los impuestos.','Porque el crédito es ilegal para el Estado.'], 'Es “devorar el porvenir”, con riesgo de bancarrota.'],
+  ['¿Cuál es la definición positiva de Estado al final del texto?', 'La fuerza común para garantizar a cada uno lo suyo y hacer reinar la justicia y la seguridad.', ['La gran ficción donde todos viven a expensas de todos.','El administrador de la economía.','El dueño de los recursos naturales.'], 'La “gran ficción” es la definición irónica del principio.']
+ ],
+ ap: [
+  ['El art. 45 de la Constitución de La Pampa exige dos tercios de la Cámara para un empréstito, con destino específico, y los recursos para pagarlo no pueden pasar del 25% de la renta ordinaria. El art. 46 prohíbe usar crédito para cubrir déficit de administración.', '¿Qué idea de Bastiat refleja mejor esta regla?', 'Limitar la deuda evita “devorar el porvenir” para financiar gasto corriente.', ['Que el Estado no debe cobrar impuestos.','Que la deuda siempre es mala.','Que las obras públicas no deben existir.'], 'La regla permite crédito solo para obras, colonización agraria o emergencias: el límite es el gasto corriente.'],
+  ['Art. 68 inc. 13: la Cámara no puede votar gastos que excedan el cálculo de recursos; si no se aprueba presupuesto, se prorroga el vigente.', 'Si un legislador propone una obra “gratis para todos”, ¿qué pregunta de Bastiat corresponde?', '¿De dónde sale la plata y quién la paga hoy o mañana?', ['¿Qué partido la propuso?','¿Cuántos votos tendrá?','¿Cuántos votos tuvo el año pasado?'], 'El presupuesto obliga a mostrar el costo junto al beneficio.'],
+  ['En La Pampa, el Tribunal de Cuentas controla cómo se perciben e invierten las rentas, y Contaduría y Tesorería controlan los pagos.', '¿Qué función cumple esto frente a la “gran ficción” de Bastiat?', 'Hace visible adónde va la plata de los contribuyentes.', ['Reemplaza al Poder Judicial.','Fija los precios de los servicios.','Decide quién merece los beneficios.'], 'La transparencia del gasto es la forma práctica de ver “lo que se ve y lo que no”.']
+ ],
+ con: { tesis:'El Estado no tiene plata propia: todo beneficio que da fue antes tomado a alguien, hoy (impuestos) o mañana (deuda).', args:['Pedir más beneficios y menos impuestos a la vez es contradictorio.','La deuda solo posterga el costo y puede terminar en bancarrota.'], obj:'Hay bienes que el mercado provee mal (justicia, infraestructura, salud) y una deuda en recesión puede estimular la actividad; Bastiat no define el límite entre lo legítimo y lo excesivo.', pampa:'Arts. 44 a 46 y 68 inc. 13 de la Constitución pampeana son límites concretos: dos tercios para deuda, tope del 25%, prohibición de financiar déficit con crédito.', conecta:'Abre la línea de Bastiat (Se ve, Ley, Hazlitt): el costo oculto y el rol limitado del Estado.' }
+},
+seve: {
+ mc: [
+  ['¿Cuál es la idea central de “lo que se ve y lo que no se ve”?', 'Toda medida tiene un efecto inmediato visible y otros posteriores que no se ven; el buen economista suma todos.', ['Que los efectos de largo plazo no importan.','Que el Estado siempre acierta.','Que las medidas económicas no tienen efectos.'], 'El mal economista mira solo el primer efecto.'],
+  ['En el cristal roto, ¿qué es lo que no se ve?', 'Que el dueño ya no puede gastar esos francos en otra cosa.', ['Que el cristalero cobra.','Que el vidrio se rompió.','Que el niño hizo una travesura.'], 'La destrucción no crea riqueza, solo cambia a quién va el gasto.'],
+  ['¿Qué diferencia marca entre defender un gasto por su utilidad y por el empleo que da?', 'Defender el gasto por su utilidad es razonable; defenderlo “porque da trabajo” ignora que ese dinero se sacó a otros.', ['Ambas son iguales.','El empleo siempre justifica el gasto.','La utilidad no importa.'], 'Para Bastiat decir que el gasto es una ventaja por el empleo es una herejía.'],
+  ['¿Qué sostiene sobre los impuestos y el gasto del funcionario?', 'Cuando el funcionario gasta de más, el contribuyente gasta de menos; el primero se ve, el segundo no.', ['Que el gasto del funcionario siempre es mejor.','Que los impuestos no afectan el consumo.','Que el funcionario no gasta nada.'], 'Lo que se ve es el gasto estatal; lo que no, el que se impidió.'],
+  ['¿Por qué ve el crédito como una ilusión?', 'Porque no se presta dinero sino los productos que compra; universalizar el crédito no crea riqueza, la transfiere.', ['Porque el crédito crea riqueza infinita.','Porque el dinero vale más que los productos.','Porque los bancos son del Estado.'], 'Confundir valor monetario con productos.']
+ ],
+ ap: [
+  ['Las tasas municipales en La Pampa retribuyen servicios efectivamente prestados (alumbrado, barrido) con “discreta relación” entre costo y monto.', '¿Qué problema de “lo que no se ve” aparece si un municipio cobra una tasa sin dar el servicio?', 'El vecino paga y deja de gastar en otra cosa sin recibir nada a cambio.', ['Ninguno, porque la tasa es voluntaria.','El municipio se queda sin presupuesto.','La Nación lo corrige automáticamente.'], 'La tasa debe retribuir un servicio; si no, se parece a un impuesto encubierto.'],
+  ['Un municipio pampeano anuncia una obra que “crea empleo”.', 'Antes de aplaudir, según Bastiat, ¿qué hay que preguntar?', '¿Qué empleos y gastos se perdieron al sacar esa plata a los vecinos?', ['¿Cuántos obreros se vieron en la obra?','¿Cuántos votos suma?','¿Cuándo se inaugura?'], 'Hay que sumar lo que se ve y lo que no.'],
+  ['En La Pampa la Cámara fija el presupuesto y no puede votar gastos que excedan los recursos calculados.', '¿Qué efecto “no visto” intenta evitar esta regla?', 'Que el gasto de hoy se financie con deuda o impuestos futuros sin que nadie lo vea.', ['Que los diputados cobren dietas.','Que los municipios cobren tasas.','Que el gobernador viaje.'], 'Es una regla para hacer visible el costo.']
+ ],
+ con: { tesis:'Toda política pública tiene efectos visibles e invisibles; hay que evaluarlos todos antes de juzgarla.', args:['El gasto estatal se ve; el gasto privado que se impidió no.','“Crea trabajo” no alcanza como justificación: hay que contar los empleos que se perdieron.'], obj:'Con recursos ociosos en una recesión, el gasto público puede emplear lo que no se emplearía, y también hay beneficios invisibles (educación, infraestructura).', pampa:'Sirve para evaluar tasas municipales, obras y subsidios: ¿qué se deja de hacer con esa plata?', conecta:'Es la herramienta de método de Bastiat; Hazlitt la desarrolla como “la lección”.' }
+},
+constant: {
+ mc: [
+  ['¿Qué es para Constant la libertad de los modernos?', 'No estar sometido sino a las leyes: no ser detenido arbitrariamente, poder opinar, trabajar, asociarse y disponer de la propiedad.', ['Participar directamente en cada decisión colectiva.','Vivir sometido a las costumbres del grupo.','Votar leyes en asamblea.'], 'Es libertad individual frente al poder.'],
+  ['¿Qué era la libertad de los antiguos y su costo?', 'Participar directamente en el poder colectivo; el costo era la sumisión del individuo en lo privado.', ['Derechos individuales sin participación.','Libertad de comerciar sin control.','Un sistema representativo.'], 'Eran soberanos en lo público y siervos en lo privado.'],
+  ['¿Cuáles son tres razones por las que los modernos necesitan otra libertad?', 'El tamaño de los países, el comercio y la desaparición de la esclavitud.', ['La imprenta, el voto y las guerras.','Los impuestos, el ejército y la religión.','La democracia, la propiedad y la fe.'], 'Cambió el mundo social, entonces cambia la libertad.'],
+  ['¿Qué error atribuye a Rousseau y Mably?', 'Confundir la autoridad del cuerpo social con la libertad, y aplicar un modelo antiguo a una sociedad moderna.', ['Defender el comercio.','Proponer demasiados derechos individuales.','Rechazar la democracia.'], 'Sometían al individuo para que el pueblo fuera libre.'],
+  ['¿Por qué no hay que renunciar a la libertad política?', 'Porque es la garantía de la libertad individual y educa a los ciudadanos.', ['Porque es más importante que la privada.','Porque garantiza la riqueza.','Porque evita la guerra.'], 'Renunciar es dejar el poder en manos de otros.']
+ ],
+ ap: [
+  ['La Cámara de Diputados pampeana es proporcional, de distrito único y se renueva entera cada 4 años.', '¿Qué libertad (antigua o moderna) refleja principalmente elegir representantes cada cuatro años?', 'La participación política, que es la garantía de la libertad moderna.', ['Solo la libertad de comerciar.','Solo la libertad de culto.','Ninguna.'], 'Constant pide cuidar las dos: derechos individuales y participación.'],
+  ['El art. 50 de la Constitución pampeana permite una consulta popular con una ley aprobada por dos tercios de la Cámara.', '¿Qué rasgo de la libertad “antigua” se parece a una consulta popular?', 'La decisión directa del pueblo sobre un asunto común.', ['La libertad de comerciar.','El hábeas corpus.','La inviolabilidad del domicilio.'], 'Hoy combina ambas: representación más consulta directa.'],
+  ['En La Pampa los municipios tienen autonomía “semiplena”: no pueden dictar su propia carta orgánica (ley 1597).', '¿Qué pregunta plantea Constant sobre la participación local?', '¿Pueden los vecinos influir efectivamente en las decisiones que los afectan?', ['¿Cuántos habitantes tiene cada municipio?','¿Cuánta plata reciben?','¿Qué partido gobierna?'], 'La participación cercana es una forma de cuidar la libertad.']
+ ],
+ con: { tesis:'Los modernos necesitamos otra libertad que los antiguos, pero no debemos renunciar a la participación política.', args:['La libertad antigua era participación directa con sumisión privada; la moderna es protección individual frente al poder.','Los cambios sociales (tamaño, comercio, fin de la esclavitud) explican la diferencia.'], obj:'El republicanismo cívico dice que la libertad incluye ser dueño de las decisiones colectivas; los derechos formales sin condiciones materiales no bastan.', pampa:'La Pampa combina representación (Cámara) con instrumentos de participación (consulta popular, art. 50) y derechos individuales (hábeas corpus, amparo).', conecta:'Es la base para Mill: Constant protege lo individual con instituciones; Mill lo hace con el principio del daño.' }
+},
+mill: {
+ mc: [
+  ['¿De qué trata el ensayo de Mill?', 'De los límites del poder que la sociedad puede ejercer legítimamente sobre el individuo (libertad social o civil).', ['Del libre albedrío filosófico.','De la economía de mercado.','De la forma ideal de gobierno.'], 'No trata del libre albedrío.'],
+  ['¿Qué es la “tiranía de la mayoría”?', 'Que la mayoría (y la opinión social) puede oprimir a las minorías, incluso sin leyes.', ['Que el gobierno elegido siempre es injusto.','Que la minoría manda sobre la mayoría.','Que el voto no sirve.'], 'La presión de la opinión penetra más que las leyes.'],
+  ['¿Cuál es el principio del daño?', 'Solo se puede interferir en la libertad de alguien para evitar que dañe a otros; su propio bien no basta.', ['Se puede obligar a alguien a hacer lo que le conviene.','La mayoría decide qué es dañino.','El Estado debe proteger las costumbres.'], 'Se puede aconsejar o persuadir, no forzar.'],
+  ['¿Para quiénes NO rige el principio?', 'Para niños y quienes no están en plena madurez o necesitan cuidado.', ['Para los extranjeros.','Para los ancianos.','Para los empleados públicos.'], 'Rige para adultos en uso de sus facultades.'],
+  ['¿Qué libertades considera esenciales?', 'Conciencia y expresión, gustos y proyectos de vida, y asociación.', ['Propiedad, comercio y herencia.','Voto, jurado y petición.','Trabajo, salud y educación.'], 'Las tres esferas de libertad individual.']
+ ],
+ ap: [
+  ['El poder de policía permite al Estado limitar derechos para cuidar salud, seguridad, moral y bienestar; la razonabilidad (art. 28 CN, fallo Ponce c/ San Luis) exige que la limitación sea proporcionada.', '¿Qué parte del poder de policía se parece al principio del daño de Mill?', 'Limitar derechos para proteger la salud y seguridad de terceros.', ['Limitar derechos para imponer una moral mayoritaria.','Limitar derechos para cuidar al propio individuo contra su voluntad.','Ninguna.'], 'La “moral” y el “bienestar” son los puntos donde Mill discutiría.'],
+  ['Caso “La salida de emergencia”: un inspector detecta una salida bloqueada, da diez días y no clausura; después hay un incendio con heridos.', 'Desde Mill, ¿por qué se justifica la clausura aunque el dueño sea adulto?', 'Porque el local pone en riesgo a terceros (clientes), no solo al dueño.', ['Porque al dueño le conviene.','Porque lo decide la mayoría.','No se justifica.'], 'El daño a otros habilita la interferencia.'],
+  ['Una ordenanza municipal pampeana prohíbe una actividad “por moral”.', '¿Qué pregunta haría Mill?', '¿A quién daña concretamente esa actividad?', ['¿Cuántos vecinos la rechazan?','¿Qué dice la tradición?','¿Es popular?'], 'El disgusto de la mayoría no es daño.']
+ ],
+ con: { tesis:'La única justificación para limitar la libertad de un adulto es evitar que dañe a otros.', args:['Los adultos son los mejores jueces de su interés y pueden equivocarse.','Hay una tiranía de la mayoría y de la opinión social, no solo del gobierno.'], obj:'La línea entre dañarse uno mismo y dañar a otros es borrosa; hay conductas (adicciones) que reducen la autonomía, y las comunidades tienen valores que no se reducen al daño.', pampa:'El poder de policía y el principio de razonabilidad (art. 28 CN) son el equivalente jurídico: limitar derechos solo en forma proporcionada.', conecta:'Complementa a Constant: el límite individual frente a la sociedad. Rothbard lo lleva más lejos al cuestionar al Estado.' }
+},
+ley: {
+ mc: [
+  ['¿Cómo define Bastiat la ley?', 'Como la organización colectiva del derecho individual de legítima defensa.', ['Como la voluntad de la mayoría.','Como el instrumento para repartir la riqueza.','Como la costumbre de un pueblo.'], 'Deriva del derecho de cada uno a defender vida, libertad y propiedad.'],
+  ['¿Qué es la expoliación legal?', 'Usar la ley para quitarle a unos lo suyo y dárselo a otros.', ['Cobrar impuestos para pagar justicia.','Cualquier ley que genere conflicto.','La confiscación sin ley.'], 'Es grave porque confunde lo legal con lo legítimo.'],
+  ['¿Cuáles son las dos causas de la perversión de la ley?', 'El egoísmo sin inteligencia y la falsa filantropía.', ['La ignorancia y la pobreza.','La corrupción y la guerra.','La democracia y el mercado.'], 'Ambas llevan a usar la ley para repartir.'],
+  ['¿Por qué dice que la ley solo puede ser “negativa”?', 'Porque su sanción es la fuerza, y solo es legítima para impedir la injusticia, no para imponer modos de vida.', ['Porque debe prohibir todo.','Porque no puede castigar.','Porque es opcional.'], 'Si impone trabajo o fe, sustituye la voluntad individual por la del legislador.'],
+  ['¿Qué crítica hace con los alfareros y jardineros?', 'Que ciertos pensadores tratan a la humanidad como materia pasiva que el legislador moldea.', ['Que los alfareros son mejores legisladores.','Que la humanidad necesita jardineros.','Que el arte no tiene reglas.'], 'El legislador es un ser humano más.']
+ ],
+ ap: [
+  ['El poder de policía (salud, seguridad, moral, bienestar) y la coparticipación redistributiva son parte del orden argentino.', '¿Qué pregunta de Bastiat aplica a una ley que reparte un subsidio?', '¿Protege un derecho o reparte una ventaja a costa de otros?', ['¿Cuánto cuesta imprimirla?','¿Quién la firmó?','¿Es larga?'], 'Distingue defensa de derechos de reparto.'],
+  ['Los impuestos en La Pampa deben ser por ley, igualitarios y no confiscatorios (los apuntes citan el límite del 33% del caso Candy).', '¿Qué idea de Bastiat refleja el límite de no confiscatoriedad?', 'Que la ley no debe quitar lo suyo a unos para dárselo a otros sin límite.', ['Que los impuestos no existen.','Que todo impuesto es robo.','Que la ley no tiene límites.'], 'Es un freno jurídico a la expoliación.'],
+  ['La coparticipación (ley 23.548) reparte recursos con criterio redistributivo entre provincias.', '¿Cómo la verían los defensores de Bastiat y sus críticos?', 'Los primeros, como un reparto que genera conflicto; los segundos, como una decisión democrática de solidaridad.', ['Ambos la aprueban.','Ambos la rechazan.','Nadie la discute.'], 'Es el punto donde el debate sobre qué es “defender” y qué es “repartir” se vuelve concreto.']
+ ],
+ con: { tesis:'La ley debe ser solo la defensa colectiva de los derechos individuales; cuando reparte ventajas, se pervierte.', args:['Si la ley solo impide la injusticia, no hay motivo de conflicto político; si reparte, todos pelean por controlarla.','La ley puede imponerse por la fuerza, por eso debe limitarse a lo negativo.'], obj:'Definir la justicia solo como no dañar deja afuera la desigualdad de origen, y proteger derechos también cuesta (policía, jueces), así que no hay línea tan clara.', pampa:'Principios de legalidad, igualdad y no confiscatoriedad de los impuestos son el filtro práctico a la “expoliación legal”.', conecta:'Complementa “El Estado” y “Lo que se ve”: define qué función legítima tiene la ley. Rothbard la lleva a una crítica más radical.' }
+},
+hayek: {
+ mc: [
+  ['¿Cuál es el problema económico central según Hayek?', 'Usar un conocimiento disperso que ninguna persona ni autoridad posee completo.', ['Asignar recursos ya conocidos.','Reducir el desempleo.','Fijar precios justos.'], 'No es un problema de asignar recursos dados.'],
+  ['¿Qué diferencia hay entre conocimiento científico y de circunstancias de tiempo y lugar?', 'El científico son reglas generales; el otro es práctico y local (quién necesita qué, dónde, cuándo).', ['Son lo mismo.','El científico es local y el otro general.','Ninguno sirve en economía.'], 'El segundo lo tiene quien está en el terreno.'],
+  ['En el ejemplo del estaño, ¿qué hace el precio?', 'Comunica escasez y lleva a economizar sin que nadie conozca la causa.', ['Oculta información.','Obliga a comprar más.','Lo fija una autoridad.'], 'El efecto se extiende sin coordinación central.'],
+  ['¿Por qué una autoridad central tiene dificultades para reemplazar al mercado?', 'No puede reunir el conocimiento disperso y trabaja con estadísticas que pierden las diferencias particulares.', ['Porque no tiene recursos.','Porque la economía no cambia.','Porque los precios son fijos.'], 'La economía cambia y exige decisiones locales y rápidas.'],
+  ['¿Qué crítica hace al supuesto del “conocimiento perfecto”?', 'Que ignora la función real de los precios: comunicar un conocimiento que nadie tiene entero.', ['Que los precios no sirven.','Que todos saben todo.','Que el equilibrio es imposible.'], 'La teoría del equilibrio supone lo que el mercado descubre.']
+ ],
+ ap: [
+  ['Los apuntes señalan problemas del federalismo: duplicidad regulatoria y la “lotería del código postal” (reglas distintas según el lugar).', '¿Qué argumento de Hayek favorece que cada provincia decida?', 'Que el conocimiento local está en quien está en el terreno.', ['Que Nación sabe más.','Que las provincias no pueden decidir.','Que los precios deben ser iguales.'], 'La descentralización aprovecha el conocimiento disperso.'],
+  ['El art. 42 CN prevé defensa de la competencia y control de monopolios.', '¿Cómo lo matizan los críticos de Hayek?', 'Con que los precios no reflejan costos sociales ni corrigen monopolios, y hace falta regulación.', ['Con que no hay monopolios.','Con que el Estado debe fijar precios.','Con que el mercado se corrige solo siempre.'], 'Aceptar a Hayek no implica rechazar toda regulación.'],
+  ['Un municipio pampeano fija el precio de un servicio por ordenanza sin consultar a los prestadores.', 'Desde Hayek, ¿qué riesgo hay?', 'Perder la información que el precio transmitiría sobre escasez y costos.', ['Que el precio sea muy bajo.','Que sea muy alto.','Ninguno.'], 'Los precios coordinan conocimiento disperso.']
+ ],
+ con: { tesis:'El problema económico es usar un conocimiento disperso que nadie posee entero, y el sistema de precios lo coordina.', args:['El conocimiento clave es el local, que no se puede centralizar.','El precio resume información (como el estaño) sin necesidad de conocer las causas.'], obj:'Los precios no siempre reflejan costos sociales (contaminación, monopolios) y hoy hay tecnologías de datos que cambian el problema de la información.', pampa:'El federalismo (poderes no delegados, art. 121 CN) es una forma de aprovechar conocimiento local; el costo es la duplicidad y las diferencias entre provincias.', conecta:'Funda el argumento de Ravier (pretensión del conocimiento) y se conecta con Bastiat (costos ocultos).' }
+},
+rothbard: {
+ mc: [
+  ['¿Cómo define Rothbard al Estado?', 'Como la organización que mantiene el monopolio del uso de la fuerza en un territorio y se financia con coerción.', ['Como la voluntad de todos.','Como una empresa voluntaria.','Como un contrato social.'], 'Por eso dice que “no es nosotros”.'],
+  ['¿Qué distingue medios económicos de medios políticos?', 'Los económicos son producir e intercambiar voluntariamente; los políticos, apropiarse por la fuerza de lo producido por otros.', ['Son sinónimos.','Los económicos son el impuesto.','Los políticos son el comercio.'], 'El Estado sería la organización de los medios políticos.'],
+  ['¿Qué recursos usa el Estado para asegurarse apoyo?', 'Privilegios a seguidores, alianza con intelectuales, tradición, miedo y culpa.', ['Solo la fuerza física.','Solo el voto.','Solo la educación.'], 'Necesita legitimarse ideológicamente.'],
+  ['¿Qué significa que el Estado “trasciende sus límites”?', 'Que las reglas creadas para limitarlo (constituciones, soberanía) terminan usadas para ampliar su poder.', ['Que respeta siempre sus límites.','Que no tiene límites escritos.','Que los límites funcionan siempre.'], 'Con ayuda de sus aliados intelectuales.'],
+  ['¿Qué problema ve con los tribunales que controlan al gobierno?', 'Que son parte del Estado: el gobierno es juez de su propia causa.', ['Que son demasiado lentos.','Que son muy caros.','Que son independientes.'], 'El control legitima el poder en vez de limitarlo.']
+ ],
+ ap: [
+  ['En La Pampa el Tribunal de Cuentas, la Fiscalía de Investigaciones Administrativas y el Consejo de la Magistratura son organismos del propio Estado que controlan al Estado.', '¿Cuál sería la objeción de Rothbard?', 'Que son parte del mismo Estado, así que el control puede legitimarlo en vez de limitarlo.', ['Que son demasiado baratos.','Que no existen.','Que son privados.'], 'El “juez de su propia causa”.'],
+  ['La reelección del gobernador en La Pampa se discutió en las reformas de 1994 y 1999.', '¿Cómo vería Rothbard que se estiren los límites?', 'Como una muestra de que los límites escritos se reinterpretan en favor del poder.', ['Como una garantía.','Como un error técnico.','Como irrelevante.'], 'Los críticos responden que los controles y las elecciones corrigen abusos.'],
+  ['Los impuestos pampeanos (ingresos brutos, inmuebles, automotores, sellos) se cobran por ley.', '¿Cómo los ve un libertario y cómo un liberal clásico?', 'El libertario los ve como coerción; el clásico, como precio de las instituciones que protegen derechos.', ['Ambos los ven igual.','Ninguno los discute.','Ambos piden más impuestos.'], 'Es la diferencia entre Rothbard y Bastiat/Mill.']
+ ],
+ con: { tesis:'El Estado no es “nosotros”: es una organización que monopoliza la fuerza y se financia con coerción.', args:['Hay dos formas de obtener riqueza: medios económicos (producir e intercambiar) y medios políticos (apropiarse de lo producido).','El Estado se legitima con intelectuales, tradición y miedo, y estira sus límites.'], obj:'Sin monopolio legítimo de la fuerza habría más violencia; Bastiat y Mill aceptan un Estado limitado, y los controles y las elecciones pueden corregir abusos.', pampa:'Los controles pampeanos (Tribunal de Cuentas, jueces) son del propio Estado; aplicado al caso, la pregunta es qué tan independientes son.', conecta:'Es la postura más radical de las lecturas (libertaria). Se contrasta con Bastiat, Mill y Constant (liberalismo clásico).' }
+},
+hazlitt: {
+ mc: [
+  ['¿Cuál es “la lección” de Hazlitt?', 'Evaluar los efectos de una política a largo plazo y sobre toda la comunidad, no solo los inmediatos sobre un grupo.', ['Mirar solo el efecto inmediato.','Beneficiar al grupo más grande.','Priorizar el empleo siempre.'], 'El mal economista mira solo lo directo y visible.'],
+  ['¿Por qué las obras públicas no son “gratis”?', 'Porque se pagan con impuestos hoy o deuda mañana; el dinero que va a B se sacó a A.', ['Porque las paga la Nación.','Porque generan ingresos propios.','Porque no cuestan nada.'], 'Aplazar el pago solo cambia la fecha.'],
+  ['¿Qué relación plantea entre producción y empleo?', 'La producción es el fin y el empleo el medio; el pleno empleo es consecuencia de la plena producción.', ['El empleo es el fin.','Son independientes.','El empleo crea producción siempre.'], 'Se puede tener empleo sin producción plena, no al revés.'],
+  ['¿Cómo argumenta contra el salario mínimo?', 'Un salario es un precio; fijarlo sobre el valor del trabajo deja sin contratar a quien vale menos.', ['Lo ve como una mejora segura.','Cree que baja los precios.','Dice que no afecta al empleo.'], 'Cambia salario bajo por paro. (Hay estudios empíricos que muestran efectos ambiguos.)'],
+  ['¿Cuál es el error básico que alimenta el “hechizo” de la inflación?', 'Confundir dinero con riqueza.', ['Pensar que el oro es inútil.','Creer que los precios no suben.','Creer que no hay emisión.'], 'Emitir no crea riqueza, la traslada.']
+ ],
+ ap: [
+  ['Los apuntes explican que los impuestos son también política económica, y que la coparticipación primaria (ley 23.548) reparte 42,34 a Nación y 54,66 a provincias.', '¿Qué pregunta de Hazlitt aplica al gasto provincial financiado con coparticipación?', '¿Quién paga y qué efectos tiene sobre los otros grupos y a largo plazo?', ['¿Cuánto recibe La Pampa?','¿Qué partido gobierna?','¿Cuándo se vota?'], 'Todo gasto se paga de algún modo.'],
+  ['El art. 45 de la Constitución pampeana limita la deuda al 25% de la renta ordinaria y pide dos tercios.', '¿Cómo se relaciona con la “financiación deficitaria” de Hazlitt?', 'Es un freno para no pagar hoy con impuestos del futuro.', ['Es un permiso para endeudarse sin límite.','Es un impuesto.','Es un subsidio.'], 'La regla busca hacer visible el costo futuro.'],
+  ['Una ley provincial propone subir un piso salarial por decreto.', 'Desde Hazlitt, ¿qué riesgo plantea y cómo respondería un crítico?', 'Hazlitt: menos contratación; el crítico: efectos empíricos pequeños o ambiguos y beneficio para los trabajadores.', ['Ambos dicen que no pasa nada.','Ambos dicen que sube el empleo.','Nadie se opone.'], 'Es un debate empírico abierto.']
+ ],
+ con: { tesis:'Hay que evaluar las políticas por sus efectos a largo plazo y sobre toda la comunidad.', args:['Todo gasto público se paga hoy (impuestos) o mañana (deuda, inflación).','El objetivo es la producción; el empleo es el medio.'], obj:'Con capacidad ociosa, el gasto público puede aumentar producción y empleo; hay estudios con efectos pequeños o ambiguos de ciertos salarios mínimos.', pampa:'Presupuesto (art. 68 inc. 13) y límite de deuda (art. 45) son las reglas pampeanas que traducen esta lección.', conecta:'Es Bastiat (Se ve) aplicado a política económica; prepara el terreno para Ravier (moneda e inflación).' }
+},
+ravier: {
+ mc: [
+  ['¿Qué era el patrón oro y por qué terminó, según Ravier?', 'Billetes respaldados por oro canjeable; terminó en la Primera Guerra Mundial, cuando los gobiernos imprimieron moneda sin poder canjearla.', ['Un sistema de monedas de plata.','Un acuerdo que terminó en 1971.','Un impuesto al oro.'], 'Fue el fin del respaldo metálico.'],
+  ['¿En qué consiste el debate regla vs discrecionalidad?', 'En si la autoridad monetaria debe seguir una fórmula preestablecida o decidir caso por caso.', ['Si imprimir o no billetes.','Si tener banco central o no.','Si fijar precios.'], 'Es entre políticas activas.'],
+  ['¿Cómo cambió de posición Milton Friedman?', 'De políticas activas a reglas, porque los rezagos podían amplificar los ciclos; propuso un crecimiento del dinero del 3 al 5% anual.', ['De reglas a discrecionalidad.','Nunca cambió.','Defendió el patrón oro.'], 'Por los rezagos entre decisión y efecto.'],
+  ['¿Qué es la inconsistencia temporal (Kydland y Prescott)?', 'Que una política óptima hoy puede no serlo mañana; si la gente lo sabe, no cree en las promesas, por eso conviene atarse con reglas.', ['Que las políticas son siempre consistentes.','Que el tiempo no importa.','Que las reglas no funcionan.'], 'Ejemplo: prohibir construir en zonas inundables.'],
+  ['¿Cuál es la crítica propia de Ravier a ambos enfoques?', 'Que tanto regla como discrecionalidad son políticas activas que distorsionan precios, y la autoridad no puede acertar por falta de conocimiento.', ['Que la regla es perfecta.','Que la discrecionalidad es mejor.','Que no hay problema monetario.'], 'De ahí su defensa de la moneda libre.']
+ ],
+ ap: [
+  ['El art. 75 inc. 19 de la Constitución Nacional habla de defender el valor de la moneda.', '¿Cómo lo cuestionaría Ravier?', 'Diciendo que ninguna autoridad puede saber la cantidad correcta de dinero.', ['Diciendo que el valor se defiende imprimiendo más.','Diciendo que el oro no existe.','Diciendo que no importa.'], 'Es la “pretensión del conocimiento” de Hayek.'],
+  ['La Pampa tiene un banco provincial (caso Banco de La Pampa c/ Municipalidad de Santa Rosa, 2017) y límites constitucionales a la deuda (art. 45).', '¿Qué relación tiene el límite de deuda con la inconsistencia temporal?', 'Es una regla que ata las manos hoy para no ceder a la tentación política mañana.', ['Es un incentivo al gasto.','Es irrelevante.','Es un permiso.'], 'Las reglas dan credibilidad.'],
+  ['Una provincia financia déficit con emisión de bonos que circulan como moneda.', '¿Cuál es el riesgo desde la visión de Ravier?', 'Distorsionar precios relativos y ceder a la emisión por razones políticas.', ['Que nadie los acepte.','Que bajen los impuestos.','Ninguno.'], 'El monopolio estatal del dinero invita a emitir.']
+ ],
+ con: { tesis:'Ni la regla ni la discrecionalidad resuelven el problema monetario: la autoridad no puede conocer la cantidad correcta de dinero.', args:['Con el fin del patrón oro, los gobiernos pudieron emitir sin límite.','Las políticas activas distorsionan los precios relativos.'], obj:'Un banco central con reglas claras funcionó bien en muchos países y hace falta un prestamista de última instancia; la moneda libre es una propuesta teórica sin experiencias extendidas.', pampa:'El límite de deuda (art. 45) y el banco provincial son los puntos de contacto local con el debate.', conecta:'Cierra el recorrido: aplica a la moneda el argumento de Hayek (conocimiento) y el de Bastiat/Hazlitt (efectos ocultos de emitir).' }
+}
+};
 </script>
 <script>
 "use strict";
@@ -1208,7 +1408,7 @@ function T(id){
   if (!S.texts[id]) S.texts[id] = { hyp:'', read:{}, ans:{}, fb:{}, sum:{tesis:'',a1:'',a2:'',obj:''}, sumfb:'', deb:[], side:'def', t:0 };
   const x = S.texts[id];
   x.read = x.read || {}; x.ans = x.ans || {}; x.fb = x.fb || {}; x.deb = x.deb || [];
-  x.sum = x.sum || {tesis:'',a1:'',a2:'',obj:''}; x.side = x.side || 'def';
+  x.sum = x.sum || {tesis:'',a1:'',a2:'',obj:''}; x.side = x.side || 'def'; x.mc = x.mc || {}; x.ap = x.ap || {}; x.cc = x.cc || {};
   return x;
 }
 let dbRef = null, saveTimer = null;
@@ -1286,13 +1486,20 @@ function areaCard(label, ph, get, set, rows){
   ta.addEventListener('input', () => { set(ta.value); scheduleSave(); });
   return h('div', {class:'field'}, h('span', {}, label), ta);
 }
+function doneOf(id){
+  const x = S.texts[id] || {};
+  const Q = (window.QUIZ || {})[id];
+  return {
+    caso: !!(x.casoOk || (x.hyp || '').trim()),
+    leer: !!x.leerOk,
+    chequeo: !!Q && Q.mc.every((q,i) => x.mc && x.mc[i] !== undefined),
+    aplicar: !!Q && Q.ap.every((q,i) => x.ap && x.ap[i] !== undefined),
+    resumen: !!x.conOk
+  };
+}
 function progressOf(id){
-  const t = BYID[id]; if (!t) return 0;
-  const x = S.texts[id]; if (!x) return 0;
-  const nr = t.secciones.filter(s => x.read && x.read[s.id]).length;
-  const na = t.preguntas.filter((q,i) => (x.ans && (x.ans[i] || '').trim().length > 0)).length;
-  const hs = (x.sum && (x.sum.tesis || '').trim()) ? 1 : 0;
-  return (nr / t.secciones.length + na / t.preguntas.length + hs + ((x.hyp || '').trim() ? 1 : 0) + ((x.deb || []).length ? 1 : 0)) / 5;
+  if (!BYID[id]) return 0;
+  const d = doneOf(id); return Object.values(d).filter(Boolean).length / 5;
 }
 
 /* ---------- HOME ---------- */
@@ -1302,7 +1509,7 @@ function renderHome(){
   put(app, h('header', {},
     h('div', {class:'eyebrow'}, 'Compañero de lectura · Liberalismo'),
     h('h1', {}, 'Una hora por día, para entender de verdad'),
-    h('div', {class:'meta'}, 'Thiago · de lo más fácil a lo más difícil · cada texto tiene partida con casos de La Pampa, lectura guiada, chequeo, aplicación al debate y resumen. ', h('b', {}, done + ' de ' + LIB.items.length + ' terminados'), '. ', h('span', {id:'savest', class:'small'}, ''))
+    h('div', {class:'meta'}, 'Thiago · de lo más fácil a lo más difícil · cada texto: partida, lectura, chequeo, aplicación a La Pampa y conclusiones. ', h('b', {}, done + ' de ' + LIB.items.length + ' terminados'), '. ', h('span', {id:'savest', class:'small'}, ''))
   ));
 
   if (!CAN_STORE && !HAS_AI) put(app, h('div', {class:'warn'}, 'Atención: este navegador no permite guardar el progreso (pasa al abrir el archivo desde algunas apps de archivos). Abrí la versión online en Chrome, o usá “Exportar mi progreso” antes de cerrar.'));
@@ -1323,6 +1530,7 @@ function renderHome(){
     h('div', {class:'row'}, expBtn, h('button', {class:'btn sec', onclick: () => imp.click()}, 'Importar progreso'), imp),
     HAS_AI ? h('div', {class:'small'}, 'Estás dentro de claude.ai: además se guarda en tu cuenta.') : h('div', {class:'small'}, 'Las funciones con Claude son opcionales y solo aparecen si abrís la guía desde claude.ai. Todo lo demás funciona sin conexión.')));
 
+  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Contexto'), h('h2', {}, 'Cómo funciona La Pampa'), h('p', {class:'lead'}, 'Poderes, presupuesto, deuda, municipios y controles, con la Constitución y los apuntes. Sirve para entender los casos de “Aplicar”.'), h('a', {class:'btn', href:'#/pampa'}, 'Abrir la guía de La Pampa')));
   // Drive
   const drv = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Tus textos en Drive'), h('h2', {}, 'Acceso a la carpeta'),
     h('p', {class:'lead'}, 'Los epub son para la tablet; los PDF son los originales. Se abren en Drive (necesitás estar con tu cuenta).'));
@@ -1331,7 +1539,7 @@ function renderHome(){
 
   // plan
   put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Plan'), h('h2', {}, 'Orden de lectura'),
-    h('p', {class:'lead'}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer; el Chequeo y el Resumen podés dejarlos para el día siguiente.')));
+    h('p', {class:'lead'}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer.')));
   LIB.items.forEach(m => {
     const pr = progressOf(m.id), g = !!BYID[m.id];
     const it = h('button', { class:'item', onclick: () => { location.hash = '#/' + m.id; } },
@@ -1396,7 +1604,7 @@ function renderText(id){
 function buildCaso(t, x){
   const p = document.getElementById('p-caso');
   const pr = t.primer, ca = t.caso;
-  const hyp = h('textarea', { placeholder:'Escribí 2 o 3 líneas con lo que pensás. No hay respuesta incorrecta: después de leer la vas a comparar.', value:x.hyp, 'aria-label':'Mi hipótesis antes de leer' });
+  const hyp = h('textarea', { placeholder:'Opcional: anotá 2 o 3 líneas con lo que pensás.', value:x.hyp, 'aria-label':'Mi hipótesis antes de leer' });
   hyp.addEventListener('input', () => { x.hyp = hyp.value; scheduleSave(); });
   put(p, 
     h('div', {class:'card'},
@@ -1424,7 +1632,7 @@ function buildCaso(t, x){
       h('h3', {}, 'Preguntas para llevar a la lectura'),
       h('ol', {}, ca.preguntas.map(s => h('li', {}, s))),
       h('div', {class:'field'}, h('span', {}, 'Mi hipótesis antes de leer: ' + ca.hipotesis), hyp),
-      h('div', {class:'row'}, h('button', {class:'btn', onclick: () => goto('leer')}, 'Listo, a leer →'))
+      h('div', {class:'row'}, h('button', {class:'btn', onclick: () => { x.casoOk = true; scheduleSave(); refreshProgress(); goto('leer'); }}, 'Leí la partida, a leer →'))
     )
   );
 }
@@ -1434,85 +1642,115 @@ function buildLeer(t, x, m){
   const head = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Leé en tu epub'), h('h2', {}, m.modo === 'completo' ? 'Texto completo' : 'Solo estas partes'),
     h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque + (m.esencial ? ' Tenés una versión recortada en epub con solo estas partes.' : '')),
     m.nota ? h('div', {class:'warn'}, m.nota) : null,
-    h('div', {class:'links'}, m.esencial ? link(driveFile(m.esencial), 'Abrir epub esencial ↗', 'btn') : null, link(driveFile(m.epub), m.esencial ? 'Epub completo ↗' : 'Abrir epub en Drive ↗', m.esencial ? 'btn sec' : 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')),
-    h('p', {class:'lead'}, 'Abrí cada sección y marcala cuando la termines. La sección te dice cómo empieza en el epub, qué argumenta el autor y qué es dato u opinión.'));
+    h('div', {class:'links'}, m.esencial ? link(driveFile(m.esencial), 'Abrir epub esencial ↗', 'btn') : null, link(driveFile(m.epub), m.esencial ? 'Epub completo ↗' : 'Abrir epub en Drive ↗', m.esencial ? 'btn sec' : 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')));
   put(p, head);
-  t.secciones.forEach((s, i) => {
-    const d = h('details', {class: x.read[s.id] ? 'read' : ''},
-      h('summary', {}, h('span', {class:'n'}, String(i+1)),
-        h('span', {}, h('span', {class:'tt'}, s.title), h('span', {class:'st'}, s.start)),
-        h('span', {class:'chev'}, '›')),
-      h('div', {class:'body'},
-        h('div', {}, s.tags.map(tg => h('span', {class:'chip ' + tg[0]}, tg[1]))),
-        h('p', {}, s.resumen),
-        s.ejemplo ? h('div', {class:'ejemplo'}, h('b', {}, 'Ejemplo'), h('div', {}, s.ejemplo)) : null,
-        h('div', {class:'warn'}, h('b', {}, 'Ojo: '), s.nota),
-        (() => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.read[s.id];
-          cb.addEventListener('change', () => { x.read[s.id] = cb.checked; d.classList.toggle('read', cb.checked); scheduleSave(); });
-          return h('label', {class:'chk'}, cb, 'Terminé esta sección'); })()
-      ));
-    put(p, d);
-  });
-  // preguntarle a Claude
-  const q = h('textarea', { placeholder:'Anotá una frase que no entendiste o una duda. Queda guardada para revisarla después.', value:x.dudas || '', 'aria-label':'Dudas de la lectura' });
+  const long = m.mins > 25;
+  const done = h('div', {class:'card'});
+  const paintDone = () => {
+    done.replaceChildren(h('div', {class:'row'}, h('button', {class:'btn ' + (x.leerOk ? 'sec' : ''), onclick: () => { x.leerOk = !x.leerOk; scheduleSave(); paintDone(); refreshProgress(); }}, x.leerOk ? '✓ Leído (tocá para desmarcar)' : 'Terminé de leer'),
+      x.leerOk ? h('button', {class:'btn', onclick: () => goto('chequeo')}, 'Ir al Chequeo →') : null));
+  };
+  if (long) {
+    put(p, h('div', {class:'card'}, h('p', {class:'lead'}, 'Es un texto largo: usá las secciones como guía y como marcador de “por dónde voy”. No hace falta tildarlas todas; al terminar tocá “Terminé de leer”.')));
+    t.secciones.forEach((s, i) => {
+      const d = h('details', {class: x.read[s.id] ? 'read' : ''},
+        h('summary', {}, h('span', {class:'n'}, String(i+1)),
+          h('span', {}, h('span', {class:'tt'}, s.title), h('span', {class:'st'}, s.start)),
+          h('span', {class:'chev'}, '›')),
+        h('div', {class:'body'},
+          h('div', {}, s.tags.map(tg => h('span', {class:'chip ' + tg[0]}, tg[1]))),
+          h('p', {}, s.resumen),
+          s.ejemplo ? h('div', {class:'ejemplo'}, h('b', {}, 'Ejemplo'), h('div', {}, s.ejemplo)) : null,
+          h('div', {class:'warn'}, h('b', {}, 'Ojo: '), s.nota),
+          (() => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.read[s.id];
+            cb.addEventListener('change', () => { x.read[s.id] = cb.checked; d.classList.toggle('read', cb.checked); scheduleSave(); });
+            return h('label', {class:'chk'}, cb, 'Llegué hasta acá'); })()
+        ));
+      put(p, d);
+    });
+  } else {
+    put(p, h('div', {class:'card'}, h('h3', {}, 'Qué mirar mientras leés'),
+      t.secciones.map(s => h('p', {}, h('b', {}, s.title + ': '), s.resumen)),
+      h('div', {class:'small'}, 'Es un texto corto: no hace falta marcar sección por sección.')));
+  }
+  paintDone(); put(p, done);
+  const q = h('textarea', { placeholder:'Anotá una frase que no entendiste o una duda (opcional).', value:x.dudas || '', 'aria-label':'Dudas de la lectura' });
   q.addEventListener('input', () => { x.dudas = q.value; scheduleSave(); });
   const out = h('div', {class:'out'});
   const btn = HAS_AI ? h('button', {class:'btn sec', onclick: () => {
     const v = q.value.trim(); if (!v) return;
     ask(RULES + '\n\n' + ctxOf(t.id) + '\n\nThiago pregunta mientras lee: ' + v + '\nExplicale en simple, con un ejemplo corto. Si no está en el material, decí que no lo sabés.', out, btn);
   }}, 'Preguntarle a Claude') : null;
-  put(p, h('div', {class:'card'}, h('h3', {}, '¿Algo no se entiende?'), h('div', {class:'field'}, q), btn ? h('div', {class:'row'}, btn) : h('div', {class:'small'}, 'Tus dudas quedan guardadas. Si seguís sin entender, releé el glosario de la Partida o llevá la duda a claude.ai.'), out));
+  put(p, h('div', {class:'card'}, h('h3', {}, '¿Algo no se entiende? (opcional)'), h('div', {class:'field'}, q), btn ? h('div', {class:'row'}, btn) : null, out));
   put(p, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('caso')}, '← Partida'), h('button', {class:'btn', onclick: () => goto('chequeo')}, 'Chequeo →')));
+}
+
+/* opciones en orden estable (la correcta cae en una posición que depende de la pregunta) */
+function optsOf(id, i, ok, wrong, salt){
+  const n = wrong.length + 1; let k = 0;
+  const key = id + salt + i; for (let c = 0; c < key.length; c++) k = (k * 31 + key.charCodeAt(c)) % 997;
+  k = k % n; const arr = wrong.slice(); arr.splice(k, 0, ok);
+  return { arr, k };
+}
+function mcBlock(host, id, x, store, i, num, ctxBox, qtext, ok, wrong, why, onAns){
+  const { arr, k } = optsOf(id, i, ok, wrong, store);
+  const box = h('div', {class:'q'});
+  const fb = h('div', {class:'out'});
+  const letters = 'ABCD';
+  const btns = arr.map((o, j) => h('button', {class:'opt', type:'button', onclick: () => pick(j)}, h('span', {class:'lt'}, letters[j]), h('span', {}, o)));
+  function paint(){
+    const a = x[store][i];
+    btns.forEach((b, j) => {
+      b.classList.toggle('ok', a !== undefined && j === k);
+      b.classList.toggle('bad', a !== undefined && j === a && a !== k);
+      b.disabled = a !== undefined;
+    });
+    if (a !== undefined) { fb.classList.add('has'); fb.replaceChildren(h('b', {}, a === k ? '¡Bien! ' : 'No. La correcta es la ' + letters[k] + '. '), why); }
+  }
+  function pick(j){ x[store][i] = j; scheduleSave(); paint(); onAns && onAns(); refreshProgress(); }
+  put(box, h('div', {class:'qn'}, num), ctxBox, h('p', {}, qtext), h('div', {class:'opts'}, btns), fb);
+  paint(); host.append(box);
 }
 
 function buildChequeo(t, x, id){
   const p = document.getElementById('p-chequeo');
-  x.self = x.self || {}; x.shown = x.shown || {};
-  const card = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Chequeo'), h('h2', {}, '5 preguntas'),
-    h('p', {class:'lead'}, 'Contestá con tus palabras, sin mirar el texto. Recién cuando escribas tu respuesta podés ver el criterio de corrección y compararte vos mismo.'));
-  const tally = h('div', {class:'small', style:'margin:6px 0 10px'});
-  const upd = () => { const v = Object.values(x.self); tally.textContent = 'Autoevaluación: ' + v.filter(z => z === 'si').length + ' bien · ' + v.filter(z => z === 'med').length + ' a medias · ' + v.filter(z => z === 'no').length + ' para repasar'; };
-  upd(); put(card, tally);
-  t.preguntas.forEach((qq, i) => {
-    const ta = h('textarea', { placeholder:'Tu respuesta…', value:x.ans[i] || '', 'aria-label':'Respuesta ' + (i+1) });
-    ta.addEventListener('input', () => { x.ans[i] = ta.value; scheduleSave(); });
-    const crit = h('div', {class:'out'});
-    const rate = h('div', {class:'row'});
-    const paint = () => { rate.replaceChildren(); [['si','Lo tenía'],['med','A medias'],['no','No lo tenía']].forEach(([k,l]) => rate.append(h('button', {class:'btn ' + (x.self[i] === k ? '' : 'sec'), onclick: () => { x.self[i] = k; scheduleSave(); paint(); upd(); }}, (x.self[i] === k ? '✓ ' : '') + l))); };
-    const show = () => { crit.classList.add('has'); crit.replaceChildren(h('b', {}, 'Criterio: '), qq.rub); paint(); };
-    if (x.shown[i] || x.self[i]) show();
-    const btn = h('button', {class:'btn', onclick: () => {
-      if (!(x.ans[i] || '').trim()) { crit.classList.add('has'); crit.textContent = 'Escribí primero tu respuesta; después te muestro el criterio.'; return; }
-      x.shown[i] = true; scheduleSave(); show();
-    }}, 'Ver criterio y compararme');
-    const aiOut = h('div', {class:'out' + (x.fb[i] ? ' has' : '')}); aiOut.textContent = x.fb[i] || '';
-    const ai = HAS_AI ? h('button', {class:'btn sec', onclick: async () => {
-      const a = (x.ans[i] || '').trim(); if (!a) { aiOut.textContent = 'Escribí primero tu respuesta.'; aiOut.classList.add('has'); return; }
-      const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nPregunta: ' + qq.q + '\nCriterio de corrección (no lo copies textual): ' + qq.rub + '\nRespuesta de Thiago: ' + a + '\nCorregí en máximo 5 líneas: qué acertó, qué falta o está mal y cómo mejorarla. No pongas puntaje.', aiOut, ai);
-      if (r) { x.fb[i] = r; scheduleSave(); }
-    }}, 'Corregir con Claude (opcional)') : null;
-    put(card, h('div', {class:'q'}, h('div', {class:'qn'}, 'Pregunta ' + (i+1)), h('p', {}, qq.q), h('div', {class:'field'}, ta), h('div', {class:'row'}, btn, ai), crit, rate, (ai || x.fb[i]) ? aiOut : null));
+  const Q = (window.QUIZ || {})[id];
+  x.mc = x.mc || {}; x.cc = x.cc || {};
+  const card = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Chequeo'), h('h2', {}, '5 preguntas de opción múltiple'), h('p', {class:'lead'}, 'Tocá una opción: la respuesta y el porqué aparecen al instante. Pensalo antes de tocar.'));
+  const score = h('div', {class:'small', style:'margin:6px 0 10px'});
+  const upd = () => { const a = Object.keys(x.mc).length; const ok = Q ? Q.mc.filter((q, i) => x.mc[i] !== undefined && x.mc[i] === optsOf(id, i, q[1], q[2], 'mc').k).length : 0; score.textContent = a + ' de ' + (Q ? Q.mc.length : 0) + ' respondidas · ' + ok + ' bien'; };
+  put(card, score);
+  if (Q) Q.mc.forEach((q, i) => mcBlock(card, id, x, 'mc', i, 'Pregunta ' + (i+1), null, q[0], q[1], q[2], q[3], upd));
+  upd(); put(p, card);
+  // conceptos: marcar lo entendido
+  const cc = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Opcional'), h('h2', {}, 'Conceptos: ¿los entendiste?'), h('p', {class:'lead'}, 'Tocá “Entendí” o “Repasar” en cada uno. Los que marques para repasar quedan a mano.'));
+  t.glosario.forEach((g, i) => {
+    const row = h('div', {class:'q'}), r = h('div', {class:'row'});
+    const paint = () => { r.replaceChildren(...[['si','Entendí'],['no','Repasar']].map(([k,l]) => h('button', {class:'btn ' + (x.cc[i] === k ? '' : 'sec'), onclick: () => { x.cc[i] = k; scheduleSave(); paint(); }}, (x.cc[i] === k ? '✓ ' : '') + l))); };
+    paint();
+    put(row, h('details', {}, h('summary', {}, h('span', {class:'tt'}, g[0]), h('span', {class:'chev'}, '›')), h('div', {class:'body'}, h('p', {}, g[1]))), r);
+    cc.append(row);
   });
-  put(p, card, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('leer')}, '← Leer'), h('button', {class:'btn', onclick: () => goto('aplicar')}, 'Aplicar →')));
+  put(p, cc, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('leer')}, '← Leer'), h('button', {class:'btn', onclick: () => goto('aplicar')}, 'Aplicar →')));
 }
 
 function buildAplicar(t, x, id){
   const p = document.getElementById('p-aplicar');
-  x.app = x.app || {};
+  const Q = (window.QUIZ || {})[id];
+  x.ap = x.ap || {};
+  const solo = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Aplicar'), h('h2', {}, '3 casos de La Pampa'),
+    h('p', {class:'lead'}, 'Cada caso trae su contexto. Si algo de La Pampa no te suena, abrí la guía.'),
+    h('div', {class:'row'}, h('a', {class:'btn sec', href:'#/pampa'}, 'Cómo funciona La Pampa →')));
+  const score = h('div', {class:'small', style:'margin:6px 0 10px'});
+  const upd = () => { score.textContent = Object.keys(x.ap).length + ' de ' + (Q ? Q.ap.length : 0) + ' respondidas'; };
+  put(solo, score);
+  if (Q) Q.ap.forEach((q, i) => mcBlock(solo, id, x, 'ap', i, 'Caso ' + (i+1),
+    h('div', {class:'ejemplo'}, h('b', {}, 'Contexto La Pampa'), h('div', {}, q[0])), q[1], q[2], q[3], q[4], upd));
+  upd();
   const colDef = h('div', {class:'col'}, h('h4', {}, t.posturas.def[0]), t.posturas.def[1].map(s => h('p', {}, '• ' + s)));
   const colObj = h('div', {class:'col'}, h('h4', {}, t.posturas.obj[0]), t.posturas.obj[1].map(s => h('p', {}, '• ' + s)));
-  const solo = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Practicá solo'), h('h2', {}, 'Aplicalo a La Pampa'),
-    h('p', {class:'lead'}, 'Respondé con tus palabras. No hay respuesta única: usá las dos posturas de arriba para contrastar.'));
-  (t.caso.preguntas || []).forEach((qq, i) => {
-    const ta = h('textarea', { placeholder:'Tu respuesta…', value:x.app[i] || '', 'aria-label':'Aplicación ' + (i+1) });
-    ta.addEventListener('input', () => { x.app[i] = ta.value; scheduleSave(); });
-    put(solo, h('div', {class:'q'}, h('div', {class:'qn'}, 'Pregunta ' + (i+1)), h('p', {}, qq), h('div', {class:'field'}, ta)));
-  });
-  const st = h('textarea', { placeholder:'Escribí tu defensa en 3 líneas, la mejor objeción que te harían y cómo la responderías.', value:x.steel || '', 'aria-label':'Ejercicio de debate' });
-  st.addEventListener('input', () => { x.steel = st.value; scheduleSave(); });
-  put(solo, h('div', {class:'q'}, h('div', {class:'qn'}, 'Ejercicio de debate'), h('p', {}, 'Elegí una de las dos posturas y defendela. Después ponete del lado contrario y escribí su mejor argumento, como lo diría alguien que de verdad lo cree.'), h('div', {class:'field'}, st)));
-  const cards = [h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cómo lo leerían otros'), h('h2', {}, 'Dos posturas'), h('p', {class:'lead'}, 'Cada una como la defenderían sus propios defensores. No hay una “correcta” acá.'),
-      h('div', {class:'two'}, colDef, colObj)), solo];
+  const cards = [solo, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cómo lo leerían otros'), h('h2', {}, 'Dos posturas'), h('p', {class:'lead'}, 'Cada una como la defenderían sus propios defensores. No hay una “correcta” acá.'),
+      h('div', {class:'two'}, colDef, colObj))];
   if (HAS_AI) {
     const chat = h('div', {class:'chat'});
     const renderChat = () => { chat.replaceChildren(); x.deb.forEach(m => chat.append(h('div', {class:'bub ' + (m.r === 'u' ? 'u' : 'a')}, h('span', {class:'who'}, m.r === 'u' ? 'Vos' : 'Claude'), m.t))); };
@@ -1540,32 +1778,42 @@ function buildAplicar(t, x, id){
 
 function buildResumen(t, x, id){
   const p = document.getElementById('p-resumen');
-  x.chk = x.chk || {};
-  const f = (k, label, ph) => areaCard(label, ph, () => x.sum[k], v => { x.sum[k] = v; }, 3);
-  const out = h('div', {class:'out' + (x.sumfb ? ' has' : '')}); out.textContent = x.sumfb || '';
-  const btn = HAS_AI ? h('button', {class:'btn sec', onclick: async () => {
-    if (!(x.sum.tesis || '').trim()) { out.textContent = 'Escribí al menos la tesis.'; out.classList.add('has'); return; }
-    const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nResumen de 5 líneas de Thiago.\nTesis: ' + x.sum.tesis + '\nArgumento 1: ' + x.sum.a1 + '\nArgumento 2: ' + x.sum.a2 + '\nObjeción: ' + x.sum.obj + '\nHipótesis que tenía antes de leer: ' + (x.hyp || '(no escribió)') + '\nCorregí: ¿la tesis es la del autor?, ¿los argumentos son del autor?, ¿la objeción es la mejor de la otra postura? Máximo 6 líneas.', out, btn);
-    if (r) { x.sumfb = r; scheduleSave(); }
-  }}, 'Corregir con Claude (opcional)') : null;
-  const ref = h('div', {class:'out'});
-  const refBtn = h('button', {class:'btn', onclick: () => {
-    if (!(x.sum.tesis || '').trim()) { ref.classList.add('has'); ref.textContent = 'Escribí primero al menos la tesis.'; return; }
-    ref.classList.add('has');
-    ref.replaceChildren(h('b', {}, 'Ideas centrales del autor (para comparar):'), h('ol', {}, t.primer.ideas.map(s => h('li', {}, s))), h('b', {}, t.posturas.obj[0]), h('ul', {}, t.posturas.obj[1].map(s => h('li', {}, s))));
-  }}, 'Comparar con la guía');
-  const chks = [['own','Mi tesis es la del autor, no una opinión mía'],['args','Mis dos argumentos son del autor'],['objok','Mi objeción es la mejor de la otra postura'],['words','Lo escribí con mis palabras, sin copiar']];
-  const chkBox = h('div', {}, chks.map(([k,l]) => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.chk[k]; cb.addEventListener('change', () => { x.chk[k] = cb.checked; scheduleSave(); }); return h('label', {class:'chk'}, cb, l); }));
+  const Q = (window.QUIZ || {})[id], c = Q && Q.con;
+  const done = h('div', {class:'row'});
+  const paintDone = () => { done.replaceChildren(h('button', {class:'btn ' + (x.conOk ? 'sec' : ''), onclick: () => { x.conOk = !x.conOk; scheduleSave(); paintDone(); refreshProgress(); }}, x.conOk ? '✓ Terminado (tocá para desmarcar)' : 'Listo, terminé este texto'),
+    x.conOk ? h('a', {class:'btn', href:'#/'}, 'Volver a la biblioteca') : null); };
+  paintDone();
+  const notes = h('textarea', { placeholder:'Si querés, anotá acá tus conclusiones con tus palabras (opcional).', value:x.notes || '', 'aria-label':'Mis notas' });
+  notes.addEventListener('input', () => { x.notes = notes.value; scheduleSave(); });
   put(p,
-    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cierre'), h('h2', {}, 'Resumen de 5 líneas'), h('p', {class:'lead'}, 'Tesis, dos argumentos y una objeción, con tus palabras.'),
-      x.hyp ? h('div', {class:'ejemplo'}, h('b', {}, 'Mi hipótesis inicial'), h('div', {}, x.hyp)) : null,
-      f('tesis', 'Tesis (1 línea)', 'Lo central que sostiene el autor.'),
-      f('a1', 'Argumento 1', 'Una razón que da el autor.'),
-      f('a2', 'Argumento 2', 'Otra razón que da el autor.'),
-      f('obj', 'Objeción', 'La mejor objeción que le harían (de “Cómo lo leerían otros”).'),
-      h('div', {class:'row'}, refBtn, btn), ref, out, h('h3', {}, 'Autoevaluación'), chkBox),
-    h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('aplicar')}, '← Aplicar'), h('a', {class:'btn', href:'#/'}, 'Volver a la biblioteca'))
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cierre'), h('h2', {}, 'Conclusiones'),
+      h('p', {class:'lead'}, 'Esto es lo que te tenés que llevar de este texto.'),
+      c ? [
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'Tesis'), h('p', {}, c.tesis)),
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'Dos argumentos'), h('ol', {}, c.args.map(s => h('li', {}, s)))),
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'La objeción principal'), h('p', {}, c.obj)),
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'En La Pampa'), h('p', {}, c.pampa), h('a', {class:'mini', href:'#/pampa'}, 'Ver cómo funciona La Pampa →')),
+        h('div', {class:'q'}, h('div', {class:'qn'}, 'Cómo conecta con otras lecturas'), h('p', {}, c.conecta))
+      ] : null,
+      h('div', {class:'field'}, h('span', {}, 'Mis notas (opcional)'), notes)),
+    h('div', {class:'card'}, done),
+    h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('aplicar')}, '← Aplicar'))
   );
+}
+
+function renderPampa(){
+  cur = null;
+  const app = document.getElementById('app'); app.replaceChildren();
+  const P = window.PAMPA;
+  put(app, h('a', {class:'back', href: S.last && META[S.last] ? '#/' + S.last : '#/'}, '← Volver'),
+    h('header', {}, h('div', {class:'eyebrow'}, 'Contexto'), h('h1', {}, 'Cómo funciona La Pampa'), h('div', {class:'meta'}, P.intro)));
+  P.secciones.forEach(s => {
+    const d = h('details', {open: false}, h('summary', {}, h('span', {class:'tt'}, s.title), h('span', {class:'chev'}, '›')),
+      h('div', {class:'body'}, s.items.map(i => h('div', {class:'q'}, h('div', {class:'qn'}, i.h), h('p', {}, i.t), h('div', {class:'small'}, 'Fuente: ' + i.src)))));
+    put(app, d);
+  });
+  put(app, h('div', {class:'warn'}, 'Los datos de la Constitución son del texto que subiste; los de “apuntes” vienen de las clases de Derecho Público Provincial; los de “Web” se buscaron en internet. Verificá el artículo vigente antes de citarlo en público.'));
+  window.scrollTo(0, 0);
 }
 
 /* ---------- navegación, temporizador, progreso ---------- */
@@ -1589,19 +1837,13 @@ function goto(id){
 function refreshProgress(){
   if (!cur) return;
   const t = BYID[cur], x = T(cur);
-  const dn = {
-    caso: !!(x.hyp || '').trim(),
-    leer: t.secciones.every(s => x.read[s.id]),
-    chequeo: t.preguntas.every((q,i) => (x.ans[i] || '').trim()),
-    aplicar: x.deb.length > 0,
-    resumen: !!(x.sum.tesis || '').trim()
-  };
+  const dn = doneOf(cur);
   PHASES.forEach(p => { const b = document.getElementById('ph-' + p.id); if (b) b.classList.toggle('done', !!dn[p.id]); });
 }
 function route(){
   stopTimer();
   const m = location.hash.match(/^#\/(\w+)/);
-  if (m && META[m[1]]) renderText(m[1]); else { cur = null; renderHome(); }
+  if (m && m[1] === 'pampa') { stopTimer(); renderPampa(); } else if (m && META[m[1]]) renderText(m[1]); else { cur = null; renderHome(); }
 }
 window.addEventListener('hashchange', route);
 route();
