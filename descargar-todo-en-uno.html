@@ -180,71 +180,68 @@ h2.sec{font-size:22px;margin:26px 0 4px}
 window.TEXTS = window.TEXTS || [];
 window.LIB = {
   folders: {
-    root:  { name: 'Carpeta Liberalismo (todo)', id: '1RQhUH7Z1TXQa-ziryEmcKZBjX7gkzEPt', sub: 'La carpeta madre, con epub y pdf' },
-    epub:  { name: 'Carpeta EPUB (para la tablet)', id: '1YTNTwzhUwdv7zCYQlAvJ3kn4P5Hgi86J', sub: '13 libros en epub' },
-    esencial: { name: 'Carpeta Esenciales (epubs recortados)', id: '1ZMkW8TFQeyeDpP9EpcrEQJPTu6VYnKmh', sub: '3 epubs con solo lo necesario: Bastiat, Hazlitt y Ravier' },
-    pdf:   { name: 'Carpeta PDF', id: '1RMrC-I3cUx8aPPnlaPVEEFgflQYnqDdH', sub: '11 PDF originales' }
+    root:  { name: 'Carpeta Liberalismo - Lectura de verano', id: '1jQOF0864kTKgMM5FcEdTqBC4pw5Y0R7A', sub: 'La carpeta madre: adentro hay una carpeta epub (para la tablet) y una carpeta pdf (los originales)' }
   },
   corrientes: [
-    ['Liberalismo clásico', 'Libertad individual, propiedad y Estado limitado a garantizar derechos. Siglos XVIII-XIX. Autores: Constant, Bastiat, Mill. Se pregunta cuánto poder le damos al Estado y con qué límites.'],
-    ['Escuela austríaca', 'Economía desde la acción individual, los precios como señales y el conocimiento disperso. Autores: Mises, Hayek. Critica la planificación central.'],
+    ['Liberalismo clásico', 'Libertad individual, propiedad y Estado limitado a garantizar derechos. Siglos XVII-XIX. Autores: Locke, Constant, Bastiat, Mill y, en Argentina, Alberdi. Se pregunta cuánto poder le damos al Estado y con qué límites.'],
+    ['Escuela austríaca', 'Economía desde la acción individual, los precios como señales y el conocimiento disperso. Autor en esta lista: Hayek. Critica la planificación central.'],
     ['Libertarismo', 'Lleva el principio de no agresión hasta el final: desconfía del Estado como institución. Autor en esta lista: Rothbard. Es la corriente más radical; otras la discuten.'],
-    ['Economía de mercado divulgativa', 'Textos pensados para explicar al público general los efectos de las políticas. Autor: Hazlitt (con raíces en la tradición de Bastiat).']
+    ['Economía de mercado divulgativa', 'Textos pensados para explicar al público general los efectos de las políticas. Autores: Read y Hazlitt (con raíces en la tradición de Bastiat).']
   ],
   /* orden de menor a mayor dificultad */
   items: [
     { id:'vargas',   n:1, title:'¿Qué significa ser liberal?', author:'Mario Vargas Llosa', year:2005, nivel:1, modo:'completo', mins:15,
       corriente:'Liberalismo clásico contemporáneo', area:'Libertades individuales',
-      epub:'1jDJOTjIfSJbCtC26CWhCKo0dxSAoy5GW', pdf:'1z53yGPFb4-rGyC-A-tVCci63gz2Aif62',
-      porque:'Conferencia corta. Te da el mapa general antes de entrar en los autores clásicos.' },
+      epub:'1soUCX78jdE1hLmHjqGX8RSMmYnxVlOxa', pdf:'1jQJnf8aXPasr5uDZNZ0-KIakzIvlg3w7',
+      porque:'Es la guía de entrada: una conferencia corta que te da el mapa general antes de entrar en los autores clásicos.' },
     { id:'estado',   n:2, title:'El Estado', author:'Frédéric Bastiat', year:1848, nivel:1, modo:'completo', mins:20,
       corriente:'Liberalismo clásico', area:'Estado e instituciones',
-      epub:'1IbeykZI4ioFEVx_jrkZttmeeOANo1YkJ', pdf:'1HdiaTlrU6VCdjw1VHZYgiQg6ow9kmsrb',
+      epub:'1IrQJsMgCxOWmZ3wQKTB3h9LxK4Zzcoyt', pdf:'19oXooa9aqtnTIb_gidYEyeOjLKCzF3GO',
       porque:'Breve, con ironía, y pega de lleno con presupuesto y deuda.' },
-    { id:'seve', esencial:'1Qm9ByheQAL2hHr4KFJf4ICxPiU2FWVEg',     n:3, title:'Lo que se ve y lo que no se ve', author:'Frédéric Bastiat', year:1850, nivel:1, modo:'partes',
+    { id:'seve',     n:3, title:'Lo que se ve y lo que no se ve', author:'Frédéric Bastiat', year:1850, nivel:1, modo:'partes',
       partes:'Capítulos I (El cristal roto), II (El despido), III (Los impuestos), V (Obras públicas), IX (El crédito) y XII (Derecho al trabajo).', mins:35,
       corriente:'Liberalismo clásico', area:'Estado e instituciones',
-      epub:'1vUOmJM9SGoK9F5yJLANWYXzIQnkmC5Wp', pdf:'1x52Ot0dBErXMIf1Qt6gUJCdIMGEFdozm',
-      porque:'Es la herramienta de análisis más útil para evaluar políticas: mirar el costo oculto. El resto de los capítulos (teatro, intermediarios, máquinas, Argelia, ahorro y lujo) se pueden dejar para después.' },
-    { id:'constant', n:4, title:'De la libertad de los antiguos comparada con la de los modernos', author:'Benjamin Constant', year:1819, nivel:2, modo:'completo', mins:40,
+      epub:'1Bo_8NBPHaaEzsPYZSgkFwKHfg95OhxYL', pdf:'1GiQy_zYFr0oSixvgRjweAJIAJpxBMQBo',
+      porque:'Es la herramienta de análisis más útil para evaluar políticas: mirar el costo oculto. Los otros capítulos (teatro, intermediarios, máquinas, Argelia, ahorro y lujo) se pueden dejar para después.' },
+    { id:'locke',    n:4, title:'Carta sobre la tolerancia', author:'John Locke', year:1689, nivel:2, modo:'completo', mins:100,
+      corriente:'Liberalismo clásico (origen)', area:'Libertades individuales',
+      epub:'1vrrSzcClBS-DM7l4iVU1Ni-mYgrS5FTt', pdf:'1veDTgoNYBLCqP3hDG0stDAs8pTa9PTHM',
+      porque:'Es el texto más antiguo de la lista y plantea la libertad de conciencia y hasta dónde llega el poder del Estado en asuntos de creencias. Tiene 41 páginas: leelo en 3 tandas.' },
+    { id:'constant', n:5, title:'De la libertad de los antiguos comparada con la de los modernos', author:'Benjamin Constant', year:1819, nivel:2, modo:'completo', mins:40,
       corriente:'Liberalismo clásico', area:'Libertades individuales',
-      epub:'1D46V5O3QdA0zta8i6fEUwDvw8ysDHI6I', pdf:'1PVeT5gThVSzhi5X-38pU19oooD82u7xZ',
+      epub:'1EKYAsiwjwQjGBt--UNku_rLhOGxRuAZ-', pdf:'1mAQrNLv7nhMKX842ZFJekw5RLytT8T3R',
       porque:'Una sola idea potente: qué es ser libre hoy. Sirve para pensar la participación política y la vida privada.' },
-    { id:'mill',     n:5, title:'Sobre la libertad (extractos)', author:'John Stuart Mill', year:1859, nivel:2, modo:'completo', mins:30,
+    { id:'mill',     n:6, title:'Sobre la libertad (extracto)', author:'John Stuart Mill', year:1859, nivel:2, modo:'completo', mins:30,
       corriente:'Liberalismo clásico / utilitarista', area:'Libertades individuales',
-      epub:'1Ez1V6H0RX8zQnLW_VjSjaE87HKqrh2u8', pdf:'1rSzm_B-XxJWgotF4-6PwtIOdICpsXTd6',
+      epub:'1ByJwy4LOPj7WdeuLEEnIkzjOOBOj0Hsu', pdf:'1rvPbbS6O_INzQAULrp8uKhwWDPuJvBz_',
       porque:'Es un extracto, así que se lee completo. Da el criterio para decidir cuándo el Estado puede limitar a una persona.',
       nota:'Tu PDF es solo un extracto del libro. Si querés el libro entero hay que conseguirlo aparte.' },
-    { id:'ley',      n:6, title:'La Ley', author:'Frédéric Bastiat', year:1850, nivel:2, modo:'completo', mins:90,
+    { id:'alberdi',  n:7, title:'La omnipotencia del Estado es la negación de la libertad individual (síntesis comentada)', author:'Juan Bautista Alberdi', year:1880, nivel:2, modo:'completo', mins:35,
+      corriente:'Liberalismo clásico argentino', area:'Estado e instituciones',
+      epub:'1n5sugWaTLcv6FeY5OvF-3eCJjWTGK_OE', pdf:'1u4iHlJQY0ftwfAG0c-ExMAHsO4bnUEq7',
+      porque:'Es el autor argentino de la lista y conecta el poder del Estado con la libertad individual en la historia de la región.',
+      nota:'Atención: el texto no es el discurso de Alberdi entero. Es una síntesis comentada de su trabajo de 1880, hecha por Carlos A. Sánchez Sañudo y Edgardo Manara (2003), con citas de Alberdi. Las opiniones del comentario son de ellos, no de Alberdi. Antes de citarlo en público, conviene buscar el original.' },
+    { id:'ley',      n:8, title:'La Ley', author:'Frédéric Bastiat', year:1850, nivel:2, modo:'completo', mins:90,
       corriente:'Liberalismo clásico', area:'Estado e instituciones',
-      epub:'1ZH-9gFhZpow6fcaI6RYxvVgZeNw42ndF', pdf:'1mlB4Ql86vDiEEhS3anjmk_GODF9hJ0Vu',
+      epub:'1ZYKezVtcA_LFyl_MTI1D7x31-KiKmO98', pdf:'1Sw8hnUD1-sB08jbZvwCDxGAK4oLmg271',
       porque:'Es la base conceptual del liberalismo clásico sobre qué es y qué no debería hacer la ley. Es largo: leelo en 3 o 4 tandas.' },
-    { id:'hayek',    n:7, title:'El uso del conocimiento en la sociedad', author:'Friedrich A. Hayek', year:1945, nivel:3, modo:'completo', mins:35,
+    { id:'read',     n:9, title:'Yo, el lápiz', author:'Leonard E. Read', year:1958, nivel:1, modo:'completo', mins:10,
+      corriente:'Economía de mercado divulgativa', area:'Estado e instituciones',
+      epub:'1nZ8udhqQYUZ2vViJKwXHmOJQtUjAtU-V', pdf:'1ms9RbUOboPa3jASuN97EcU2JaHTZKL1T',
+      porque:'Son 7 páginas. Muestra con un ejemplo cotidiano cómo cooperan miles de personas sin que nadie dé órdenes, y prepara la lectura de Hayek, que va justo después.' },
+    { id:'hayek',    n:10, title:'El uso del conocimiento en la sociedad', author:'Friedrich A. Hayek', year:1945, nivel:3, modo:'completo', mins:35,
       corriente:'Escuela austríaca', area:'Estado e instituciones',
-      epub:'1zdZojzb8tL6EQxdehshLmQM9-mS3z03e', pdf:'1VrKvWh-A6vQwTkbv3Y7tcH60ccrQJuH6',
-      porque:'Es corto pero denso. Explica por qué los precios y la descentralización importan; por eso va después de lo básico.' },
-    { id:'rothbard', n:8, title:'Anatomía del Estado', author:'Murray N. Rothbard', year:1974, nivel:3, modo:'completo', mins:60,
-      corriente:'Libertarismo', area:'Estado e instituciones',
-      epub:'19ayx2OO-_szAPUMEJgUGtnygwfimKs8V', pdf:'1h17erNA6nSqSZOA4Axciau7b8_y8UQxN',
-      porque:'Va más lejos que Bastiat. Conviene leerlo con Bastiat y Hayek ya hechos, para notar las diferencias entre corrientes.' },
-    { id:'hazlitt', esencial:'11dGJj009CjME44jnAKkx_uTWzVEY2-P1',  n:9, title:'La economía en una lección', author:'Henry Hazlitt', year:1946, nivel:2, modo:'partes',
+      epub:'1ek9pRVQdb_XFVceoy22d-fp3LgrzkCpv', pdf:'1BbdX4JdLHZKl3q4Vst-rOlHb0EEs26Rn',
+      porque:'Es corto pero denso. Explica por qué los precios y la descentralización importan; por eso va después de lo básico y de Yo, el lápiz.' },
+    { id:'hazlitt',  n:11, title:'La economía en una lección', author:'Henry Hazlitt', year:1946, nivel:2, modo:'partes',
       partes:'Capítulos 1 (La lección), 3 (Las obras públicas), 4 (Los impuestos), 8 (Soldados y burócratas), 9 (El empleo total), 17 (Salario mínimo) y 21 (La inflación).', mins:60,
       corriente:'Economía de mercado divulgativa', area:'Estado e instituciones',
-      epub:'16YFJrL9Gvt_uUZGkH0QesZgBv0Dgujdj', pdf:'1L4TBFs_AkODSGROYlT2zs85uMp9fp1uz',
+      epub:'1uE3tMDSIMqJf5hqSWwgsKHQgO1JDQDGN', pdf:'1lj-4IT2yOQ3JZrs46vfNCpGqBmgWnYiJ',
       porque:'Aplica el método de Bastiat a políticas concretas. Los capítulos elegidos son los que más sirven para analizar presupuesto, empleo y moneda; los demás son parecidos y se pueden dejar.' },
-    { id:'ravier', esencial:'1D5lSPIhaCCMuxdpz0RdLBJZneJowHF4T',   n:10, title:'En busca del pleno empleo (Libro Tercero)', author:'Adrián O. Ravier', year:2010, nivel:3, modo:'partes',
-      partes:'Introducción y Libro Tercero (regla monetaria versus discrecionalidad). El resto del libro, solo si más adelante te interesa economía en profundidad.', mins:90,
-      corriente:'Escuela austríaca / economía monetaria', area:'Estado e instituciones',
-      epub:'1kL3-6AyqIFGwlSVA0uzsjcSKUeeCRrIN', pdf:'1EicRiSnIQWLu3XJDMUcsNTCpER0Duh6u',
-      porque:'Es el más técnico de la lista. Dejalo para el final, cuando ya manejes los conceptos de los anteriores.' }
-  ],
-  extras: [
-    { title:'Pensamientos para hoy y para el futuro', author:'Ludwig von Mises', epub:'1Jev--4xNCobBZ-q7w3KqqZVoJk0mRgR3', pdf:'1g67vEotRjSUt2LbrVo9iezxVLd3tN5RB',
-      porque:'Opcional. Escuela austríaca; sirve como lectura de profundización cuando ya hayas leído Hayek.' },
-    { title:'La educación en una sociedad libre', author:'Alberto Benegas Lynch (h)', epub:'1yM3hIwOQdhUS7vrheYa7XYWbjdI3jneN', pdf:'1ctX3PYjnNSgPFCaK8MhPqPYKDQlv_c6J',
-      porque:'Opcional. Es la lectura indicada si más adelante querés analizar educación (área que dejaste fuera por ahora).' },
-    { title:'Rebelión en la granja', author:'George Orwell', epub:'19NyqnrZKax1gT_GaGyGpLTI6IGXIyXV_', pdf:'12ftX1Ejxvsr0PaNqirh8NH6N0qQIj52E',
-      porque:'Novela corta. No es un texto de teoría liberal, pero ilustra el abuso del poder y es una lectura liviana para un día cansado.' }
+    { id:'rothbard', n:12, title:'Anatomía del Estado', author:'Murray N. Rothbard', year:1974, nivel:3, modo:'completo', mins:60,
+      corriente:'Libertarismo', area:'Estado e instituciones',
+      epub:'1PAskKb0hwNXjwCYrXvx5qJr96SXKFFFk', pdf:'1gituZSlgcx7YmeIxM1Gb0yZcGplBRoMV',
+      porque:'Va más lejos que Bastiat. Conviene leerlo con Bastiat y Hayek ya hechos, para notar las diferencias entre corrientes.' }
   ]
 };
 </script>
@@ -1095,97 +1092,6 @@ window.LIB = {
   ctx: 'Texto: “La economía en una lección”, de Henry Hazlitt (1946), capítulos 1, 3, 4, 8, 9, 17 y 21. Tesis: examinar consecuencias de largo plazo y sobre todos los grupos; todo gasto público se paga con impuestos presentes o futuros; el objetivo es la producción, el empleo es el medio; un salario es un precio y el salario mínimo causa paro; la inflación seduce por confundir dinero con riqueza. Caso (apuntes de clase de Derecho Público Provincial): los impuestos también son política económica; coparticipación primaria (art. 3 ley 23.548: Nación 42,34; provincias 54,66; ATN 1,00; otro fondo 2,00) con distribución redistributiva; presupuesto (art. 68 inc. 13 CLP) y límite de deuda (art. 45 CLP).'
 });
 </script>
-<script>TEXTS.push({
-  id: 'ravier',
-  fecha: 'Libro de Adrián O. Ravier. Se lee el Libro Tercero (“Regla monetaria versus discrecionalidad”), que en el PDF empieza hacia la página 218. Es el texto más técnico de la lista.',
-  primer: {
-    titulo: 'Quién es Ravier y de qué trata el Libro Tercero',
-    quien: [
-      'Adrián O. Ravier es un economista argentino de la escuela austríaca; su biblioteca es la fuente de varios de los PDF que tenés. Este libro trata del desempleo y la política monetaria. El Libro Tercero se ocupa de una pregunta concreta: cuando un banco central maneja la cantidad de dinero, ¿debe seguir una regla fija o decidir caso por caso (discrecionalidad)?',
-      'El propio autor aclara que su objetivo no es una contribución original sino renovar la defensa de una moneda libre frente a los argumentos modernos que defienden el monopolio público de la moneda.'
-    ],
-    ideas: [
-      'Durante el siglo XIX y hasta principios del XX regía el patrón oro (los billetes respaldados por oro), con precios bastante estables. La Primera Guerra Mundial lo terminó porque los gobiernos necesitaron imprimir moneda sin poder canjearla por metal.',
-      'Con el fin del patrón oro nace la gestión “científica” de las variables monetarias (Keynes) y el debate: reglas o discrecionalidad.',
-      'Ravier sostiene que, aun con la mejor intención, una autoridad monetaria no puede acertar con la cantidad de dinero correcta, porque no tiene la información necesaria: es la “pretensión del conocimiento” de Hayek.'
-    ],
-    recuadro: ['Regla vs. discrecionalidad, en simple', 'Regla: el banco central se compromete de antemano a una fórmula (por ejemplo, que el dinero crezca un porcentaje fijo por año). Discrecionalidad: el banco central decide mes a mes según la situación. Ejemplo hipotético: es como un conductor que decide antes de salir que va a ir a 80 km/h, frente a uno que ajusta la velocidad a cada situación del camino.']
-  },
-  glosario: [
-    ['Patrón oro','Sistema en el que cada billete se respalda con una cantidad de oro que se puede canjear.'],
-    ['Banco central / autoridad monetaria','Organismo que controla la emisión de dinero y las tasas de interés en un país.'],
-    ['Política monetaria “activa”','Cuando la autoridad decide emitir más o menos dinero o cambiar la tasa de interés. Ravier dice que tanto la regla como la discrecionalidad son activas.'],
-    ['Precios relativos','Precios de unos bienes comparados con otros. Ravier sostiene que cambiar la cantidad de dinero los distorsiona.'],
-    ['Expectativas racionales','Idea de que la gente anticipa las decisiones futuras de las autoridades, por lo que las políticas sorpresa dejan de funcionar.'],
-    ['Inconsistencia temporal (Kydland y Prescott)','Una política óptima hoy puede dejar de serlo mañana, y si la gente lo sabe, no cree en las promesas. Por eso proponen reglas.'],
-    ['Dinero libre / desnacionalización del dinero','Propuesta de Hayek: que distintas instituciones privadas compitan en emitir dinero en vez de que lo haga un monopolio público.']
-  ],
-  caso: {
-    titulo: 'Moneda, deuda y bancos públicos en el esquema argentino',
-    lead: 'La política monetaria es una competencia nacional, pero afecta a las provincias. Datos de los apuntes de clase de Derecho Público Provincial para conectar con el texto.',
-    items: [
-      { h:'El Congreso y la moneda',
-        dice:'Los apuntes citan el art. 75 inc. 19 de la Constitución Nacional: el Congreso debe proveer, entre otras cosas, a la productividad de la economía nacional, la generación de empleo y la defensa del valor de la moneda.',
-        criollo:'La Constitución fija objetivos amplios (empleo, valor de la moneda) pero no dice cómo. Esa es justamente la discusión de regla o discrecionalidad.' },
-      { h:'Un banco público como agente financiero',
-        dice:'En el caso Banco de La Pampa c/ Municipalidad de Santa Rosa (2017), según los apuntes, una ordenanza permitía abrir cuentas en cualquier entidad financiera, dando prioridad al Banco de La Pampa y otros. El banco planteó la inconstitucionalidad con base en el art. 14 de su carta orgánica, que lo define como agente financiero del Estado provincial y caja obligada para el ingreso de rentas fiscales, depósitos de reparticiones oficiales y depósitos judiciales.',
-        criollo:'Hay un banco público con depósitos obligados. Eso es un privilegio frente a la competencia de otras entidades. No es “emisión de moneda”, pero ilustra la discusión sobre monopolios públicos en el sistema financiero.' },
-      { h:'Deuda provincial',
-        dice:'El art. 45 de la Constitución de La Pampa exige dos tercios para un empréstito y limita el servicio anual de la deuda al 25% de la renta ordinaria; el art. 46 agrega que el crédito no puede usarse para cubrir déficit de administración (ver el caso de “El Estado”).',
-        criollo:'Es una regla fija (como las que Ravier discute para la moneda): se decide de antemano y limita a quien gobierna.' }
-    ],
-    nota: 'Datos de apuntes de clase de Derecho Público Provincial. No tenemos acá información sobre cómo funciona hoy la política monetaria nacional: para evaluarla hay que usar datos actuales del Banco Central.',
-    preguntas: [
-      'Los topes de deuda del art. 45 de La Pampa, ¿son una “regla” o una “discrecionalidad”? ¿Qué ventaja y qué riesgo tienen?',
-      '¿Qué diferencia hay entre una regla fiscal que limita a un gobierno y una autoridad monetaria que actúa por reglas?',
-      'Si la moneda la emite un monopolio público, ¿quién controla al controlador?'
-    ],
-    hipotesis: '¿Es mejor limitar a un gobierno con reglas fijas o dejarlo decidir según cada situación?'
-  },
-  secciones: [
-    { id:'a1', title:'Del patrón oro a la gestión “científica”', start:'Empieza con “Durante el siglo XIX y hasta comienzos del siglo XX ha regido en el mundo el sistema monetario del patrón oro…”', tags:[['dat','Dato histórico'],['arg','Argumento']],
-      resumen:'Cuenta que el patrón oro daba estabilidad de precios y funcionaba como freno a los manipuladores monetarios. No sobrevivió a la Primera Guerra: los gobiernos necesitaron imprimir moneda sin poder canjearla. Keynes, a sus treinta años, presenció el cambio y escribió su Tract (1923) y su Treatise (1930). Para Keynes el dinero inconvertible llegaba para quedarse, y había que gestionarlo “científicamente”.',
-      ejemplo:null,
-      nota:'Parte de lo que Ravier presenta (estabilidad del patrón oro) se apoya en citas de otros autores, y hay economistas que discuten esa lectura histórica.' },
-    { id:'a2', title:'El debate: regla o discrecionalidad', start:'Empieza con “La literatura sobre la materia considera dos orígenes para el debate en estudio…”', tags:[['dat','Dato histórico'],['arg','Argumento']],
-      resumen:'Plantea el debate: ¿las autoridades deben actuar “discrecionalmente” (sin una fórmula preestablecida) o con reglas? Menciona dos orígenes: la discusión de 1913 sobre la Reserva Federal y los trabajos de Henry Simons, que propuso un marco estable de reglas definidas por ley (1936). Por el otro lado, Keynes defendía la discrecionalidad en los medios para suavizar los ciclos.',
-      ejemplo:null,
-      nota:'Es una descripción histórica; las posiciones de cada autor las resume Ravier desde su punto de vista.' },
-    { id:'a3', title:'Friedman: de la discrecionalidad a la regla', start:'Empieza con “2.2 John Maynard Keynes, el joven Milton Friedman y la discrecionalidad”', tags:[['dat','Dato (citas)'],['arg','Argumento']],
-      resumen:'Muestra que Milton Friedman, de joven, promovió políticas parecidas a las que hoy se llamarían keynesianas (un artículo de 1948 que proponía financiar déficit con emisión). Con el tiempo cambió: concluyó que los rezagos entre una decisión monetaria y su efecto (de seis a nueve meses sobre el ingreso nominal y otro tramo sobre los precios) hacen que la discrecionalidad pueda amplificar los ciclos. Defendió una regla casi automática: que la cantidad de dinero crezca entre 3 y 5% anual.',
-      ejemplo:'Es como ajustar la ducha cuando el agua caliente tarda en llegar: si respondés a lo que sentís ahora, te pasás hacia el otro lado.',
-      nota:'Los datos del cambio de posición y los porcentajes son de Friedman citado por Ravier. Cómo evaluar “rezagos” es un debate empírico.' },
-    { id:'a4', title:'Expectativas racionales e independencia del banco central', start:'Empieza con “2.4 Expectativas racionales, inconsistencia dinámica e independencia del banco central”', tags:[['arg','Argumento'],['dat','Dato (autores y años)']],
-      resumen:'Presenta a Robert Lucas (las expectativas racionales hacen que las políticas sorpresa pierdan efecto) y a Kydland y Prescott (1977): una política óptima ahora puede no serlo después (“inconsistencia temporal”); de ahí la propuesta de reglas. Da un ejemplo: si el gobierno promete no ayudar a quienes construyen en zonas inundables, igual construyen porque saben que el gobierno los ayudará; la solución es prohibir construir ahí. Menciona a Barro y Gordon (1983) y la idea de credibilidad y de bancos centrales independientes.',
-      ejemplo:'Un gobierno que promete no rescatar bancos y luego los rescata pierde credibilidad: la próxima vez nadie le cree.',
-      nota:'Esto lo exponen autores y cita Ravier; son enfoques de la economía académica, no solo austríaca.' },
-    { id:'a5', title:'La crítica de Ravier: ni regla ni discrecionalidad', start:'Empieza con “Una primera reflexión que debemos ensayar al comentado debate…” y “Reflexiones sobre la política monetaria activa y discrecional”', tags:[['op','Posición del autor'],['arg','Argumento central']],
-      resumen:'Sostiene que tanto aplicar reglas como actuar discrecionalmente implican una política monetaria activa: cualquier cantidad de dinero que decida emitir la autoridad distorsiona los precios relativos. Cita a Alberto Benegas Lynch (h): si la autoridad decide emitir al 7,8% o contraer al 2,4%, se distorsionan los precios relativos; la gente hubiera preferido revelar sus preferencias. La autoridad “necesariamente se equivoca”, no por mala fe ni incompetencia sino por la naturaleza del problema. Apela a Hayek y a su “pretensión del conocimiento”. De ahí su defensa de la moneda libre.',
-      ejemplo:null,
-      nota:'Esta es la posición del autor, no el consenso. Economistas monetaristas y keynesianos la discuten.' }
-  ],
-  preguntas: [
-    { q:'¿Qué era el patrón oro y por qué se terminó, según Ravier?', rub:'Sistema donde los billetes se respaldaban con oro canjeable. Se terminó con la Primera Guerra Mundial: los gobiernos necesitaron imprimir moneda sin poder canjearla por metal.' },
-    { q:'¿En qué consiste el debate entre regla y discrecionalidad?', rub:'En si la autoridad monetaria debe actuar con una fórmula preestablecida (regla) o decidir caso por caso para alcanzar un objetivo (discrecionalidad).' },
-    { q:'¿Cómo cambió de posición Milton Friedman y por qué?', rub:'De joven promovió políticas activas, incluso financiar déficit con emisión. Después defendió reglas porque los rezagos entre una decisión monetaria y su efecto hacen que la discrecionalidad pueda amplificar los ciclos; propuso que el dinero crezca entre 3 y 5% anual.' },
-    { q:'¿Qué es la inconsistencia temporal (Kydland y Prescott) y qué solución sugiere?', rub:'Que una política óptima hoy puede no serlo mañana; si la gente lo sabe, no cree en las promesas. Por eso es mejor atar las manos con reglas. Ejemplo: prohibir construir en zonas inundables.' },
-    { q:'¿Cuál es la crítica propia de Ravier a ambos enfoques?', rub:'Que tanto la regla como la discrecionalidad son políticas monetarias activas que distorsionan los precios relativos; la autoridad no puede acertar la cantidad correcta por falta de conocimiento (pretensión del conocimiento). De ahí su defensa de una moneda libre.' }
-  ],
-  posturas: {
-    def: ['Quienes comparten la visión de Ravier (austríacos) dirían…', [
-      'Ningún organismo puede conocer la cantidad óptima de dinero; cada decisión distorsiona precios relativos.',
-      'Un monopolio de la moneda en manos del Estado invita a emitir por razones políticas.',
-      'La competencia entre monedas o bancos disciplinaría más que cualquier regla.'
-    ]],
-    obj: ['Quienes lo critican (monetaristas, keynesianos, economía académica dominante) dirían…', [
-      'Un banco central con reglas claras o independencia funciona bien en la práctica y ha reducido la inflación en muchos países.',
-      'Sin una autoridad que actúe como prestamista de última instancia, las crisis financieras serían peores.',
-      'La moneda libre es una propuesta teórica sin experiencias extendidas que muestren que funcionaría mejor.'
-    ]]
-  },
-  ctx: 'Texto: “En busca del pleno empleo”, de Adrián O. Ravier, Libro Tercero: “Regla monetaria versus discrecionalidad”. Contenido: fin del patrón oro, Keynes y la gestión “científica”, el debate regla vs discrecionalidad (Simons, Keynes, Friedman con crecimiento del dinero del 3 al 5% anual), expectativas racionales (Lucas), inconsistencia temporal (Kydland y Prescott 1977), credibilidad (Barro y Gordon 1983), y la posición de Ravier: tanto la regla como la discrecionalidad son políticas activas que distorsionan precios relativos, y la autoridad no puede acertar (pretensión del conocimiento de Hayek); defensa de la moneda libre. Caso (apuntes de clase de Derecho Público Provincial): art. 75 inc. 19 CN (defensa del valor de la moneda); caso Banco de La Pampa c/ Municipalidad de Santa Rosa (2017); art. 45 CLP (deuda).'
-});
-</script>
 <script>window.PAMPA = {
   intro: 'Para entender las preguntas de “Aplicar” conviene saber cómo está armada la provincia. Esta guía junta lo que dice la Constitución de La Pampa (texto que subiste), lo que figura en los apuntes de clase de Derecho Público Provincial y algunos datos buscados en la web (con su fuente). Cada dato dice de dónde sale. Si vas a usar algo en un debate público, verificá el artículo vigente.',
   secciones: [
@@ -1351,7 +1257,7 @@ hayek: {
   ['El art. 42 CN prevé defensa de la competencia y control de monopolios.', '¿Cómo lo matizan los críticos de Hayek?', 'Con que los precios no reflejan costos sociales ni corrigen monopolios, y hace falta regulación.', ['Con que no hay monopolios.','Con que el Estado debe fijar precios.','Con que el mercado se corrige solo siempre.'], 'Aceptar a Hayek no implica rechazar toda regulación.'],
   ['Un municipio pampeano fija el precio de un servicio por ordenanza sin consultar a los prestadores.', 'Desde Hayek, ¿qué riesgo hay?', 'Perder la información que el precio transmitiría sobre escasez y costos.', ['Que el precio sea muy bajo.','Que sea muy alto.','Ninguno.'], 'Los precios coordinan conocimiento disperso.']
  ],
- con: { tesis:'El problema económico es usar un conocimiento disperso que nadie posee entero, y el sistema de precios lo coordina.', args:['El conocimiento clave es el local, que no se puede centralizar.','El precio resume información (como el estaño) sin necesidad de conocer las causas.'], obj:'Los precios no siempre reflejan costos sociales (contaminación, monopolios) y hoy hay tecnologías de datos que cambian el problema de la información.', pampa:'El federalismo (poderes no delegados, art. 121 CN) es una forma de aprovechar conocimiento local; el costo es la duplicidad y las diferencias entre provincias.', conecta:'Funda el argumento de Ravier (pretensión del conocimiento) y se conecta con Bastiat (costos ocultos).' }
+ con: { tesis:'El problema económico es usar un conocimiento disperso que nadie posee entero, y el sistema de precios lo coordina.', args:['El conocimiento clave es el local, que no se puede centralizar.','El precio resume información (como el estaño) sin necesidad de conocer las causas.'], obj:'Los precios no siempre reflejan costos sociales (contaminación, monopolios) y hoy hay tecnologías de datos que cambian el problema de la información.', pampa:'El federalismo (poderes no delegados, art. 121 CN) es una forma de aprovechar conocimiento local; el costo es la duplicidad y las diferencias entre provincias.', conecta:'Se conecta con Bastiat (costos ocultos) y con Yo, el lápiz, de Read, que muestra la misma idea con un ejemplo cotidiano.' }
 },
 rothbard: {
  mc: [
@@ -1381,22 +1287,7 @@ hazlitt: {
   ['El art. 45 de la Constitución pampeana limita la deuda al 25% de la renta ordinaria y pide dos tercios.', '¿Cómo se relaciona con la “financiación deficitaria” de Hazlitt?', 'Es un freno para no pagar hoy con impuestos del futuro.', ['Es un permiso para endeudarse sin límite.','Es un impuesto.','Es un subsidio.'], 'La regla busca hacer visible el costo futuro.'],
   ['Una ley provincial propone subir un piso salarial por decreto.', 'Desde Hazlitt, ¿qué riesgo plantea y cómo respondería un crítico?', 'Hazlitt: menos contratación; el crítico: efectos empíricos pequeños o ambiguos y beneficio para los trabajadores.', ['Ambos dicen que no pasa nada.','Ambos dicen que sube el empleo.','Nadie se opone.'], 'Es un debate empírico abierto.']
  ],
- con: { tesis:'Hay que evaluar las políticas por sus efectos a largo plazo y sobre toda la comunidad.', args:['Todo gasto público se paga hoy (impuestos) o mañana (deuda, inflación).','El objetivo es la producción; el empleo es el medio.'], obj:'Con capacidad ociosa, el gasto público puede aumentar producción y empleo; hay estudios con efectos pequeños o ambiguos de ciertos salarios mínimos.', pampa:'Presupuesto (art. 68 inc. 13) y límite de deuda (art. 45) son las reglas pampeanas que traducen esta lección.', conecta:'Es Bastiat (Se ve) aplicado a política económica; prepara el terreno para Ravier (moneda e inflación).' }
-},
-ravier: {
- mc: [
-  ['¿Qué era el patrón oro y por qué terminó, según Ravier?', 'Billetes respaldados por oro canjeable; terminó en la Primera Guerra Mundial, cuando los gobiernos imprimieron moneda sin poder canjearla.', ['Un sistema de monedas de plata.','Un acuerdo que terminó en 1971.','Un impuesto al oro.'], 'Fue el fin del respaldo metálico.'],
-  ['¿En qué consiste el debate regla vs discrecionalidad?', 'En si la autoridad monetaria debe seguir una fórmula preestablecida o decidir caso por caso.', ['Si imprimir o no billetes.','Si tener banco central o no.','Si fijar precios.'], 'Es entre políticas activas.'],
-  ['¿Cómo cambió de posición Milton Friedman?', 'De políticas activas a reglas, porque los rezagos podían amplificar los ciclos; propuso un crecimiento del dinero del 3 al 5% anual.', ['De reglas a discrecionalidad.','Nunca cambió.','Defendió el patrón oro.'], 'Por los rezagos entre decisión y efecto.'],
-  ['¿Qué es la inconsistencia temporal (Kydland y Prescott)?', 'Que una política óptima hoy puede no serlo mañana; si la gente lo sabe, no cree en las promesas, por eso conviene atarse con reglas.', ['Que las políticas son siempre consistentes.','Que el tiempo no importa.','Que las reglas no funcionan.'], 'Ejemplo: prohibir construir en zonas inundables.'],
-  ['¿Cuál es la crítica propia de Ravier a ambos enfoques?', 'Que tanto regla como discrecionalidad son políticas activas que distorsionan precios, y la autoridad no puede acertar por falta de conocimiento.', ['Que la regla es perfecta.','Que la discrecionalidad es mejor.','Que no hay problema monetario.'], 'De ahí su defensa de la moneda libre.']
- ],
- ap: [
-  ['El art. 75 inc. 19 de la Constitución Nacional habla de defender el valor de la moneda.', '¿Cómo lo cuestionaría Ravier?', 'Diciendo que ninguna autoridad puede saber la cantidad correcta de dinero.', ['Diciendo que el valor se defiende imprimiendo más.','Diciendo que el oro no existe.','Diciendo que no importa.'], 'Es la “pretensión del conocimiento” de Hayek.'],
-  ['La Pampa tiene un banco provincial (caso Banco de La Pampa c/ Municipalidad de Santa Rosa, 2017) y límites constitucionales a la deuda (art. 45).', '¿Qué relación tiene el límite de deuda con la inconsistencia temporal?', 'Es una regla que ata las manos hoy para no ceder a la tentación política mañana.', ['Es un incentivo al gasto.','Es irrelevante.','Es un permiso.'], 'Las reglas dan credibilidad.'],
-  ['Una provincia financia déficit con emisión de bonos que circulan como moneda.', '¿Cuál es el riesgo desde la visión de Ravier?', 'Distorsionar precios relativos y ceder a la emisión por razones políticas.', ['Que nadie los acepte.','Que bajen los impuestos.','Ninguno.'], 'El monopolio estatal del dinero invita a emitir.']
- ],
- con: { tesis:'Ni la regla ni la discrecionalidad resuelven el problema monetario: la autoridad no puede conocer la cantidad correcta de dinero.', args:['Con el fin del patrón oro, los gobiernos pudieron emitir sin límite.','Las políticas activas distorsionan los precios relativos.'], obj:'Un banco central con reglas claras funcionó bien en muchos países y hace falta un prestamista de última instancia; la moneda libre es una propuesta teórica sin experiencias extendidas.', pampa:'El límite de deuda (art. 45) y el banco provincial son los puntos de contacto local con el debate.', conecta:'Cierra el recorrido: aplica a la moneda el argumento de Hayek (conocimiento) y el de Bastiat/Hazlitt (efectos ocultos de emitir).' }
+ con: { tesis:'Hay que evaluar las políticas por sus efectos a largo plazo y sobre toda la comunidad.', args:['Todo gasto público se paga hoy (impuestos) o mañana (deuda, inflación).','El objetivo es la producción; el empleo es el medio.'], obj:'Con capacidad ociosa, el gasto público puede aumentar producción y empleo; hay estudios con efectos pequeños o ambiguos de ciertos salarios mínimos.', pampa:'Presupuesto (art. 68 inc. 13) y límite de deuda (art. 45) son las reglas pampeanas que traducen esta lección.', conecta:'Es Bastiat (Se ve) aplicado a política económica.' }
 }
 };
 </script>
@@ -1597,11 +1488,12 @@ function renderHome(){
   put(app,
     sec('Plan de lectura', h('p', {}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer.'), h('p', {}, 'Tu progreso se guarda en este navegador y no pasa solo a otro dispositivo: para eso usá Exportar e Importar (menú lateral).')),
     sec('Corrientes en esta lista', LIB.corrientes.map(c => h('div', {class:'q'}, h('b', {}, c[0]), h('p', {}, c[1]))), h('div', {class:'small'}, 'Cada texto marca qué es argumento, qué es dato y qué es opinión del autor, y presenta las posturas contrarias como las defenderían sus propios defensores.')),
-    sec('Opcionales (sin guía todavía)', LIB.extras.map(e => h('div', {class:'driverow'}, h('div', {}, h('b', {}, e.title), h('div', {class:'small'}, e.author + ' · ' + e.porque)), h('div', {class:'links'}, link(driveFile(e.epub), 'epub ↗'), link(driveFile(e.pdf), 'pdf ↗'))))),
     sec('Pendientes', h('ul', {},
-      h('li', {}, 'Alberdi: el PDF de la biblioteca de Ravier no se pudo descargar desde acá (el sitio no es accesible). Para tenerlo en epub hay que subirlo vos.'),
+      h('li', {}, 'Guías todavía sin hacer: Locke (Carta sobre la tolerancia), Alberdi y Yo, el lápiz. Los otros nueve textos ya tienen guía.'),
+      h('li', {}, 'Alberdi: el texto que tenés es una síntesis comentada de 2003, no el discurso de 1880 completo.'),
       h('li', {}, 'Los casos de La Pampa salen de apuntes de clase de Derecho Público Provincial: antes de citarlos en público, verificá el texto vigente.'),
-      h('li', {}, 'Mill: tu PDF es solo un extracto, no el libro completo.'))));
+      h('li', {}, 'Mill: tu PDF es solo un extracto, no el libro completo.'),
+      h('li', {}, 'Bastiat (Lo que se ve y lo que no se ve) y Hazlitt: el epub trae solo los capítulos elegidos; el PDF tiene el texto completo.'))));
 }
 
 /* ---------- TEXTO ---------- */
@@ -1673,9 +1565,9 @@ function buildCaso(t, x){
 function buildLeer(t, x, m){
   const p = document.getElementById('p-leer');
   const head = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Leé en tu epub'), h('h2', {}, m.modo === 'completo' ? 'Texto completo' : 'Solo estas partes'),
-    h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque + (m.esencial ? ' Tenés una versión recortada en epub con solo estas partes.' : '')),
+    h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque + ' El epub ya trae solo estas partes; el PDF tiene el texto completo.'),
     m.nota ? h('div', {class:'warn'}, m.nota) : null,
-    h('div', {class:'links'}, m.esencial ? link(driveFile(m.esencial), 'Abrir epub esencial ↗', 'btn') : null, link(driveFile(m.epub), m.esencial ? 'Epub completo ↗' : 'Abrir epub en Drive ↗', m.esencial ? 'btn sec' : 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')));
+    h('div', {class:'links'}, link(driveFile(m.epub), 'Abrir epub ↗', 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.root.id), 'Carpeta Liberalismo ↗', 'btn sec')));
   put(p, head);
   const long = m.mins > 25;
   const done = h('div', {class:'card'});

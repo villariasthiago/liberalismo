@@ -186,7 +186,6 @@ h2.sec{font-size:22px;margin:26px 0 4px}
 <script src="data/hayek.js"></script>
 <script src="data/rothbard.js"></script>
 <script src="data/hazlitt.js"></script>
-<script src="data/ravier.js"></script>
 <script src="data/pampa.js"></script>
 <script src="data/quiz.js"></script>
 <script>
@@ -386,11 +385,12 @@ function renderHome(){
   put(app,
     sec('Plan de lectura', h('p', {}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer.'), h('p', {}, 'Tu progreso se guarda en este navegador y no pasa solo a otro dispositivo: para eso usá Exportar e Importar (menú lateral).')),
     sec('Corrientes en esta lista', LIB.corrientes.map(c => h('div', {class:'q'}, h('b', {}, c[0]), h('p', {}, c[1]))), h('div', {class:'small'}, 'Cada texto marca qué es argumento, qué es dato y qué es opinión del autor, y presenta las posturas contrarias como las defenderían sus propios defensores.')),
-    sec('Opcionales (sin guía todavía)', LIB.extras.map(e => h('div', {class:'driverow'}, h('div', {}, h('b', {}, e.title), h('div', {class:'small'}, e.author + ' · ' + e.porque)), h('div', {class:'links'}, link(driveFile(e.epub), 'epub ↗'), link(driveFile(e.pdf), 'pdf ↗'))))),
     sec('Pendientes', h('ul', {},
-      h('li', {}, 'Alberdi: el PDF de la biblioteca de Ravier no se pudo descargar desde acá (el sitio no es accesible). Para tenerlo en epub hay que subirlo vos.'),
+      h('li', {}, 'Guías todavía sin hacer: Locke (Carta sobre la tolerancia), Alberdi y Yo, el lápiz. Los otros nueve textos ya tienen guía.'),
+      h('li', {}, 'Alberdi: el texto que tenés es una síntesis comentada de 2003, no el discurso de 1880 completo.'),
       h('li', {}, 'Los casos de La Pampa salen de apuntes de clase de Derecho Público Provincial: antes de citarlos en público, verificá el texto vigente.'),
-      h('li', {}, 'Mill: tu PDF es solo un extracto, no el libro completo.'))));
+      h('li', {}, 'Mill: tu PDF es solo un extracto, no el libro completo.'),
+      h('li', {}, 'Bastiat (Lo que se ve y lo que no se ve) y Hazlitt: el epub trae solo los capítulos elegidos; el PDF tiene el texto completo.'))));
 }
 
 /* ---------- TEXTO ---------- */
@@ -462,9 +462,9 @@ function buildCaso(t, x){
 function buildLeer(t, x, m){
   const p = document.getElementById('p-leer');
   const head = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Leé en tu epub'), h('h2', {}, m.modo === 'completo' ? 'Texto completo' : 'Solo estas partes'),
-    h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque + (m.esencial ? ' Tenés una versión recortada en epub con solo estas partes.' : '')),
+    h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque + ' El epub ya trae solo estas partes; el PDF tiene el texto completo.'),
     m.nota ? h('div', {class:'warn'}, m.nota) : null,
-    h('div', {class:'links'}, m.esencial ? link(driveFile(m.esencial), 'Abrir epub esencial ↗', 'btn') : null, link(driveFile(m.epub), m.esencial ? 'Epub completo ↗' : 'Abrir epub en Drive ↗', m.esencial ? 'btn sec' : 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')));
+    h('div', {class:'links'}, link(driveFile(m.epub), 'Abrir epub ↗', 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.root.id), 'Carpeta Liberalismo ↗', 'btn sec')));
   put(p, head);
   const long = m.mins > 25;
   const done = h('div', {class:'card'});
