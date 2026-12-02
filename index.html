@@ -381,7 +381,7 @@ function renderHome(){
       h('div', {class:'pc'}, pr >= 0.99 ? '✓ Listo' : pr > 0 ? Math.round(pr*100) + '%' : '')));
   });
   put(app, h('h2', {class:'sec'}, 'Más información'));
-  const sec = (title, ...kids) => h('details', {class:'more'}, h('summary', {}, h('span', {class:'tt'}, title), h('span', {class:'chev'}, '›')), h('div', {class:'body'}, kids));
+  const sec = (title, ...kids) => h('details', {class:'more'}, h('summary', {}, h('span', {class:'tt'}, title), h('span', {class:'chev'}, '›')), put(h('div', {class:'body'}), kids));
   put(app,
     sec('Plan de lectura', h('p', {}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer.'), h('p', {}, 'Tu progreso se guarda en este navegador y no pasa solo a otro dispositivo: para eso usá Exportar e Importar (menú lateral).')),
     sec('Corrientes en esta lista', LIB.corrientes.map(c => h('div', {class:'q'}, h('b', {}, c[0]), h('p', {}, c[1]))), h('div', {class:'small'}, 'Cada texto marca qué es argumento, qué es dato y qué es opinión del autor, y presenta las posturas contrarias como las defenderían sus propios defensores.')),
