@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compañero de lectura · Liberalismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var __t=localStorage.getItem('lib-theme');if(__t)document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
+<style>
+:root{
+  --bg:#f5f0e6; --card:#fffdf8; --ink:#2a2620; --muted:#6b6358; --line:#e1d8c4;
+  --accent:#8a3b1f; --accent-ink:#fff; --soft:#f0e8d7;
+  --arg:#1d4f8a; --dat:#2f6b3a; --op:#8a5a00;
+  --argbg:#e5eef9; --datbg:#e4f1e6; --opbg:#f8eed6;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#1b1916; --card:#25221e; --ink:#ece6da; --muted:#a79f90; --line:#3a352d;
+    --accent:#e08a5f; --accent-ink:#1b1916; --soft:#2d2924;
+    --arg:#8dbbf0; --dat:#8fcf9b; --op:#e6b960;
+    --argbg:#1f2a38; --datbg:#1f2e23; --opbg:#352c18;
+  }
+}
+
+@media all{:root[data-theme="dark"]{--bg:#1b1916; --card:#25221e; --ink:#ece6da; --muted:#a79f90; --line:#3a352d;
+    --accent:#e08a5f; --accent-ink:#1b1916; --soft:#2d2924;
+    --arg:#8dbbf0; --dat:#8fcf9b; --op:#e6b960;
+    --argbg:#1f2a38; --datbg:#1f2e23; --opbg:#352c18;}}
+/* Modo papel: blanco y negro para e-reader / modo lectura */
+:root[data-theme="bw"]{
+  --bg:#fff; --card:#fff; --ink:#000; --muted:#222; --line:#000;
+  --accent:#000; --accent-ink:#fff; --soft:#fff;
+  --arg:#000; --dat:#000; --op:#000; --argbg:#fff; --datbg:#fff; --opbg:#fff;
+}
+:root[data-theme="bw"] body{font-size:20px;line-height:1.65}
+:root[data-theme="bw"] a{color:#000;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="bw"] .card,:root[data-theme="bw"] details,:root[data-theme="bw"] .mini,:root[data-theme="bw"] .ph{border:1.5px solid #000;box-shadow:none}
+:root[data-theme="bw"] .ph.on{background:#000;color:#fff;box-shadow:none}
+:root[data-theme="bw"] .ph.on small{color:#fff}
+:root[data-theme="bw"] .ph.done .dot{background:#000;border-color:#000}
+:root[data-theme="bw"] .chip{border:1.5px solid #000;border-radius:4px;background:#fff;color:#000}
+:root[data-theme="bw"] .chip.arg{border-style:solid}
+:root[data-theme="bw"] .chip.dat{border-style:dashed}
+:root[data-theme="bw"] .chip.op{border-style:dotted;border-width:2.5px}
+:root[data-theme="bw"] .warn{background:#fff;border:1.5px dashed #000}
+:root[data-theme="bw"] .ejemplo{border-left:4px solid #000}
+:root[data-theme="bw"] details.read{border-width:3px}
+:root[data-theme="bw"] .phases{border-bottom:2px solid #000}
+:root[data-theme="bw"] *{transition:none!important;animation:none!important}
+.themebtn{position:fixed;right:12px;bottom:12px;z-index:20;font-family:var(--sans);font-size:13px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+@media print{.themebtn{display:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 80px}
+header{padding:22px 0 10px}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:30px;line-height:1.15;margin:6px 0 6px;font-weight:600}
+.meta{font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.5}
+.meta b{color:var(--ink);font-weight:500}
+a{color:var(--accent)}
+.phases{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.phaserow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.phaserow::-webkit-scrollbar{display:none}
+.ph{flex:1 0 auto;min-width:92px;font-family:var(--sans);font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;min-height:48px;cursor:pointer;text-align:left}
+.ph small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.ph.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+.ph .dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);margin-right:6px;vertical-align:middle}
+.ph.done .dot{background:var(--dat);border-color:var(--dat)}
+.timerbar{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.timerbar .t{font-variant-numeric:tabular-nums;font-size:18px;font-weight:600;color:var(--ink);min-width:58px}
+.mini{font-family:var(--sans);font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.save{margin-left:auto;font-size:12px}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;margin:0 0 14px}
+.card h2{font-size:22px;margin:0 0 6px;font-weight:600}
+.card h3{font-size:18px;margin:14px 0 4px;font-weight:600}
+.lead{color:var(--muted);margin:0 0 10px}
+.chip{display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin:0 6px 4px 0}
+.chip.arg{background:var(--argbg);color:var(--arg)}
+.chip.dat{background:var(--datbg);color:var(--dat)}
+.chip.op{background:var(--opbg);color:var(--op)}
+.chip.nv{background:var(--soft);color:var(--muted)}
+ul,ol{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 10px}
+details>summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:52px;display:flex;gap:12px;align-items:flex-start}
+details>summary::-webkit-details-marker{display:none}
+details>summary .n{font-family:var(--sans);font-weight:600;color:var(--accent);min-width:22px}
+details>summary .tt{font-weight:600}
+details>summary .st{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+details>summary .chev{margin-left:auto;color:var(--muted);font-family:var(--sans)}
+details[open]>summary .chev{transform:rotate(90deg)}
+details.read{border-color:var(--dat)}
+.body{padding:0 16px 14px}
+.body p{margin:8px 0}
+.ejemplo{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:10px 0}
+.ejemplo b{font-family:var(--sans);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.warn{background:var(--opbg);border-radius:10px;padding:8px 12px;font-family:var(--sans);font-size:13.5px;margin:10px 0}
+label.chk{display:flex;gap:10px;align-items:center;font-family:var(--sans);font-size:14px;margin-top:10px;min-height:40px}
+label.chk input{width:22px;height:22px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+textarea{min-height:92px}
+textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field{margin:10px 0}
+.field>span{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.btn{font-family:var(--sans);font-size:15px;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px;font-family:var(--sans);font-size:15px;line-height:1.5;display:none}
+.out.has{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.col{background:var(--soft);border-radius:12px;padding:12px 14px}
+.col h4{margin:0 0 4px;font-family:var(--sans);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.col p{margin:4px 0;font-size:16px}
+.q{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.q:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.qn{font-family:var(--sans);font-weight:600;color:var(--accent);font-size:13px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.bub{max-width:92%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-family:var(--sans);font-size:15px;line-height:1.5}
+.bub.u{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.bub.a{align-self:flex-start;background:var(--soft)}
+.bub .who{display:block;font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.small{font-size:13px;color:var(--muted);font-family:var(--sans)}
+/* biblioteca */
+.back{font-family:var(--sans);font-size:13px;margin:14px 0 0;display:inline-block}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px;color:var(--ink);cursor:pointer;font:inherit}
+.item:hover{border-color:var(--accent)}
+.item .nm{font-weight:600;font-size:18px;line-height:1.25}
+.item .au{font-family:var(--sans);font-size:13px;color:var(--muted);margin:2px 0 6px}
+.bar{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--dat)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.driverow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.driverow:first-of-type{border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script src="data/lib.js"></script>
+<script src="data/estado.js"></script>
+<script src="data/vargas.js"></script>
+<script src="data/seve.js"></script>
+<script src="data/constant.js"></script>
+<script src="data/mill.js"></script>
+<script src="data/ley.js"></script>
+<script src="data/hayek.js"></script>
+<script src="data/rothbard.js"></script>
+<script src="data/hazlitt.js"></script>
+<script src="data/ravier.js"></script>
+<script>
+"use strict";
+
+const PHASES = [
+  {id:'caso',    name:'Partida', min:5,  sub:'5 min'},
+  {id:'leer',    name:'Leer',    min:25, sub:'25 min'},
+  {id:'chequeo', name:'Chequeo', min:10, sub:'10 min'},
+  {id:'aplicar', name:'Aplicar', min:15, sub:'15 min'},
+  {id:'resumen', name:'Resumen', min:5,  sub:'5 min'}
+];
+const RULES = 'Sos un tutor de lectura de liberalismo para Thiago, secretario de la juventud en La Pampa, que es principiante. Respondé en español argentino (voseo), directo y conciso, sin saludos ni frases de cortesía; empezá la respuesta con "Thiago,". Explicá los términos técnicos en simple. No inventes datos, citas ni atribuciones: usá solo el material que te paso, y si algo no está ahí, decí que no lo sabés. Cuando un tema sea debatido entre escuelas o autores, presentá cada postura como la defenderían sus propios defensores, sin tomar partido.';
+const BYID = {}; TEXTS.forEach(t => { BYID[t.id] = t; });
+const META = {}; LIB.items.forEach(m => { META[m.id] = m; });
+const NIVEL = {1:'Fácil', 2:'Medio', 3:'Difícil'};
+const driveFile = id => 'https://drive.google.com/file/d/' + id + '/view';
+const driveFolder = id => 'https://drive.google.com/drive/folders/' + id;
+
+/* ---------- estado + persistencia ---------- */
+const KEY = 'lib-v2';
+let S = { texts:{}, last:'' };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+try { // migración del prototipo anterior (solo Bastiat, El Estado)
+  if (!S.texts.estado) { const old = localStorage.getItem('lib-bastiat-estado-v1'); if (old) S.texts.estado = JSON.parse(old); }
+} catch(e){}
+S.texts = S.texts || {};
+function T(id){
+  if (!S.texts[id]) S.texts[id] = { hyp:'', read:{}, ans:{}, fb:{}, sum:{tesis:'',a1:'',a2:'',obj:''}, sumfb:'', deb:[], side:'def', t:0 };
+  const x = S.texts[id];
+  x.read = x.read || {}; x.ans = x.ans || {}; x.fb = x.fb || {}; x.deb = x.deb || [];
+  x.sum = x.sum || {tesis:'',a1:'',a2:'',obj:''}; x.side = x.side || 'def';
+  return x;
+}
+let dbRef = null, saveTimer = null;
+function setSaveMsg(t){ const e = document.getElementById('savest'); if (e) e.textContent = t; }
+function scheduleSave(){
+  S.t = Date.now();
+  setSaveMsg('guardando…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const json = JSON.stringify(S);
+    const where = [];
+    try { localStorage.setItem(KEY, json); where.push('este navegador'); } catch(e){}
+    if (dbRef) { try { await dbRef.set({ json }); where.push('tu cuenta'); } catch(e){} }
+    setSaveMsg(where.length ? 'guardado · ' + where.join(' + ') : 'sin guardado (esta vista no permite)');
+  }, 700);
+  if (typeof refreshProgress === 'function' && cur) refreshProgress();
+}
+async function initDb(){
+  try {
+    if (!(window.claude && claude.use)) return;
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id();
+    dbRef = db.collection('data/users/' + id).doc('liberalismo');
+    const snap = await dbRef.get();
+    const d = snap && (typeof snap.data === 'function' ? snap.data() : snap);
+    if (d && d.json) {
+      const remote = JSON.parse(d.json);
+      if ((remote.t || 0) > (S.t || 0)) { S = Object.assign(S, remote); S.texts = S.texts || {}; route(); }
+    }
+    setSaveMsg('sincronizado con tu cuenta');
+  } catch(e){ /* sin db: sigue con localStorage */ }
+}
+
+/* ---------- helpers ---------- */
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'value') e.value = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return e;
+}
+const link = (href, text, cls) => h('a', { href, target:'_blank', rel:'noopener', class: cls || 'mini' }, text);
+async function ask(input, out, btn){
+  const sample = (window.claude && claude.use) ? await claude.use('sample') : null;
+  if (!sample) { out.textContent = 'Esta vista no puede consultar a Claude. Abrí la página desde claude.ai.'; out.classList.add('has'); return null; }
+  if (btn) btn.disabled = true;
+  out.classList.add('has');
+  out.textContent = 'Pensando…';
+  try {
+    const r = await sample(input, { cache:false, onText: ({text}) => { out.textContent = text; } });
+    out.textContent = r.text;
+    return r.text;
+  } catch(e) {
+    out.textContent = e && e.code === 'not_granted' ? 'Tenés que autorizar la consulta a Claude para usar esta función.'
+      : e && e.code === 'rate_limited' ? 'Demasiadas consultas seguidas. Esperá un momento y probá de nuevo.'
+      : 'No pude consultar a Claude: ' + ((e && e.message) || 'error desconocido');
+    return null;
+  } finally { if (btn) btn.disabled = false; }
+}
+function ctxOf(id){
+  const t = BYID[id], m = META[id];
+  return 'Texto: ' + m.title + ' (' + m.author + '). ' + t.ctx + '\nResumen de secciones: ' +
+    t.secciones.map((s,i) => (i+1) + ') ' + s.title + ': ' + s.resumen).join(' | ');
+}
+function areaCard(label, ph, get, set, rows){
+  const ta = h('textarea', { placeholder:ph, value:get(), 'aria-label':label });
+  ta.addEventListener('input', () => { set(ta.value); scheduleSave(); });
+  return h('div', {class:'field'}, h('span', {}, label), ta);
+}
+function progressOf(id){
+  const t = BYID[id]; if (!t) return 0;
+  const x = S.texts[id]; if (!x) return 0;
+  const nr = t.secciones.filter(s => x.read && x.read[s.id]).length;
+  const na = t.preguntas.filter((q,i) => (x.ans && (x.ans[i] || '').trim().length > 0)).length;
+  const hs = (x.sum && (x.sum.tesis || '').trim()) ? 1 : 0;
+  return (nr / t.secciones.length + na / t.preguntas.length + hs + ((x.hyp || '').trim() ? 1 : 0) + ((x.deb || []).length ? 1 : 0)) / 5;
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const app = document.getElementById('app'); app.replaceChildren();
+  const done = LIB.items.filter(m => progressOf(m.id) >= 0.99).length;
+  app.append(h('header', {},
+    h('div', {class:'eyebrow'}, 'Compañero de lectura · Liberalismo'),
+    h('h1', {}, 'Una hora por día, para entender de verdad'),
+    h('div', {class:'meta'}, 'Thiago · de lo más fácil a lo más difícil · cada texto tiene partida con casos de La Pampa, lectura guiada, chequeo, aplicación al debate y resumen. ', h('b', {}, done + ' de ' + LIB.items.length + ' terminados'), '. ', h('span', {id:'savest', class:'small'}, ''))
+  ));
+
+  // Drive
+  const drv = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Tus textos en Drive'), h('h2', {}, 'Acceso a la carpeta'),
+    h('p', {class:'lead'}, 'Los epub son para la tablet; los PDF son los originales. Se abren en Drive (necesitás estar con tu cuenta).'));
+  Object.values(LIB.folders).forEach(f => drv.append(h('div', {class:'driverow'}, h('div', {}, h('b', {}, f.name), h('div', {class:'small'}, f.sub)), link(driveFolder(f.id), 'Abrir carpeta ↗', 'btn sec'))));
+  app.append(drv);
+
+  // plan
+  app.append(h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Plan'), h('h2', {}, 'Orden de lectura'),
+    h('p', {class:'lead'}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer; el Chequeo y el Resumen podés dejarlos para el día siguiente.')));
+  LIB.items.forEach(m => {
+    const pr = progressOf(m.id), g = !!BYID[m.id];
+    const it = h('button', { class:'item', onclick: () => { location.hash = '#/' + m.id; } },
+      h('div', {class:'nm'}, m.n + '. ' + m.title),
+      h('div', {class:'au'}, m.author + ' · ' + m.corriente + ' · ' + m.area),
+      h('div', {}, h('span', {class:'chip nv'}, NIVEL[m.nivel]), h('span', {class:'chip nv'}, m.modo === 'completo' ? 'Completo' : 'Solo partes'), h('span', {class:'chip nv'}, '~' + m.mins + ' min de lectura')),
+      h('div', {class:'small'}, m.porque),
+      h('div', {class:'bar'}, h('i', {style:'width:' + Math.round(pr*100) + '%'}))
+    );
+    app.append(it);
+  });
+
+  // extras
+  const ex = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Opcionales'), h('h2', {}, 'Para más adelante (sin guía todavía)'));
+  LIB.extras.forEach(e => ex.append(h('div', {class:'driverow'}, h('div', {}, h('b', {}, e.title), h('div', {class:'small'}, e.author + ' · ' + e.porque)),
+    h('div', {class:'links'}, link(driveFile(e.epub), 'epub ↗'), link(driveFile(e.pdf), 'pdf ↗')))));
+  app.append(ex);
+
+  // corrientes
+  const co = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Mapa'), h('h2', {}, 'Corrientes en esta lista'));
+  LIB.corrientes.forEach(c => co.append(h('div', {class:'q'}, h('b', {}, c[0]), h('p', {}, c[1]))));
+  co.append(h('div', {class:'small'}, 'Cada texto marca qué es argumento, qué es dato y qué es opinión del autor, y presenta las posturas contrarias como las defenderían sus propios defensores.'));
+  app.append(co);
+
+  app.append(h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Pendientes'), h('h2', {}, 'Lo que falta'),
+    h('ul', {},
+      h('li', {}, 'Alberdi: el PDF de la biblioteca de Ravier no se pudo descargar desde acá (el sitio no es accesible). Para tenerlo en epub hay que subirlo vos.'),
+      h('li', {}, 'Los casos de La Pampa salen de apuntes de clase de Derecho Público Provincial: antes de citarlos en público, verificá el texto vigente.'),
+      h('li', {}, 'Mill: tu PDF es solo un extracto, no el libro completo.'))));
+}
+
+/* ---------- TEXTO ---------- */
+let cur = null, curPhase = 'caso', remaining = 0, tick = null;
+const R = {}; // refs por panel
+
+function renderText(id){
+  const t = BYID[id], m = META[id];
+  const app = document.getElementById('app'); app.replaceChildren();
+  if (!m) { location.hash = '#/'; return; }
+  if (!t) { app.append(h('a', {class:'back', href:'#/'}, '← Biblioteca'), h('div', {class:'card'}, h('h2', {}, m.title), h('p', {}, 'Esta guía todavía no está hecha.'))); return; }
+  cur = id; S.last = id;
+  const x = T(id);
+  app.append(h('a', {class:'back', href:'#/'}, '← Biblioteca'),
+    h('header', {},
+      h('div', {class:'eyebrow'}, 'Texto ' + m.n + ' de ' + LIB.items.length + ' · ' + NIVEL[m.nivel]),
+      h('h1', {}, m.title),
+      h('div', {class:'meta'}, h('b', {}, m.author + ' (' + m.year + ')'), ' · ' + m.corriente + ' · área: ' + m.area + ' · lectura de unos ' + m.mins + ' min', h('br'), t.fecha || '')
+    ),
+    h('div', {class:'phases'},
+      h('div', {class:'phaserow', id:'phaserow'}),
+      h('div', {class:'timerbar'}, h('span', {class:'t', id:'tm'}, '05:00'), h('button', {class:'mini', id:'tmgo', onclick: toggleTimer}, 'Iniciar'), h('button', {class:'mini', onclick: resetTimer}, 'Reiniciar'), h('span', {class:'save', id:'savest'}, ''))
+    ),
+    ...PHASES.map(p => h('section', {class:'panel', id:'p-' + p.id}))
+  );
+  buildCaso(t, x); buildLeer(t, x, m); buildChequeo(t, x, id); buildAplicar(t, x, id); buildResumen(t, x, id);
+  const row = document.getElementById('phaserow');
+  PHASES.forEach(p => row.append(h('button', {class:'ph', id:'ph-' + p.id, onclick: () => goto(p.id)}, h('span', {class:'dot'}), p.name, h('small', {}, p.sub))));
+  goto('caso'); refreshProgress();
+  window.scrollTo(0, 0);
+}
+
+function buildCaso(t, x){
+  const p = document.getElementById('p-caso');
+  const pr = t.primer, ca = t.caso;
+  const hyp = h('textarea', { placeholder:'Escribí 2 o 3 líneas con lo que pensás. No hay respuesta incorrecta: después de leer la vas a comparar.', value:x.hyp, 'aria-label':'Mi hipótesis antes de leer' });
+  hyp.addEventListener('input', () => { x.hyp = hyp.value; scheduleSave(); });
+  p.append(
+    h('div', {class:'card'},
+      h('div', {class:'eyebrow'}, 'Paso 1 · Antes de leer'),
+      h('h2', {}, pr.titulo),
+      pr.quien.map(s => h('p', {}, s)),
+      h('h3', {}, 'La propuesta, en tres ideas'),
+      h('ol', {}, pr.ideas.map(s => h('li', {}, s))),
+      h('div', {class:'ejemplo'}, h('b', {}, pr.recuadro[0]), h('div', {}, pr.recuadro[1])),
+      h('div', {class:'warn'}, 'Esto es lo que sostiene el autor, resumido a partir del texto. Otras corrientes lo discuten, y las vemos después de leer.')
+    ),
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Paso 2'), h('h2', {}, 'Palabras que vas a necesitar'), h('p', {class:'lead'}, 'Tocá la que no conozcas.')),
+    t.glosario.map(g => h('details', {}, h('summary', {}, h('span', {class:'n'}, '·'), h('span', {class:'tt'}, g[0]), h('span', {class:'chev'}, '›')), h('div', {class:'body'}, h('p', {}, g[1])))),
+    h('div', {class:'card'},
+      h('div', {class:'eyebrow'}, 'Paso 3 · Caso de La Pampa'),
+      h('h2', {}, ca.titulo), h('p', {class:'lead'}, ca.lead),
+      ca.items.map(i => h('div', {class:'q'},
+        h('div', {class:'qn'}, i.h),
+        h('p', {}, h('b', {}, 'Qué dice: '), i.dice),
+        h('p', {}, h('b', {}, 'En criollo: '), i.criollo),
+        i.ejemplo ? h('div', {class:'ejemplo'}, h('b', {}, 'Ejemplo'), h('div', {}, i.ejemplo)) : null)),
+      h('div', {class:'small'}, ca.nota)
+    ),
+    h('div', {class:'card'},
+      h('h3', {}, 'Preguntas para llevar a la lectura'),
+      h('ol', {}, ca.preguntas.map(s => h('li', {}, s))),
+      h('div', {class:'field'}, h('span', {}, 'Mi hipótesis antes de leer: ' + ca.hipotesis), hyp),
+      h('div', {class:'row'}, h('button', {class:'btn', onclick: () => goto('leer')}, 'Listo, a leer →'))
+    )
+  );
+}
+
+function buildLeer(t, x, m){
+  const p = document.getElementById('p-leer');
+  const head = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Leé en tu epub'), h('h2', {}, m.modo === 'completo' ? 'Texto completo' : 'Solo estas partes'),
+    h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque),
+    m.nota ? h('div', {class:'warn'}, m.nota) : null,
+    h('div', {class:'links'}, link(driveFile(m.epub), 'Abrir epub en Drive ↗', 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')),
+    h('p', {class:'lead'}, 'Abrí cada sección y marcala cuando la termines. La sección te dice cómo empieza en el epub, qué argumenta el autor y qué es dato u opinión.'));
+  p.append(head);
+  t.secciones.forEach((s, i) => {
+    const d = h('details', {class: x.read[s.id] ? 'read' : ''},
+      h('summary', {}, h('span', {class:'n'}, String(i+1)),
+        h('span', {}, h('span', {class:'tt'}, s.title), h('span', {class:'st'}, s.start)),
+        h('span', {class:'chev'}, '›')),
+      h('div', {class:'body'},
+        h('div', {}, s.tags.map(tg => h('span', {class:'chip ' + tg[0]}, tg[1]))),
+        h('p', {}, s.resumen),
+        s.ejemplo ? h('div', {class:'ejemplo'}, h('b', {}, 'Ejemplo'), h('div', {}, s.ejemplo)) : null,
+        h('div', {class:'warn'}, h('b', {}, 'Ojo: '), s.nota),
+        (() => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.read[s.id];
+          cb.addEventListener('change', () => { x.read[s.id] = cb.checked; d.classList.toggle('read', cb.checked); scheduleSave(); });
+          return h('label', {class:'chk'}, cb, 'Terminé esta sección'); })()
+      ));
+    p.append(d);
+  });
+  // preguntarle a Claude
+  const q = h('textarea', { placeholder:'Pegá una frase que no entendiste o preguntá algo del texto.', 'aria-label':'Pregunta sobre la lectura' });
+  const out = h('div', {class:'out'});
+  const btn = h('button', {class:'btn sec', onclick: () => {
+    const v = q.value.trim(); if (!v) return;
+    ask(RULES + '\n\n' + ctxOf(t.id) + '\n\nThiago pregunta mientras lee: ' + v + '\nExplicale en simple, con un ejemplo corto. Si no está en el material, decí que no lo sabés.', out, btn);
+  }}, 'Preguntarle a Claude');
+  p.append(h('div', {class:'card'}, h('h3', {}, '¿Algo no se entiende?'), h('div', {class:'field'}, q), h('div', {class:'row'}, btn), out));
+  p.append(h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('caso')}, '← Partida'), h('button', {class:'btn', onclick: () => goto('chequeo')}, 'Chequeo →')));
+}
+
+function buildChequeo(t, x, id){
+  const p = document.getElementById('p-chequeo');
+  const card = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Chequeo'), h('h2', {}, '5 preguntas'),
+    h('p', {class:'lead'}, 'Contestá con tus palabras, sin mirar el texto. Después Claude te corrige, sin darte la respuesta antes de que contestes.'));
+  t.preguntas.forEach((qq, i) => {
+    const ta = h('textarea', { placeholder:'Tu respuesta…', value:x.ans[i] || '', 'aria-label':'Respuesta ' + (i+1) });
+    ta.addEventListener('input', () => { x.ans[i] = ta.value; scheduleSave(); });
+    const out = h('div', {class:'out' + (x.fb[i] ? ' has' : '')}); out.textContent = x.fb[i] || '';
+    const btn = h('button', {class:'btn sec', onclick: async () => {
+      const a = (x.ans[i] || '').trim(); if (!a) { out.textContent = 'Escribí primero tu respuesta.'; out.classList.add('has'); return; }
+      const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nPregunta: ' + qq.q + '\nCriterio de corrección (no lo copies textual): ' + qq.rub + '\nRespuesta de Thiago: ' + a + '\nCorregí en máximo 5 líneas: qué acertó, qué falta o está mal y cómo mejorarla. No pongas puntaje.', out, btn);
+      if (r) { x.fb[i] = r; scheduleSave(); }
+    }}, 'Corregir con Claude');
+    card.append(h('div', {class:'q'}, h('div', {class:'qn'}, 'Pregunta ' + (i+1)), h('p', {}, qq.q), h('div', {class:'field'}, ta), h('div', {class:'row'}, btn), out));
+  });
+  p.append(card, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('leer')}, '← Leer'), h('button', {class:'btn', onclick: () => goto('aplicar')}, 'Aplicar →')));
+}
+
+function buildAplicar(t, x, id){
+  const p = document.getElementById('p-aplicar');
+  const colDef = h('div', {class:'col'}, h('h4', {}, t.posturas.def[0]), t.posturas.def[1].map(s => h('p', {}, '• ' + s)));
+  const colObj = h('div', {class:'col'}, h('h4', {}, t.posturas.obj[0]), t.posturas.obj[1].map(s => h('p', {}, '• ' + s)));
+  const chat = h('div', {class:'chat'});
+  function renderChat(){ chat.replaceChildren(); x.deb.forEach(m => chat.append(h('div', {class:'bub ' + (m.r === 'u' ? 'u' : 'a')}, h('span', {class:'who'}, m.r === 'u' ? 'Vos' : 'Claude'), m.t))); }
+  renderChat();
+  const side = h('select', { 'aria-label':'Qué postura defiende Claude', style:'font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)' },
+    h('option', {value:'def'}, 'Claude defiende al autor'), h('option', {value:'obj'}, 'Claude defiende a los críticos'));
+  side.value = x.side;
+  side.addEventListener('change', () => { x.side = side.value; scheduleSave(); });
+  const inp = h('textarea', { placeholder:'Tu argumento o tu respuesta (por ejemplo: “¿Qué diría un crítico de la coparticipación redistributiva?”)', 'aria-label':'Tu mensaje' });
+  const out = h('div', {class:'out'});
+  const send = h('button', {class:'btn', onclick: async () => {
+    const v = inp.value.trim(); if (!v) return;
+    x.deb.push({r:'u', t:v}); inp.value = ''; renderChat(); scheduleSave();
+    const postura = side.value === 'def' ? t.posturas.def : t.posturas.obj;
+    const hist = x.deb.map(m => (m.r === 'u' ? 'Thiago: ' : 'Claude: ') + m.t).join('\n');
+    const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nEstamos practicando un debate. Claude defiende la postura: ' + postura[0] + ' ' + postura[1].join(' ') + '\nPresentala como la defenderían sus propios defensores, sin tomar partido personal. Respondé en máximo 6 líneas, con un argumento concreto y cerrá con una pregunta que obligue a Thiago a precisar su idea. Si usás datos de La Pampa, usá solo los del material.\n\nConversación:\n' + hist, out, send);
+    if (r) { x.deb.push({r:'a', t:r}); out.classList.remove('has'); out.textContent = ''; renderChat(); scheduleSave(); }
+  }}, 'Enviar');
+  p.append(
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cómo lo leerían otros'), h('h2', {}, 'Dos posturas'), h('p', {class:'lead'}, 'Cada una como la defenderían sus propios defensores. No hay una “correcta” acá.'),
+      h('div', {class:'two'}, colDef, colObj)),
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Debate'), h('h2', {}, 'Practicá con Claude'),
+      h('div', {class:'row'}, side), chat, h('div', {class:'field'}, inp), h('div', {class:'row'}, send), out,
+      h('div', {class:'small'}, 'Claude solo usa el material de esta guía. Si te inventa algo, no lo uses: pedile que cite de dónde lo sacó.')),
+    h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('chequeo')}, '← Chequeo'), h('button', {class:'btn', onclick: () => goto('resumen')}, 'Resumen →'))
+  );
+}
+
+function buildResumen(t, x, id){
+  const p = document.getElementById('p-resumen');
+  const f = (k, label, ph) => areaCard(label, ph, () => x.sum[k], v => { x.sum[k] = v; }, 3);
+  const out = h('div', {class:'out' + (x.sumfb ? ' has' : '')}); out.textContent = x.sumfb || '';
+  const btn = h('button', {class:'btn', onclick: async () => {
+    if (!(x.sum.tesis || '').trim()) { out.textContent = 'Escribí al menos la tesis.'; out.classList.add('has'); return; }
+    const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nResumen de 5 líneas de Thiago.\nTesis: ' + x.sum.tesis + '\nArgumento 1: ' + x.sum.a1 + '\nArgumento 2: ' + x.sum.a2 + '\nObjeción: ' + x.sum.obj + '\nHipótesis que tenía antes de leer: ' + (x.hyp || '(no escribió)') + '\nCorregí: ¿la tesis es la del autor?, ¿los argumentos son del texto?, ¿la objeción es fuerte? Marcá qué es dato, argumento u opinión si hay mezcla. Comparalo con su hipótesis inicial en una línea. Máximo 8 líneas.', out, btn);
+    if (r) { x.sumfb = r; scheduleSave(); }
+  }}, 'Corregir mi resumen');
+  p.append(
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cierre'), h('h2', {}, 'Resumen de 5 líneas'), h('p', {class:'lead'}, 'Tesis, dos argumentos y una objeción, con tus palabras.'),
+      x.hyp ? h('div', {class:'ejemplo'}, h('b', {}, 'Mi hipótesis inicial'), h('div', {}, x.hyp)) : null,
+      f('tesis', 'Tesis (1 línea)', 'Lo central que sostiene el autor.'),
+      f('a1', 'Argumento 1', 'Una razón que da el autor.'),
+      f('a2', 'Argumento 2', 'Otra razón que da el autor.'),
+      f('obj', 'Objeción', 'La mejor objeción que le harían (de “Cómo lo leerían otros”).'),
+      h('div', {class:'row'}, btn), out),
+    h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('aplicar')}, '← Aplicar'), h('a', {class:'btn', href:'#/'}, 'Volver a la biblioteca'))
+  );
+}
+
+/* ---------- navegación, temporizador, progreso ---------- */
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0');
+function showTime(){ const e = document.getElementById('tm'); if (e) e.textContent = fmt(Math.max(remaining,0)); }
+function stopTimer(){ clearInterval(tick); tick = null; const b = document.getElementById('tmgo'); if (b) b.textContent = 'Iniciar'; }
+function resetTimer(){ stopTimer(); remaining = PHASES.find(p => p.id === curPhase).min * 60; showTime(); }
+function toggleTimer(){
+  if (tick) { stopTimer(); return; }
+  if (remaining <= 0) resetTimer();
+  document.getElementById('tmgo').textContent = 'Pausar';
+  tick = setInterval(() => { remaining--; showTime(); if (remaining <= 0) stopTimer(); }, 1000);
+}
+function goto(id){
+  curPhase = id;
+  PHASES.forEach(p => { const pn = document.getElementById('p-' + p.id), b = document.getElementById('ph-' + p.id);
+    if (pn) pn.classList.toggle('on', p.id === id); if (b) b.classList.toggle('on', p.id === id); });
+  resetTimer();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function refreshProgress(){
+  if (!cur) return;
+  const t = BYID[cur], x = T(cur);
+  const dn = {
+    caso: !!(x.hyp || '').trim(),
+    leer: t.secciones.every(s => x.read[s.id]),
+    chequeo: t.preguntas.every((q,i) => (x.ans[i] || '').trim()),
+    aplicar: x.deb.length > 0,
+    resumen: !!(x.sum.tesis || '').trim()
+  };
+  PHASES.forEach(p => { const b = document.getElementById('ph-' + p.id); if (b) b.classList.toggle('done', !!dn[p.id]); });
+}
+function route(){
+  stopTimer();
+  const m = location.hash.match(/^#\/(\w+)/);
+  if (m && META[m[1]]) renderText(m[1]); else { cur = null; renderHome(); }
+}
+window.addEventListener('hashchange', route);
+route();
+initDb();
+
+(function(){
+  var MODES=[['', 'Auto'],['light','Claro'],['dark','Oscuro'],['bw','Papel B/N']];
+  var btn=document.createElement('button'); btn.className='themebtn'; btn.type='button';
+  function cur(){ var t=''; try{t=localStorage.getItem('lib-theme')||''}catch(e){} return t; }
+  function apply(t){
+    if(t) document.documentElement.setAttribute('data-theme',t); else document.documentElement.removeAttribute('data-theme');
+    try{ if(t) localStorage.setItem('lib-theme',t); else localStorage.removeItem('lib-theme'); }catch(e){}
+    var m=MODES.filter(function(x){return x[0]===t})[0]||MODES[0];
+    btn.textContent='Tema: '+m[1];
+  }
+  btn.addEventListener('click',function(){
+    var i=0; MODES.forEach(function(x,k){ if(x[0]===cur()) i=k; });
+    apply(MODES[(i+1)%MODES.length][0]);
+  });
+  document.body.appendChild(btn); apply(cur());
+})();
+</script>
+</body>
+</html>
