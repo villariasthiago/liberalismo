@@ -6,38 +6,22 @@
 <title>Compañero de lectura · Liberalismo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{var __t=localStorage.getItem('lib-theme');document.documentElement.setAttribute('data-theme',__t||'mar')}catch(e){}</script>
+<script>try{if(localStorage.getItem('lib-theme')==='bw')document.documentElement.setAttribute('data-theme','bw')}catch(e){}</script>
 <style>
+
 :root{
-  --bg:#f2f6fb; --card:#ffffff; --ink:#14202e; --muted:#5a6878; --line:#d6e0ec;
-  --accent:#1f5fa8; --accent-ink:#fff; --soft:#e8f0f9;
+  --bg:#fffdf7; --card:#ffffff; --ink:#14213d; --muted:#5b6578; --line:#e8e1cc;
+  --accent:#14213d; --accent-ink:#fff; --soft:#fff6d6; --gold:#f2b705; --eyebrow:#8a6400;
+  --side:#14213d;
   --arg:#1d4f8a; --dat:#2f6b3a; --op:#8a5a00;
-  --argbg:#e5eef9; --datbg:#e4f1e6; --opbg:#f8eed6;
+  --argbg:#e5eef9; --datbg:#e4f1e6; --opbg:#fff1cc;
   --serif:"Newsreader", Georgia, "Times New Roman", serif;
   --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme]){
-    --bg:#0e1621; --card:#162231; --ink:#e6edf5; --muted:#9fb0c3; --line:#26364a;
-    --accent:#6aa7ff; --accent-ink:#0e1621; --soft:#1c2b3d;
-    --arg:#8dbbf0; --dat:#8fcf9b; --op:#e6b960;
-    --argbg:#1b2a40; --datbg:#1c2e27; --opbg:#352c18;
-  }
-}
-
-@media all{:root[data-theme="dark"]{--bg:#0e1621; --card:#162231; --ink:#e6edf5; --muted:#9fb0c3; --line:#26364a;
-    --accent:#6aa7ff; --accent-ink:#0e1621; --soft:#1c2b3d;
-    --arg:#8dbbf0; --dat:#8fcf9b; --op:#e6b960;
-    --argbg:#1b2a40; --datbg:#1c2e27; --opbg:#352c18;}}
-
-:root[data-theme="mar"]{--bg:#f2f6fb;--card:#fff;--ink:#14202e;--muted:#5a6878;--line:#d6e0ec;--accent:#1f5fa8;--accent-ink:#fff;--soft:#e8f0f9}
-:root[data-theme="bosque"]{--bg:#f1f6f0;--card:#fff;--ink:#1a2a1e;--muted:#566858;--line:#d3e1d0;--accent:#2e6b3b;--accent-ink:#fff;--soft:#e5efe2}
-:root[data-theme="arena"]{--bg:#f5f0e6;--card:#fffdf8;--ink:#2a2620;--muted:#6b6358;--line:#e1d8c4;--accent:#8a3b1f;--accent-ink:#fff;--soft:#f0e8d7}
-:root[data-theme="light"]{--bg:#f2f6fb;--card:#fff;--ink:#14202e;--muted:#5a6878;--line:#d6e0ec;--accent:#1f5fa8;--accent-ink:#fff;--soft:#e8f0f9}
 /* Modo papel: blanco y negro para e-reader / modo lectura */
 :root[data-theme="bw"]{
   --bg:#fff; --card:#fff; --ink:#000; --muted:#222; --line:#000;
-  --accent:#000; --accent-ink:#fff; --soft:#fff;
+  --accent:#000; --accent-ink:#fff; --soft:#fff; --gold:#000; --eyebrow:#000; --side:#fff;
   --arg:#000; --dat:#000; --op:#000; --argbg:#fff; --datbg:#fff; --opbg:#fff;
 }
 :root[data-theme="bw"] body{font-size:20px;line-height:1.65}
@@ -55,24 +39,22 @@
 :root[data-theme="bw"] details.read{border-width:3px}
 :root[data-theme="bw"] .phases{border-bottom:2px solid #000}
 :root[data-theme="bw"] *{transition:none!important;animation:none!important}
-.themebtn{position:fixed;right:12px;bottom:12px;z-index:20;font-family:var(--sans);font-size:13px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
-@media print{.themebtn{display:none}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px 80px}
+.wrap{max-width:900px;margin:0 auto;padding:0 32px 90px}
 header{padding:22px 0 10px}
-.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-size:30px;line-height:1.15;margin:6px 0 6px;font-weight:600}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--eyebrow);font-weight:600}
+h1{font-size:34px;line-height:1.15;margin:6px 0 6px;font-weight:600}
 .meta{font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.5}
 .meta b{color:var(--ink);font-weight:500}
-a{color:var(--accent)}
+a{color:#1d4f91}
 .phases{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:16px}
 .phaserow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .phaserow::-webkit-scrollbar{display:none}
 .ph{flex:1 0 auto;min-width:92px;font-family:var(--sans);font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;min-height:48px;cursor:pointer;text-align:left}
 .ph small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
-.ph.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+.ph.on{border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold);background:var(--soft)}
 .ph .dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);margin-right:6px;vertical-align:middle}
 .ph.done .dot{background:var(--dat);border-color:var(--dat)}
 .timerbar{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--sans);font-size:13px;color:var(--muted)}
@@ -81,7 +63,7 @@ a{color:var(--accent)}
 .save{margin-left:auto;font-size:12px}
 .panel{display:none}
 .panel.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 14px;box-shadow:0 1px 2px rgba(20,40,70,.06),0 6px 18px rgba(20,40,70,.05)}
+.card{background:none;border:0;border-radius:0;padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid var(--line)}
 .card h2{font-size:22px;margin:0 0 6px;font-weight:600}
 .card h3{font-size:18px;margin:14px 0 4px;font-weight:600}
 .lead{color:var(--muted);margin:0 0 10px}
@@ -136,12 +118,10 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .small{font-size:13px;color:var(--muted);font-family:var(--sans)}
 /* biblioteca */
 .back{font-family:var(--sans);font-size:13px;margin:14px 0 0;display:inline-block}
-.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px;color:var(--ink);cursor:pointer;font:inherit}
-.item:hover{border-color:var(--accent)}
 .item .nm{font-weight:600;font-size:18px;line-height:1.25}
 .item .au{font-family:var(--sans);font-size:13px;color:var(--muted);margin:2px 0 6px}
 .bar{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:8px}
-.bar>i{display:block;height:100%;background:var(--dat)}
+.bar>i{display:block;height:100%;background:var(--gold)}
 .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .driverow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
 .driverow:first-of-type{border-top:0}
@@ -154,18 +134,47 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .opt.bad{text-decoration:line-through;opacity:.7}
 .opt:disabled{cursor:default}
 
-@media (min-width:1000px){
- .panel.on{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
- .panel.on>*{margin:0}
- .panel.on>.nav,.panel.on>.warn{grid-column:1/-1}
- #app.home{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
- #app.home>*{margin:0}
- #app.home>header,#app.home>.warn{grid-column:1/-1}
+
+/* layout con barra lateral */
+.shell{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
+#side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);color:#fff;padding:22px 16px 30px;font-family:var(--sans)}
+#side a,#side button{color:#e9edf5}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;margin:0 6px 22px;color:#fff!important}
+.brand .mark{width:40px;height:40px;border-radius:10px;background:var(--gold);color:#14213d;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:24px}
+.brand b{display:block;font-family:var(--serif);font-size:20px;font-weight:600}
+.brand small{display:block;font-size:12px;opacity:.7}
+#side .sh{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;margin:20px 8px 6px}
+#side nav{display:flex;flex-direction:column;gap:2px}
+#side .sl,#side .nl{display:flex;gap:10px;align-items:center;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;border:0;background:none;text-align:left;cursor:pointer;font-family:var(--sans)}
+#side .sl:hover,#side .nl:hover{background:rgba(255,255,255,.08)}
+#side .on{background:rgba(242,183,5,.18);box-shadow:inset 3px 0 0 var(--gold);color:#fff}
+#side .sn{min-width:20px;opacity:.6;font-variant-numeric:tabular-nums}
+#side .stt{flex:1;line-height:1.25}
+#side .sp{font-size:12px;color:var(--gold);min-width:32px;text-align:right}
+.topbar{display:none}
+@media (max-width:900px){
+ .shell{display:block}
+ #side{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:40;transform:translateX(-102%);transition:transform .2s}
+ body.menu #side{transform:none}
+ .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:var(--side);color:#fff;padding:10px 14px;font-family:var(--serif);font-size:18px}
+ .topbar button{font-size:22px;background:none;border:0;color:#fff;min-width:44px;min-height:44px;cursor:pointer}
+ .wrap{padding:0 16px 80px}
 }
+/* biblioteca: filas planas */
+.hero{padding:30px 0 6px}
+.next{background:var(--soft);border-left:5px solid var(--gold);border-radius:6px;padding:18px 20px;margin:18px 0 28px}
+.next h2{margin:4px 0 2px;font-size:24px}
+h2.sec{font-size:22px;margin:26px 0 4px}
+.item{display:grid;grid-template-columns:34px 1fr 70px;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 6px;margin:0;color:var(--ink);cursor:pointer;font:inherit}
+.item:hover{background:var(--soft)}
+.item .num{font-family:var(--sans);font-weight:600;color:var(--eyebrow);font-size:18px}
+.item .pc{font-family:var(--sans);font-size:13px;color:var(--muted);text-align:right}
+.item .bar{margin-top:8px}
+.more>summary{font-weight:600;font-size:18px}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<div class="shell"><aside id="side"></aside><div><div class="topbar"><button id="menubtn" aria-label="Menú">☰</button><span>Liberalismo · Compañero de lectura</span></div><main class="wrap" id="app"></main></div></div>
 
 <script>/* Biblioteca: metadatos, orden de lectura y accesos a Drive */
 window.TEXTS = window.TEXTS || [];
@@ -1517,69 +1526,79 @@ function progressOf(id){
 }
 
 /* ---------- HOME ---------- */
-function renderHome(){
-  const app = document.getElementById('app'); app.replaceChildren(); app.classList.add('home');
-  const done = LIB.items.filter(m => progressOf(m.id) >= 0.99).length;
-  put(app, h('header', {},
-    h('div', {class:'eyebrow'}, 'Compañero de lectura · Liberalismo'),
-    h('h1', {}, 'Una hora por día, para entender de verdad'),
-    h('div', {class:'meta'}, 'Thiago · de lo más fácil a lo más difícil · cada texto: partida, lectura, chequeo, aplicación a La Pampa y conclusiones. ', h('b', {}, done + ' de ' + LIB.items.length + ' terminados'), '. ', h('span', {id:'savest', class:'small'}, ''))
-  ));
-
-  if (!CAN_STORE && !HAS_AI) put(app, h('div', {class:'warn'}, 'Atención: este navegador no permite guardar el progreso (pasa al abrir el archivo desde algunas apps de archivos). Abrí la versión online en Chrome, o usá “Exportar mi progreso” antes de cerrar.'));
-  // Progreso: exportar / importar
+function doExport(){
+  const a = h('a', {href:'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(S)), download:'progreso-liberalismo.json'});
+  document.body.append(a); a.click(); a.remove();
+}
+function toggleTheme(){
+  const bw = document.documentElement.getAttribute('data-theme') === 'bw';
+  if (bw) document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', 'bw');
+  try { if (bw) localStorage.removeItem('lib-theme'); else localStorage.setItem('lib-theme', 'bw'); } catch(e){}
+  buildSide();
+}
+function buildSide(){
+  const sd = document.getElementById('side'); if (!sd) return;
+  const keep = sd.scrollTop; sd.replaceChildren();
+  const hash = location.hash || '#/';
   const imp = h('input', {type:'file', accept:'.json,application/json', style:'display:none', 'aria-label':'Importar progreso'});
   imp.addEventListener('change', () => {
     const f = imp.files && imp.files[0]; if (!f) return;
     const rd = new FileReader();
-    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || typeof d !== 'object' || !d.texts) throw 0; S = Object.assign({texts:{}, last:''}, d); scheduleSave(); route(); } catch(e) { setSaveMsg('el archivo no es un progreso válido'); } };
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || typeof d !== 'object' || !d.texts) throw 0; S = Object.assign({texts:{}, last:''}, d); scheduleSave(); route(); } catch(e) { alert('El archivo no es un progreso válido'); } };
     rd.readAsText(f);
   });
-  const expBtn = h('button', {class:'btn sec', onclick: () => {
-    const a = h('a', {href:'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(S)), download:'progreso-liberalismo.json'});
-    document.body.append(a); a.click(); a.remove();
-  }}, 'Exportar mi progreso');
-  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Tu progreso'), h('h2', {}, 'Guardado y copia de seguridad'),
-    h('p', {class:'lead'}, 'Todo lo que escribís y marcás se guarda en este navegador, en este dispositivo. No pasa solo a otro dispositivo: para eso exportalo y después importalo en el otro.'),
-    h('div', {class:'row'}, expBtn, h('button', {class:'btn sec', onclick: () => imp.click()}, 'Importar progreso'), imp),
-    HAS_AI ? h('div', {class:'small'}, 'Estás dentro de claude.ai: además se guarda en tu cuenta.') : h('div', {class:'small'}, 'Las funciones con Claude son opcionales y solo aparecen si abrís la guía desde claude.ai. Todo lo demás funciona sin conexión.')));
-
-  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Contexto'), h('h2', {}, 'Cómo funciona La Pampa'), h('p', {class:'lead'}, 'Poderes, presupuesto, deuda, municipios y controles, con la Constitución y los apuntes. Sirve para entender los casos de “Aplicar”.'), h('a', {class:'btn', href:'#/pampa'}, 'Abrir la guía de La Pampa')));
-  // Drive
-  const drv = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Tus textos en Drive'), h('h2', {}, 'Acceso a la carpeta'),
-    h('p', {class:'lead'}, 'Los epub son para la tablet; los PDF son los originales. Se abren en Drive (necesitás estar con tu cuenta).'));
-  Object.values(LIB.folders).forEach(f => put(drv, h('div', {class:'driverow'}, h('div', {}, h('b', {}, f.name), h('div', {class:'small'}, f.sub)), link(driveFolder(f.id), 'Abrir carpeta ↗', 'btn sec'))));
-  put(app, drv);
-
-  // plan
-  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Plan'), h('h2', {}, 'Orden de lectura'),
-    h('p', {class:'lead'}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer.')));
+  const nl = (href, text) => h('a', {href, class:'nl' + (hash === href ? ' on' : '')}, text);
+  const bw = document.documentElement.getAttribute('data-theme') === 'bw';
+  put(sd,
+    h('a', {class:'brand', href:'#/'}, h('span', {class:'mark'}, 'L'), h('span', {}, h('b', {}, 'Liberalismo'), h('small', {}, 'Compañero de lectura'))),
+    h('nav', {}, nl('#/', 'Biblioteca'), nl('#/pampa', 'Cómo funciona La Pampa')),
+    h('div', {class:'sh'}, 'Textos'),
+    h('nav', {}, LIB.items.map(m => { const p = progressOf(m.id);
+      return h('a', {href:'#/' + m.id, class:'sl' + (hash === '#/' + m.id ? ' on' : '')}, h('span', {class:'sn'}, String(m.n)), h('span', {class:'stt'}, m.title), h('span', {class:'sp'}, p >= 0.99 ? '✓' : p > 0 ? Math.round(p*100) + '%' : '')); })),
+    h('div', {class:'sh'}, 'Más'),
+    h('nav', {},
+      Object.values(LIB.folders).map(f => h('a', {href:driveFolder(f.id), target:'_blank', rel:'noopener', class:'nl'}, f.name + ' ↗')),
+      h('button', {class:'nl', onclick: doExport}, 'Exportar mi progreso'),
+      h('button', {class:'nl', onclick: () => imp.click()}, 'Importar progreso'),
+      h('button', {class:'nl', onclick: toggleTheme}, bw ? 'Volver al color' : 'Modo papel (blanco y negro)')),
+    imp);
+  sd.scrollTop = keep;
+}
+function renderHome(){
+  const app = document.getElementById('app'); app.replaceChildren(); app.classList.remove('home');
+  const done = LIB.items.filter(m => progressOf(m.id) >= 0.99).length;
+  const next = LIB.items.find(m => progressOf(m.id) < 0.99);
+  put(app, h('header', {class:'hero'},
+    h('div', {class:'eyebrow'}, 'Compañero de lectura · Liberalismo'),
+    h('h1', {}, 'Una hora por día, para entender de verdad'),
+    h('div', {class:'meta'}, 'De lo más fácil a lo más difícil. Cada texto: partida, lectura, chequeo, aplicación a La Pampa y conclusiones. ', h('b', {}, done + ' de ' + LIB.items.length + ' terminados'), '. ', h('span', {id:'savest', class:'small'}, ''))));
+  if (!CAN_STORE && !HAS_AI) put(app, h('div', {class:'warn'}, 'Atención: este navegador no permite guardar el progreso (pasa al abrir el archivo desde algunas apps de archivos). Abrí la versión online en Chrome, o usá “Exportar mi progreso” antes de cerrar.'));
+  if (next) {
+    const pr = progressOf(next.id);
+    put(app, h('div', {class:'next'}, h('div', {class:'eyebrow'}, pr > 0 ? 'Seguí por acá' : 'Empezá por acá'),
+      h('h2', {}, next.n + '. ' + next.title), h('div', {class:'small'}, next.author + ' · ' + NIVEL[next.nivel] + ' · ~' + next.mins + ' min de lectura'),
+      h('div', {class:'row'}, h('a', {class:'btn', href:'#/' + next.id}, pr > 0 ? 'Continuar' : 'Empezar'), h('a', {class:'btn sec', href:'#/pampa'}, 'Cómo funciona La Pampa'))));
+  }
+  put(app, h('h2', {class:'sec'}, 'Los 10 textos'));
   LIB.items.forEach(m => {
-    const pr = progressOf(m.id), g = !!BYID[m.id];
-    const it = h('button', { class:'item', onclick: () => { location.hash = '#/' + m.id; } },
-      h('div', {class:'nm'}, m.n + '. ' + m.title),
-      h('div', {class:'au'}, m.author + ' · ' + m.corriente + ' · ' + m.area),
-      h('div', {}, h('span', {class:'chip nv'}, NIVEL[m.nivel]), h('span', {class:'chip nv'}, m.modo === 'completo' ? 'Completo' : 'Solo partes'), h('span', {class:'chip nv'}, '~' + m.mins + ' min de lectura')),
-      h('div', {class:'small'}, m.porque),
-      h('div', {class:'bar'}, h('i', {style:'width:' + Math.round(pr*100) + '%'}))
-    );
-    put(app, it);
+    const pr = progressOf(m.id);
+    put(app, h('button', { class:'item', onclick: () => { location.hash = '#/' + m.id; } },
+      h('div', {class:'num'}, String(m.n)),
+      h('div', {},
+        h('div', {class:'nm'}, m.title),
+        h('div', {class:'au'}, m.author + ' · ' + m.corriente + ' · ' + m.area),
+        h('div', {}, h('span', {class:'chip nv'}, NIVEL[m.nivel]), h('span', {class:'chip nv'}, m.modo === 'completo' ? 'Completo' : 'Solo partes'), h('span', {class:'chip nv'}, '~' + m.mins + ' min')),
+        h('div', {class:'small'}, m.porque),
+        h('div', {class:'bar'}, h('i', {style:'width:' + Math.round(pr*100) + '%'}))),
+      h('div', {class:'pc'}, pr >= 0.99 ? '✓ Listo' : pr > 0 ? Math.round(pr*100) + '%' : '')));
   });
-
-  // extras
-  const ex = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Opcionales'), h('h2', {}, 'Para más adelante (sin guía todavía)'));
-  LIB.extras.forEach(e => put(ex, h('div', {class:'driverow'}, h('div', {}, h('b', {}, e.title), h('div', {class:'small'}, e.author + ' · ' + e.porque)),
-    h('div', {class:'links'}, link(driveFile(e.epub), 'epub ↗'), link(driveFile(e.pdf), 'pdf ↗')))));
-  put(app, ex);
-
-  // corrientes
-  const co = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Mapa'), h('h2', {}, 'Corrientes en esta lista'));
-  LIB.corrientes.forEach(c => put(co, h('div', {class:'q'}, h('b', {}, c[0]), h('p', {}, c[1]))));
-  put(co, h('div', {class:'small'}, 'Cada texto marca qué es argumento, qué es dato y qué es opinión del autor, y presenta las posturas contrarias como las defenderían sus propios defensores.'));
-  put(app, co);
-
-  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Pendientes'), h('h2', {}, 'Lo que falta'),
-    h('ul', {},
+  put(app, h('h2', {class:'sec'}, 'Más información'));
+  const sec = (title, ...kids) => h('details', {class:'more'}, h('summary', {}, h('span', {class:'tt'}, title), h('span', {class:'chev'}, '›')), h('div', {class:'body'}, kids));
+  put(app,
+    sec('Plan de lectura', h('p', {}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer.'), h('p', {}, 'Tu progreso se guarda en este navegador y no pasa solo a otro dispositivo: para eso usá Exportar e Importar (menú lateral).')),
+    sec('Corrientes en esta lista', LIB.corrientes.map(c => h('div', {class:'q'}, h('b', {}, c[0]), h('p', {}, c[1]))), h('div', {class:'small'}, 'Cada texto marca qué es argumento, qué es dato y qué es opinión del autor, y presenta las posturas contrarias como las defenderían sus propios defensores.')),
+    sec('Opcionales (sin guía todavía)', LIB.extras.map(e => h('div', {class:'driverow'}, h('div', {}, h('b', {}, e.title), h('div', {class:'small'}, e.author + ' · ' + e.porque)), h('div', {class:'links'}, link(driveFile(e.epub), 'epub ↗'), link(driveFile(e.pdf), 'pdf ↗'))))),
+    sec('Pendientes', h('ul', {},
       h('li', {}, 'Alberdi: el PDF de la biblioteca de Ravier no se pudo descargar desde acá (el sitio no es accesible). Para tenerlo en epub hay que subirlo vos.'),
       h('li', {}, 'Los casos de La Pampa salen de apuntes de clase de Derecho Público Provincial: antes de citarlos en público, verificá el texto vigente.'),
       h('li', {}, 'Mill: tu PDF es solo un extracto, no el libro completo.'))));
@@ -1849,36 +1868,25 @@ function goto(id){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function refreshProgress(){
+  buildSide();
   if (!cur) return;
   const t = BYID[cur], x = T(cur);
   const dn = doneOf(cur);
   PHASES.forEach(p => { const b = document.getElementById('ph-' + p.id); if (b) b.classList.toggle('done', !!dn[p.id]); });
 }
 function route(){
-  stopTimer();
+  stopTimer(); document.body.classList.remove('menu');
   const m = location.hash.match(/^#\/(\w+)/);
   if (m && m[1] === 'pampa') { stopTimer(); renderPampa(); } else if (m && META[m[1]]) renderText(m[1]); else { cur = null; renderHome(); }
+  buildSide();
 }
 window.addEventListener('hashchange', route);
 route();
 initDb();
 
-(function(){
-  var MODES=[['mar', 'Mar'],['bosque','Bosque'],['arena','Arena'],['dark','Noche'],['bw','Papel B/N']];
-  var btn=document.createElement('button'); btn.className='themebtn'; btn.type='button';
-  function cur(){ var t=''; try{t=localStorage.getItem('lib-theme')||''}catch(e){} return t||'mar'; }
-  function apply(t){
-    if(t) document.documentElement.setAttribute('data-theme',t); else document.documentElement.removeAttribute('data-theme');
-    try{ if(t) localStorage.setItem('lib-theme',t); else localStorage.removeItem('lib-theme'); }catch(e){}
-    var m=MODES.filter(function(x){return x[0]===t})[0]||MODES[0];
-    btn.textContent='Tema: '+m[1];
-  }
-  btn.addEventListener('click',function(){
-    var i=0; MODES.forEach(function(x,k){ if(x[0]===cur()) i=k; });
-    apply(MODES[(i+1)%MODES.length][0]);
-  });
-  document.body.appendChild(btn); apply(cur());
-})();
+document.getElementById('menubtn').addEventListener('click', () => document.body.classList.toggle('menu'));
+document.getElementById('app').addEventListener('click', () => document.body.classList.remove('menu'));
+
 </script>
 </body>
 </html>
