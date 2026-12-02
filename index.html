@@ -55,7 +55,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55}
-.wrap{max-width:780px;margin:0 auto;padding:0 16px 80px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 80px}
 header{padding:22px 0 10px}
 .eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
 h1{font-size:30px;line-height:1.15;margin:6px 0 6px;font-weight:600}
@@ -148,6 +148,15 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .opt.ok .lt::after{content:" ✓"}
 .opt.bad{text-decoration:line-through;opacity:.7}
 .opt:disabled{cursor:default}
+
+@media (min-width:1000px){
+ .panel.on{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ .panel.on>*{margin:0}
+ .panel.on>.nav,.panel.on>.warn{grid-column:1/-1}
+ #app.home{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ #app.home>*{margin:0}
+ #app.home>header,#app.home>.warn{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -293,7 +302,7 @@ function progressOf(id){
 
 /* ---------- HOME ---------- */
 function renderHome(){
-  const app = document.getElementById('app'); app.replaceChildren();
+  const app = document.getElementById('app'); app.replaceChildren(); app.className = 'home';
   const done = LIB.items.filter(m => progressOf(m.id) >= 0.99).length;
   put(app, h('header', {},
     h('div', {class:'eyebrow'}, 'Compañero de lectura · Liberalismo'),
@@ -366,7 +375,7 @@ const R = {}; // refs por panel
 
 function renderText(id){
   const t = BYID[id], m = META[id];
-  const app = document.getElementById('app'); app.replaceChildren();
+  const app = document.getElementById('app'); app.replaceChildren(); app.className = '';
   if (!m) { location.hash = '#/'; return; }
   if (!t) { put(app, h('a', {class:'back', href:'#/'}, '← Biblioteca'), h('div', {class:'card'}, h('h2', {}, m.title), h('p', {}, 'Esta guía todavía no está hecha.'))); return; }
   cur = id; S.last = id;
@@ -593,7 +602,7 @@ function buildResumen(t, x, id){
 function renderPampa(){
   cur = null;
   const app = document.getElementById('app'); app.replaceChildren();
-  const P = window.PAMPA;
+  const P = window.PAMPA; app.className = '';
   put(app, h('a', {class:'back', href: S.last && META[S.last] ? '#/' + S.last : '#/'}, '← Volver'),
     h('header', {}, h('div', {class:'eyebrow'}, 'Contexto'), h('h1', {}, 'Cómo funciona La Pampa'), h('div', {class:'meta'}, P.intro)));
   P.secciones.forEach(s => {
