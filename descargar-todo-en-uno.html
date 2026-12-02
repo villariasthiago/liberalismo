@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compañero de lectura · Liberalismo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var __t=localStorage.getItem('lib-theme');if(__t)document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
+<style>
+:root{
+  --bg:#f5f0e6; --card:#fffdf8; --ink:#2a2620; --muted:#6b6358; --line:#e1d8c4;
+  --accent:#8a3b1f; --accent-ink:#fff; --soft:#f0e8d7;
+  --arg:#1d4f8a; --dat:#2f6b3a; --op:#8a5a00;
+  --argbg:#e5eef9; --datbg:#e4f1e6; --opbg:#f8eed6;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme]){
+    --bg:#1b1916; --card:#25221e; --ink:#ece6da; --muted:#a79f90; --line:#3a352d;
+    --accent:#e08a5f; --accent-ink:#1b1916; --soft:#2d2924;
+    --arg:#8dbbf0; --dat:#8fcf9b; --op:#e6b960;
+    --argbg:#1f2a38; --datbg:#1f2e23; --opbg:#352c18;
+  }
+}
+
+@media all{:root[data-theme="dark"]{--bg:#1b1916; --card:#25221e; --ink:#ece6da; --muted:#a79f90; --line:#3a352d;
+    --accent:#e08a5f; --accent-ink:#1b1916; --soft:#2d2924;
+    --arg:#8dbbf0; --dat:#8fcf9b; --op:#e6b960;
+    --argbg:#1f2a38; --datbg:#1f2e23; --opbg:#352c18;}}
+/* Modo papel: blanco y negro para e-reader / modo lectura */
+:root[data-theme="bw"]{
+  --bg:#fff; --card:#fff; --ink:#000; --muted:#222; --line:#000;
+  --accent:#000; --accent-ink:#fff; --soft:#fff;
+  --arg:#000; --dat:#000; --op:#000; --argbg:#fff; --datbg:#fff; --opbg:#fff;
+}
+:root[data-theme="bw"] body{font-size:20px;line-height:1.65}
+:root[data-theme="bw"] a{color:#000;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="bw"] .card,:root[data-theme="bw"] details,:root[data-theme="bw"] .mini,:root[data-theme="bw"] .ph{border:1.5px solid #000;box-shadow:none}
+:root[data-theme="bw"] .ph.on{background:#000;color:#fff;box-shadow:none}
+:root[data-theme="bw"] .ph.on small{color:#fff}
+:root[data-theme="bw"] .ph.done .dot{background:#000;border-color:#000}
+:root[data-theme="bw"] .chip{border:1.5px solid #000;border-radius:4px;background:#fff;color:#000}
+:root[data-theme="bw"] .chip.arg{border-style:solid}
+:root[data-theme="bw"] .chip.dat{border-style:dashed}
+:root[data-theme="bw"] .chip.op{border-style:dotted;border-width:2.5px}
+:root[data-theme="bw"] .warn{background:#fff;border:1.5px dashed #000}
+:root[data-theme="bw"] .ejemplo{border-left:4px solid #000}
+:root[data-theme="bw"] details.read{border-width:3px}
+:root[data-theme="bw"] .phases{border-bottom:2px solid #000}
+:root[data-theme="bw"] *{transition:none!important;animation:none!important}
+.themebtn{position:fixed;right:12px;bottom:12px;z-index:20;font-family:var(--sans);font-size:13px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+@media print{.themebtn{display:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 80px}
+header{padding:22px 0 10px}
+.eyebrow{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:30px;line-height:1.15;margin:6px 0 6px;font-weight:600}
+.meta{font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.5}
+.meta b{color:var(--ink);font-weight:500}
+a{color:var(--accent)}
+.phases{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.phaserow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.phaserow::-webkit-scrollbar{display:none}
+.ph{flex:1 0 auto;min-width:92px;font-family:var(--sans);font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;min-height:48px;cursor:pointer;text-align:left}
+.ph small{display:block;color:var(--muted);font-weight:400;font-size:11.5px}
+.ph.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+.ph .dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);margin-right:6px;vertical-align:middle}
+.ph.done .dot{background:var(--dat);border-color:var(--dat)}
+.timerbar{display:flex;align-items:center;gap:10px;margin-top:8px;font-family:var(--sans);font-size:13px;color:var(--muted)}
+.timerbar .t{font-variant-numeric:tabular-nums;font-size:18px;font-weight:600;color:var(--ink);min-width:58px}
+.mini{font-family:var(--sans);font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.save{margin-left:auto;font-size:12px}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;margin:0 0 14px}
+.card h2{font-size:22px;margin:0 0 6px;font-weight:600}
+.card h3{font-size:18px;margin:14px 0 4px;font-weight:600}
+.lead{color:var(--muted);margin:0 0 10px}
+.chip{display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:3px 9px;margin:0 6px 4px 0}
+.chip.arg{background:var(--argbg);color:var(--arg)}
+.chip.dat{background:var(--datbg);color:var(--dat)}
+.chip.op{background:var(--opbg);color:var(--op)}
+.chip.nv{background:var(--soft);color:var(--muted)}
+ul,ol{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:0 0 10px}
+details>summary{cursor:pointer;list-style:none;padding:14px 16px;min-height:52px;display:flex;gap:12px;align-items:flex-start}
+details>summary::-webkit-details-marker{display:none}
+details>summary .n{font-family:var(--sans);font-weight:600;color:var(--accent);min-width:22px}
+details>summary .tt{font-weight:600}
+details>summary .st{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+details>summary .chev{margin-left:auto;color:var(--muted);font-family:var(--sans)}
+details[open]>summary .chev{transform:rotate(90deg)}
+details.read{border-color:var(--dat)}
+.body{padding:0 16px 14px}
+.body p{margin:8px 0}
+.ejemplo{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:10px 0}
+.ejemplo b{font-family:var(--sans);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.warn{background:var(--opbg);border-radius:10px;padding:8px 12px;font-family:var(--sans);font-size:13.5px;margin:10px 0}
+label.chk{display:flex;gap:10px;align-items:center;font-family:var(--sans);font-size:14px;margin-top:10px;min-height:40px}
+label.chk input{width:22px;height:22px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+textarea{min-height:92px}
+textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field{margin:10px 0}
+.field>span{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.btn{font-family:var(--sans);font-size:15px;font-weight:600;background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:12px 18px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px;font-family:var(--sans);font-size:15px;line-height:1.5;display:none}
+.out.has{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.two{grid-template-columns:1fr}}
+.col{background:var(--soft);border-radius:12px;padding:12px 14px}
+.col h4{margin:0 0 4px;font-family:var(--sans);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.col p{margin:4px 0;font-size:16px}
+.q{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.q:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.qn{font-family:var(--sans);font-weight:600;color:var(--accent);font-size:13px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.bub{max-width:92%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-family:var(--sans);font-size:15px;line-height:1.5}
+.bub.u{align-self:flex-end;background:var(--accent);color:var(--accent-ink)}
+.bub.a{align-self:flex-start;background:var(--soft)}
+.bub .who{display:block;font-size:11px;opacity:.75;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.small{font-size:13px;color:var(--muted);font-family:var(--sans)}
+/* biblioteca */
+.back{font-family:var(--sans);font-size:13px;margin:14px 0 0;display:inline-block}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px;color:var(--ink);cursor:pointer;font:inherit}
+.item:hover{border-color:var(--accent)}
+.item .nm{font-weight:600;font-size:18px;line-height:1.25}
+.item .au{font-family:var(--sans);font-size:13px;color:var(--muted);margin:2px 0 6px}
+.bar{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--dat)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.driverow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.driverow:first-of-type{border-top:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* Biblioteca: metadatos, orden de lectura y accesos a Drive */
+window.TEXTS = window.TEXTS || [];
+window.LIB = {
+  folders: {
+    root:  { name: 'Carpeta Liberalismo (todo)', id: '1RQhUH7Z1TXQa-ziryEmcKZBjX7gkzEPt', sub: 'La carpeta madre, con epub y pdf' },
+    epub:  { name: 'Carpeta EPUB (para la tablet)', id: '1YTNTwzhUwdv7zCYQlAvJ3kn4P5Hgi86J', sub: '13 libros en epub' },
+    esencial: { name: 'Carpeta Esenciales (epubs recortados)', id: '1ZMkW8TFQeyeDpP9EpcrEQJPTu6VYnKmh', sub: '3 epubs con solo lo necesario: Bastiat, Hazlitt y Ravier' },
+    pdf:   { name: 'Carpeta PDF', id: '1RMrC-I3cUx8aPPnlaPVEEFgflQYnqDdH', sub: '11 PDF originales' }
+  },
+  corrientes: [
+    ['Liberalismo clásico', 'Libertad individual, propiedad y Estado limitado a garantizar derechos. Siglos XVIII-XIX. Autores: Constant, Bastiat, Mill. Se pregunta cuánto poder le damos al Estado y con qué límites.'],
+    ['Escuela austríaca', 'Economía desde la acción individual, los precios como señales y el conocimiento disperso. Autores: Mises, Hayek. Critica la planificación central.'],
+    ['Libertarismo', 'Lleva el principio de no agresión hasta el final: desconfía del Estado como institución. Autor en esta lista: Rothbard. Es la corriente más radical; otras la discuten.'],
+    ['Economía de mercado divulgativa', 'Textos pensados para explicar al público general los efectos de las políticas. Autor: Hazlitt (con raíces en la tradición de Bastiat).']
+  ],
+  /* orden de menor a mayor dificultad */
+  items: [
+    { id:'vargas',   n:1, title:'¿Qué significa ser liberal?', author:'Mario Vargas Llosa', year:2005, nivel:1, modo:'completo', mins:15,
+      corriente:'Liberalismo clásico contemporáneo', area:'Libertades individuales',
+      epub:'1jDJOTjIfSJbCtC26CWhCKo0dxSAoy5GW', pdf:'1z53yGPFb4-rGyC-A-tVCci63gz2Aif62',
+      porque:'Conferencia corta. Te da el mapa general antes de entrar en los autores clásicos.' },
+    { id:'estado',   n:2, title:'El Estado', author:'Frédéric Bastiat', year:1848, nivel:1, modo:'completo', mins:20,
+      corriente:'Liberalismo clásico', area:'Estado e instituciones',
+      epub:'1IbeykZI4ioFEVx_jrkZttmeeOANo1YkJ', pdf:'1HdiaTlrU6VCdjw1VHZYgiQg6ow9kmsrb',
+      porque:'Breve, con ironía, y pega de lleno con presupuesto y deuda.' },
+    { id:'seve', esencial:'1Qm9ByheQAL2hHr4KFJf4ICxPiU2FWVEg',     n:3, title:'Lo que se ve y lo que no se ve', author:'Frédéric Bastiat', year:1850, nivel:1, modo:'partes',
+      partes:'Capítulos I (El cristal roto), II (El despido), III (Los impuestos), V (Obras públicas), IX (El crédito) y XII (Derecho al trabajo).', mins:35,
+      corriente:'Liberalismo clásico', area:'Estado e instituciones',
+      epub:'1vUOmJM9SGoK9F5yJLANWYXzIQnkmC5Wp', pdf:'1x52Ot0dBErXMIf1Qt6gUJCdIMGEFdozm',
+      porque:'Es la herramienta de análisis más útil para evaluar políticas: mirar el costo oculto. El resto de los capítulos (teatro, intermediarios, máquinas, Argelia, ahorro y lujo) se pueden dejar para después.' },
+    { id:'constant', n:4, title:'De la libertad de los antiguos comparada con la de los modernos', author:'Benjamin Constant', year:1819, nivel:2, modo:'completo', mins:40,
+      corriente:'Liberalismo clásico', area:'Libertades individuales',
+      epub:'1D46V5O3QdA0zta8i6fEUwDvw8ysDHI6I', pdf:'1PVeT5gThVSzhi5X-38pU19oooD82u7xZ',
+      porque:'Una sola idea potente: qué es ser libre hoy. Sirve para pensar la participación política y la vida privada.' },
+    { id:'mill',     n:5, title:'Sobre la libertad (extractos)', author:'John Stuart Mill', year:1859, nivel:2, modo:'completo', mins:30,
+      corriente:'Liberalismo clásico / utilitarista', area:'Libertades individuales',
+      epub:'1Ez1V6H0RX8zQnLW_VjSjaE87HKqrh2u8', pdf:'1rSzm_B-XxJWgotF4-6PwtIOdICpsXTd6',
+      porque:'Es un extracto, así que se lee completo. Da el criterio para decidir cuándo el Estado puede limitar a una persona.',
+      nota:'Tu PDF es solo un extracto del libro. Si querés el libro entero hay que conseguirlo aparte.' },
+    { id:'ley',      n:6, title:'La Ley', author:'Frédéric Bastiat', year:1850, nivel:2, modo:'completo', mins:90,
+      corriente:'Liberalismo clásico', area:'Estado e instituciones',
+      epub:'1ZH-9gFhZpow6fcaI6RYxvVgZeNw42ndF', pdf:'1mlB4Ql86vDiEEhS3anjmk_GODF9hJ0Vu',
+      porque:'Es la base conceptual del liberalismo clásico sobre qué es y qué no debería hacer la ley. Es largo: leelo en 3 o 4 tandas.' },
+    { id:'hayek',    n:7, title:'El uso del conocimiento en la sociedad', author:'Friedrich A. Hayek', year:1945, nivel:3, modo:'completo', mins:35,
+      corriente:'Escuela austríaca', area:'Estado e instituciones',
+      epub:'1zdZojzb8tL6EQxdehshLmQM9-mS3z03e', pdf:'1VrKvWh-A6vQwTkbv3Y7tcH60ccrQJuH6',
+      porque:'Es corto pero denso. Explica por qué los precios y la descentralización importan; por eso va después de lo básico.' },
+    { id:'rothbard', n:8, title:'Anatomía del Estado', author:'Murray N. Rothbard', year:1974, nivel:3, modo:'completo', mins:60,
+      corriente:'Libertarismo', area:'Estado e instituciones',
+      epub:'19ayx2OO-_szAPUMEJgUGtnygwfimKs8V', pdf:'1h17erNA6nSqSZOA4Axciau7b8_y8UQxN',
+      porque:'Va más lejos que Bastiat. Conviene leerlo con Bastiat y Hayek ya hechos, para notar las diferencias entre corrientes.' },
+    { id:'hazlitt', esencial:'11dGJj009CjME44jnAKkx_uTWzVEY2-P1',  n:9, title:'La economía en una lección', author:'Henry Hazlitt', year:1946, nivel:2, modo:'partes',
+      partes:'Capítulos 1 (La lección), 3 (Las obras públicas), 4 (Los impuestos), 8 (Soldados y burócratas), 9 (El empleo total), 17 (Salario mínimo) y 21 (La inflación).', mins:60,
+      corriente:'Economía de mercado divulgativa', area:'Estado e instituciones',
+      epub:'16YFJrL9Gvt_uUZGkH0QesZgBv0Dgujdj', pdf:'1L4TBFs_AkODSGROYlT2zs85uMp9fp1uz',
+      porque:'Aplica el método de Bastiat a políticas concretas. Los capítulos elegidos son los que más sirven para analizar presupuesto, empleo y moneda; los demás son parecidos y se pueden dejar.' },
+    { id:'ravier', esencial:'1D5lSPIhaCCMuxdpz0RdLBJZneJowHF4T',   n:10, title:'En busca del pleno empleo (Libro Tercero)', author:'Adrián O. Ravier', year:2010, nivel:3, modo:'partes',
+      partes:'Introducción y Libro Tercero (regla monetaria versus discrecionalidad). El resto del libro, solo si más adelante te interesa economía en profundidad.', mins:90,
+      corriente:'Escuela austríaca / economía monetaria', area:'Estado e instituciones',
+      epub:'1kL3-6AyqIFGwlSVA0uzsjcSKUeeCRrIN', pdf:'1EicRiSnIQWLu3XJDMUcsNTCpER0Duh6u',
+      porque:'Es el más técnico de la lista. Dejalo para el final, cuando ya manejes los conceptos de los anteriores.' }
+  ],
+  extras: [
+    { title:'Pensamientos para hoy y para el futuro', author:'Ludwig von Mises', epub:'1Jev--4xNCobBZ-q7w3KqqZVoJk0mRgR3', pdf:'1g67vEotRjSUt2LbrVo9iezxVLd3tN5RB',
+      porque:'Opcional. Escuela austríaca; sirve como lectura de profundización cuando ya hayas leído Hayek.' },
+    { title:'La educación en una sociedad libre', author:'Alberto Benegas Lynch (h)', epub:'1yM3hIwOQdhUS7vrheYa7XYWbjdI3jneN', pdf:'1ctX3PYjnNSgPFCaK8MhPqPYKDQlv_c6J',
+      porque:'Opcional. Es la lectura indicada si más adelante querés analizar educación (área que dejaste fuera por ahora).' },
+    { title:'Rebelión en la granja', author:'George Orwell', epub:'19NyqnrZKax1gT_GaGyGpLTI6IGXIyXV_', pdf:'12ftX1Ejxvsr0PaNqirh8NH6N0qQIj52E',
+      porque:'Novela corta. No es un texto de teoría liberal, pero ilustra el abuso del poder y es una lectura liviana para un día cansado.' }
+  ]
+};
+
+</script>
+<script>
+TEXTS.push({
+  id: 'estado',
+  fecha: 'El PDF dice “25 de septiembre de 1948”, pero por el contenido (la revolución de febrero, la Asamblea Nacional) y la vida del autor es 1848: es un error de tipeo del PDF.',
+  primer: {
+    titulo: 'Quién es Bastiat y qué propone',
+    quien: [
+      'Frédéric Bastiat (1801-1850) fue un economista y escritor francés, del liberalismo clásico. Escribió este texto en 1848, en plena revolución en Francia: la gente le pedía al nuevo gobierno de todo (trabajo, escuelas, créditos) y, a la vez, que bajara los impuestos.'
+    ],
+    ideas: [
+      'El Estado no tiene plata propia: todo lo que da, antes se lo sacó a alguien (con impuestos hoy o con deuda que se paga mañana).',
+      'Pedir más beneficios y menos impuestos a la vez es una contradicción, y los políticos que lo prometen terminan decepcionando.',
+      'Por eso propone un Estado limitado: que garantice a cada uno lo suyo, la justicia y la seguridad.'
+    ],
+    recuadro: ['Mano dulce y mano ruda', 'Es la metáfora del texto. La mano dulce es lo que el Estado te da (una escuela, una obra, un plan). La mano ruda es lo que te saca (impuestos, o deuda que algún día se paga). Ejemplo hipotético: una escuela nueva es mano dulce; la plata para construirla salió de la mano ruda.']
+  },
+  glosario: [
+    ['Impuesto','Dinero que el Estado cobra por ley, sin darte algo específico a cambio de cada pago. Una tasa, en cambio, paga un servicio concreto (por ejemplo, el alumbrado).'],
+    ['Presupuesto','Ley que se vota cada año. Calcula cuánta plata va a recaudar el Estado (“cálculo de recursos”) y en qué la va a gastar.'],
+    ['Recursos ordinarios (“renta ordinaria”)','Los ingresos que el Estado recibe todos los años: impuestos provinciales, tasas, regalías, multas y la coparticipación. No incluye vender bienes ni pedir préstamos: esos son ingresos extraordinarios (según los apuntes de clase).'],
+    ['Empréstito','Un préstamo que toma el Estado: recibe plata ahora y la devuelve después, con intereses. Es deuda pública.'],
+    ['Servicio de la deuda','Lo que se paga por año para cumplir con una deuda (cuotas e intereses).'],
+    ['Dos tercios (2/3)','Una mayoría reforzada: no alcanza con la mitad más uno, se necesitan dos de cada tres votos. Se usa para decisiones importantes.'],
+    ['Equidad tributaria','Que el reparto de los impuestos sea justo. En los apuntes se la relaciona con que paguen proporcionalmente más quienes más pueden (progresividad). Qué es “justo” es justamente lo que discuten las corrientes.'],
+    ['Desgravar','Bajar o eliminar un impuesto sobre algo. Por ejemplo, sobre los alimentos básicos.'],
+    ['Coparticipación','Sistema en el que Nación cobra ciertos impuestos y reparte una parte a las provincias, y las provincias a los municipios.'],
+    ['Transferir competencias','Pasar de un nivel de gobierno a otro la responsabilidad de prestar un servicio (por ejemplo, de Nación a las provincias).']
+  ],
+  caso: {
+    titulo: 'Cómo se ordena la plata del Estado provincial',
+    lead: 'Cuatro reglas, de los apuntes de clase de Derecho Público Provincial, explicadas en simple.',
+    items: [
+      { h:'Art. 68, inciso 13 (Constitución de La Pampa)',
+        dice:'La Cámara de Diputados fija cada año el presupuesto, a propuesta del Ejecutivo. No puede votar aumentos de gasto que superen el cálculo de recursos. Si no se sanciona un presupuesto nuevo, sigue el vigente.',
+        criollo:'El presupuesto aprobado no puede prever gastar más de lo que se calcula que va a entrar. Es un freno al gasto “sobre el papel”.' },
+      { h:'Art. 45',
+        dice:'Toda ley que autorice un empréstito necesita dos tercios de la Cámara, debe decir para qué es la plata y con qué recursos se va a pagar, y lo que se asigne para pagarlo no puede pasar del 25% de la renta ordinaria anual.',
+        criollo:'Pedir un préstamo es difícil de aprobar (dos tercios), tiene que tener un destino concreto, y el pago anual de la deuda tiene un tope: un cuarto de los ingresos regulares del año.',
+        ejemplo:'Si en un año la provincia recibiera 100 de ingresos ordinarios, lo que se comprometa ese año a pagar deudas no podría pasar de 25. (Números inventados.)' },
+      { h:'Art. 44',
+        dice:'La equidad es la base del régimen tributario. Las contribuciones, proporcionales o progresivas, se inspiran en propósitos de justicia social y propenden a desgravar los artículos de primera necesidad, el patrimonio mínimo familiar, las utilidades reinvertidas en el proceso productivo y en la investigación científica, y las actividades culturales y socialmente útiles.',
+        criollo:'La Constitución dice que los impuestos tienen que ser justos y que conviene bajar la carga sobre lo básico. Qué significa “justo” queda abierto, y es un punto donde las corrientes discrepan.' },
+      { h:'Art. 46: para qué sí y para qué no',
+        dice:'El crédito solo puede autorizarse para obras públicas, planes de colonización agraria, o gastos por catástrofes, calamidades públicas u otras necesidades excepcionales o impostergables calificadas por ley. En ningún caso puede usarse para cubrir déficit de administración.',
+        criollo:'La Constitución prohíbe endeudarse para pagar gastos corrientes que no cierran. Es una regla de “déficit cero” para el día a día, con excepciones para inversión y emergencias. Un defensor del límite diría que protege a las generaciones futuras; un crítico, que “necesidades excepcionales” lo califica la propia ley que hace el Estado, o sea, él mismo.' },
+      { h:'Años 90 y coparticipación',
+        dice:'Antes de la reforma de 1994, Nación pasó servicios a las provincias sin pasarles los recursos para pagarlos. Por eso hoy la Constitución Nacional (art. 75 inc. 2) dice que no hay transferencia de competencias sin reasignación de recursos.',
+        criollo:'Si Nación te pasa una responsabilidad, tiene que pasarte también la plata para cumplirla.' }
+    ],
+    nota: 'Datos tomados de apuntes de clase de Derecho Público Provincial; antes de usarlos en un debate público conviene verificar el texto vigente de cada artículo.',
+    preguntas: [
+      '¿Alguna de estas reglas impide que el Estado gaste más de lo que cobra? ¿Qué cosas quedan sin cubrir?',
+      'Cuando el Estado provincial da algo (una obra, un servicio), ¿de dónde sale la plata según estas reglas? Eso es lo que Bastiat llama mano ruda.',
+      '¿A quién protege cada regla: a quien paga impuestos, a quien recibe servicios, o a ambos?'
+    ],
+    hipotesis: '¿Tiene razón Bastiat en que el Estado no puede dar sin tomar?'
+  },
+  secciones: [
+    { id:'s1', title:'El desafío: pedirle todo al Estado', start:'Empieza con “Yo quisiera que se creara un premio…”', tags:[['arg','Argumento']],
+      resumen:'Bastiat pide que alguien defina qué es “el Estado”. Muestra que la gente le exige de todo (trabajo, escuelas, ferrocarriles, ayuda a la vejez) y, al mismo tiempo, que baje o elimine impuestos. Esas dos demandas son contradictorias, y ahí está el centro de todo el texto. Es un argumento por contradicción, contado con ironía.',
+      ejemplo:'Es como pedirle al municipio asfalto y luces en todos los barrios y, a la vez, que baje las tasas de alumbrado y barrido.',
+      nota:'La ironía es un recurso retórico: sirve para persuadir, pero no es una prueba. Lo que sí es verificable es la contradicción entre lo que se pide y lo que se está dispuesto a pagar.' },
+    { id:'s2', title:'La raíz: evitar la pena y vivir del trabajo ajeno', start:'Empieza con “El hombre repugna de la Pena, del Sufrimiento…”', tags:[['op','Opinión del autor'],['arg','Argumento']],
+      resumen:'Según Bastiat, las personas quieren evitar tanto la pena del trabajo como el sufrimiento de la privación. Una salida siempre tentadora es disfrutar del trabajo de otro (esclavitud, saqueo, fraude). Como hoy la expoliación directa es difícil, aparece un intermediario que la hace “legal”: el Estado. Así cada uno le pide algo (un empleo, ventajas frente a competidores, préstamos, jubilación) y se queda con la conciencia tranquila porque “actuó la ley”.',
+      ejemplo:'Un sector pide una protección o un subsidio que paga el resto de la sociedad. Para Bastiat eso es expoliación mediada por la ley; para otros es una política legítima de desarrollo. Esa discusión la vamos a retomar.',
+      nota:'La idea de que la inclinación humana es “vivir a expensas del otro” es un supuesto del autor sobre la naturaleza humana, no un dato demostrado.' },
+    { id:'s3', title:'La definición: “la gran ficción”', start:'Empieza con “El Estado es la gran ficción…”', tags:[['arg','Tesis central'],['op','Opinión del autor']],
+      resumen:'Su definición provocadora: el Estado es la gran ficción a través de la cual todo el mundo se esfuerza en vivir a expensas de todo el mundo. Agrega que los funcionarios son personas con deseo de poder y riqueza, así que el Estado tiende a crecer (más agentes, más atribuciones). Y que el saqueo recíproco no deja de ser saqueo por ser legal y ordenado: además cuesta el intermediario.',
+      ejemplo:null,
+      nota:'Es una definición deliberadamente polémica. Ojo con no confundirla con su opinión final sobre lo que el Estado debería ser (la sección 8).' },
+    { id:'s4', title:'Personificar al Estado: Francia vs. Estados Unidos', start:'Empieza con “Y a esta gran quimera la hemos colocado…”', tags:[['arg','Argumento'],['dat','Dato (citas)']],
+      resumen:'Critica el preámbulo de la Constitución francesa, donde “Francia” (una abstracción) llama a los franceses a un mayor nivel de moralidad y bienestar. Propone un test: invertir sujeto y predicado. Si la frase funciona igual al darla vuelta (“los franceses llaman a Francia…”), no dice nada. Compara con el preámbulo de EE.UU. (“Nosotros, el pueblo…”), donde los ciudadanos no esperan nada más que de sí mismos. Para Bastiat, personificar al Estado es fuente de calamidades y revoluciones.',
+      ejemplo:'Tarea sugerida: conseguir el preámbulo de la Constitución de La Pampa y aplicarle el test. (Pendiente: lo buscamos juntos para citarlo bien.)',
+      nota:'Los datos son las citas de los preámbulos. La conclusión (que de eso se derivan revoluciones) es argumento del autor.' },
+    { id:'s5', title:'Las dos manos del Estado', start:'Empieza con “Al hecho de que el Estado no es manco…”', tags:[['arg','Argumento central']],
+      resumen:'El Estado tiene una mano para recibir (la ruda: impuestos) y otra para dar (la dulce: beneficios). La segunda depende de la primera. Puede tomar sin dar, pero nunca dar más de lo que tomó. Por eso es ilusorio ponerse en actitud de mendigos: dar una ventaja particular a algunos supone, según Bastiat, un daño mayor para la comunidad. Y queda en un círculo vicioso: si no da, lo acusan de impotente; si da, sube impuestos.',
+      ejemplo:'Un programa de ayuda sale de impuestos presentes, de deuda (impuestos futuros) o de menos gasto en otra cosa. Siempre hay una mano ruda detrás de la dulce.',
+      nota:'Es la afirmación más fuerte del texto y la más discutida (ver “Cómo lo leerían otros”).' },
+    { id:'s6', title:'El ciclo político: ambiciosos, utópicos y revoluciones', start:'Empieza con “Porque entre el Estado, que prodiga promesas imposibles…” (dentro de “¿No es ello la causa…?”)', tags:[['arg','Argumento'],['dat','Dato histórico']],
+      resumen:'Entre un Estado que promete de más y un público que espera de más, aparecen los “ambiciosos y utópicos” que dicen “si estuviéramos nosotros, te daríamos todo sin impuestos”. El pueblo les cree y hace una revolución. El nuevo gobierno enfrenta la misma contradicción: tantea con medidas tímidas, usa el crédito (que Bastiat describe como “devorar el porvenir”: bien hoy a costa de mal mañana), y termina volviéndose impopular. Cuenta el caso de febrero de 1848: el gobierno provisional promete todo y la Asamblea Nacional termina retirando los decretos.',
+      ejemplo:null,
+      nota:'Los hechos de 1848 los cuenta un participante del debate político de su época, con una posición tomada. Para contrastar haría falta una fuente histórica independiente.' },
+    { id:'s7', title:'El programa de los Montagnards', start:'Empieza con “Lean el último Manifiesto de Montagnards…”', tags:[['dat','Dato (citado)'],['arg','Argumento']],
+      resumen:'Cita el manifiesto de este sector republicano de izquierda: una larga lista de cosas que “el Estado debe” (educación gratuita, reparar siniestros, regular el crédito, volver a comprar ferrocarriles y minas, estimular la agricultura) junto con la abolición de impuestos como los de la sal y las bebidas. Su conclusión: tienen que mostrar la mano dulce y ocultar la mano ruda; quieren un Estado que da mucho y cobra poco, y eso es “infantilismo peligroso”.',
+      ejemplo:null,
+      nota:'Aquí Bastiat cita a su adversario, y lo hace de forma selectiva. Para ser justos con ese programa habría que leerlo completo.' },
+    { id:'s8', title:'Conclusión: dos sistemas posibles y un Estado limitado', start:'Empieza con “Ciudadanos, en todos los tiempos dos sistemas políticos…”', tags:[['op','Tesis normativa (lo que “debería ser”)']],
+      resumen:'Hay dos sistemas coherentes: un Estado que hace mucho y cobra mucho, o uno que hace poco y cobra poco. El tercero (exigirle todo sin darle nada) es imposible. Bastiat se queda con la segunda opción: el Estado debería ser la fuerza común instituida para garantizar a cada uno lo suyo y hacer reinar la justicia y la seguridad, no un instrumento de expoliación recíproca.',
+      ejemplo:'Pregunta abierta para el debate: ¿qué entra en “justicia y seguridad”? ¿Un registro de propiedad, un tribunal de cuentas, una escuela, una ruta? Ahí empiezan las diferencias entre corrientes.',
+      nota:'Es una posición de valores. Los datos y argumentos anteriores la apoyan, pero no la demuestran por sí solos.' }
+  ],
+  preguntas: [
+    { q:'¿Qué contradicción le marca Bastiat a quienes le piden cosas al Estado?', rub:'Se le exigen más servicios y beneficios y, a la vez, menos impuestos. El Estado no puede dar sin antes tomar de alguien.' },
+    { q:'Explicá con tus palabras la “mano dulce” y la “mano ruda”. ¿Cuál depende de cuál?', rub:'Mano ruda: toma (impuestos). Mano dulce: da (beneficios). La dulce depende de la ruda. El Estado puede tomar sin dar, pero no dar más de lo que tomó.' },
+    { q:'¿Qué prueba hace Bastiat con los preámbulos de Francia y de Estados Unidos, y qué quiere demostrar?', rub:'Invierte sujeto y predicado: si la frase sigue funcionando al darla vuelta, no dice nada. El preámbulo francés pone a una abstracción (Francia) a llamar a los ciudadanos al bienestar; el de EE.UU. dice “Nosotros, el pueblo”. Quiere mostrar que personificar al Estado hace que el pueblo espere todo de él.' },
+    { q:'¿Por qué, según Bastiat, endeudarse no resuelve la contradicción entre dar más y cobrar menos?', rub:'Usar el crédito es devorar el porvenir: se hace un poco de bien hoy a costa de mucho mal mañana, y aparece el riesgo de bancarrota. Solo posterga el costo.' },
+    { q:'Bastiat define al Estado primero con ironía y al final de forma positiva. ¿Cuáles son las dos definiciones y cómo se conectan?', rub:'Primera: “la gran ficción” en la que todos intentan vivir a expensas de todos. Final: la fuerza común para garantizar a cada uno lo suyo y hacer reinar la justicia y la seguridad. La primera describe lo que pasa cuando el Estado se usa para expoliar; la segunda, lo que debería ser.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten la tesis de Bastiat dirían…', [
+      'Lo que el Estado reparte sale del bolsillo de alguien, ahora o en el futuro (vía deuda). La política muestra el beneficio y esconde el costo.',
+      'Cuando un grupo logra un beneficio particular mediante la ley, otro grupo lo paga: eso es “vivir a expensas de todos” aunque sea legal.',
+      'Las promesas sin financiamiento terminan en más impuestos, más deuda o decepción.'
+    ]],
+    obj: ['Quienes la objetan (liberalismo igualitario, keynesianismo, socialdemocracia) dirían…', [
+      'Hay bienes que el mercado no provee bien (justicia, infraestructura, educación básica, salud pública) y el Estado puede generar beneficios netos, es decir, dar más valor del que toma.',
+      'La deuda en una recesión puede ser razonable si estimula la actividad; no toda deuda “devora el porvenir”.',
+      'Redistribuir puede ser una exigencia de justicia o de igualdad de oportunidades, no una forma de saqueo. Además Bastiat acepta al final justicia y seguridad, que también se pagan con impuestos: queda por definir dónde está el límite.'
+    ]]
+  },
+  ctx: 'Texto: “El Estado”, de Frédéric Bastiat (1848). Caso de La Pampa (de apuntes de clase de Derecho Público Provincial): art. 68 inc. 13 de la Constitución de La Pampa (la Cámara no puede votar aumentos de gasto que excedan el cálculo de recursos; si no se sanciona presupuesto, se prorroga el vigente); art. 46 (el crédito solo para obras públicas, colonización agraria o emergencias; nunca para cubrir déficit de administración); art. 45 (toda ley de empréstito requiere dos tercios de la Cámara, destino específico y recursos asignados para su servicio, los cuales no pueden exceder el 25% de la renta ordinaria anual; la renta ordinaria son los ingresos regulares, sin incluir venta de bienes ni crédito); art. 44 (equidad como base del régimen tributario, con desgravación de artículos de primera necesidad); y la regla de que no hay transferencia de competencias sin reasignación de recursos (art. 75 inc. 2 CN).'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'vargas',
+  fecha: 'Conferencia publicada por CADAL (Buenos Aires) el 15 de junio de 2005. El PDF trae letras sueltas de la diagramación mezcladas con el texto: no es del autor.',
+  primer: {
+    titulo: 'Quién es Vargas Llosa y qué propone',
+    quien: [
+      'Mario Vargas Llosa es un escritor peruano, presidente de la Fundación Internacional para la Libertad cuando se publicó este texto. No es un economista: habla como liberal, en primera persona, para explicar qué quiere decir esa palabra.',
+      'Esta es una charla corta, no un tratado. Sirve como mapa general antes de leer a los autores clásicos.'
+    ],
+    ideas: [
+      'Para él, la libertad es el valor supremo, y la libertad política y la económica son inseparables (“anverso y reverso de una medalla”).',
+      'El liberalismo no es una ideología cerrada sino una doctrina abierta; entre liberales hay desacuerdos reales (aborto, matrimonio igualitario, religión).',
+      'El mercado libre produce riqueza, pero necesita cultura, democracia e instituciones para no volverse una lucha de todos contra todos.'
+    ],
+    recuadro: ['Una palabra, dos significados', 'En el mundo anglosajón (EE.UU.), “liberal” suele sonar a izquierda o progresismo. En América Latina y España, “liberal” se usa a veces como insulto o se mezcla con “neoliberal”. Por eso conviene siempre preguntar: ¿qué entiende cada uno por liberal?']
+  },
+  glosario: [
+    ['Estado de Derecho','Que todos, incluido el gobierno, estén sometidos a leyes iguales, aplicadas por jueces independientes.'],
+    ['Propiedad privada','El derecho a poseer y disponer de bienes propios, sin que el Estado ni otros se los lleven arbitrariamente.'],
+    ['Libertad política y económica','Política: elegir y criticar a los gobernantes. Económica: producir, comerciar y contratar con poca interferencia del Estado. Para él van juntas.'],
+    ['Colectivismo','Doctrina que subordina al individuo al grupo (tribu, clase, nación). Él lo ve como una “tara atávica” que reaparece como fascismo, comunismo o nacionalismo.'],
+    ['Dictaduras “desarrollistas”','Gobiernos autoritarios que dijeron imponer orden para que funcione la economía de mercado. Él argumenta que fracasaron.'],
+    ['Isaiah Berlin: “los lobos se coman a los corderos”','Cita que Vargas Llosa usa: sin cultura democrática, un mercado competitivo podría volverse una lucha donde sobreviven solo los más fuertes.']
+  ],
+  caso: {
+    titulo: 'Estado de Derecho y justicia independiente en La Pampa',
+    lead: 'Vargas Llosa dice que no hay economía libre sin un sistema judicial independiente y eficiente. ¿Qué instituciones de La Pampa apuntan a eso? Datos de los apuntes de clase de Derecho Público Provincial.',
+    items: [
+      { h:'Reforma de 1994',
+        dice:'La reforma de la Constitución de La Pampa de 1994 permitió la reelección del gobernador, incorporó derechos de tercera generación y creó nuevos organismos, entre ellos el Consejo de la Magistratura.',
+        criollo:'Un Consejo de la Magistratura es el órgano que interviene en la selección y control de los jueces. Su sentido es alejar el nombramiento de jueces de la decisión política directa.' },
+      { h:'Garantías de la Constitución de 1960',
+        dice:'La Constitución de 1960, que sigue vigente, agregó el principio de inocencia, el hábeas corpus y la acción de amparo.',
+        criollo:'Hábeas corpus protege la libertad física frente a una detención ilegal; el amparo protege otros derechos cuando una autoridad los afecta de manera manifiestamente ilegal. Son los límites al poder que Vargas Llosa considera centrales.' },
+      { h:'Juicio por jurado',
+        dice:'La primera Constitución provincial (1952) incorporó los juicios por jurado, según los apuntes.',
+        criollo:'Que ciudadanos comunes participen en decidir ciertos casos penales. Se discute si es mejor o peor que los jueces técnicos.' }
+    ],
+    nota: 'Los apuntes describen la historia constitucional; no evalúan cómo funcionan hoy esas instituciones. Evaluarlo exige datos actuales (cantidad de causas, tiempos, designaciones), que no tenemos acá.',
+    preguntas: [
+      'Si la libertad política y la económica van juntas, ¿qué le exigirías a la justicia provincial para que alguien se anime a invertir o abrir un negocio?',
+      'De estas instituciones, ¿cuáles protegen a la persona frente al Estado y cuáles organizan al Estado?',
+      '¿Qué dato necesitarías para saber si funcionan bien en la práctica?'
+    ],
+    hipotesis: '¿Es cierto que sin justicia independiente no hay libertad económica?'
+  },
+  secciones: [
+    { id:'v1', title:'La libertad como valor supremo', start:'Empieza con “El liberal que yo trato de ser cree que la libertad…”', tags:[['op','Posición del autor'],['arg','Argumento']],
+      resumen:'Define su postura: la libertad es el valor supremo porque gracias a ella la humanidad progresó. Sus fundamentos son la propiedad privada y el Estado de Derecho. Sostiene que libertad política y económica no se pueden separar, y por eso fracasaron intentos democráticos latinoamericanos: los que respetaban la política pero rechazaban la economía libre produjeron pobreza y corrupción; los que apostaron a una dictadura “para que funcione el mercado” fracasaron porque no hay economía libre sin justicia independiente ni crítica democrática.',
+      ejemplo:null,
+      nota:'“El sistema que produce mayor progreso y respeta más los derechos humanos” es una afirmación del autor, que no demuestra con datos en el texto.' },
+    { id:'v2', title:'Qué quiere decir “liberal”', start:'Empieza con “Siento la obligación de explicar mi posición política…”', tags:[['dat','Dato (uso de las palabras)'],['arg','Argumento']],
+      resumen:'Explica el problema del vocabulario: en EE.UU. liberal suena a izquierda; en América Latina y España el término nació en el siglo XIX para designar a quienes combatían la ocupación napoleónica, y hoy se usa para descalificar. Aclara que el liberalismo no es una ideología cerrada sino una doctrina abierta, y que entre liberales hay discrepancias legítimas.',
+      ejemplo:'En una discusión, antes de debatir conviene acordar qué entendemos cada uno por “liberal”, porque si no hablamos de cosas distintas.',
+      nota:'Que los liberales discrepen en temas morales es un dato; que esas discrepancias sean “sanas” es opinión.' },
+    { id:'v3', title:'Contra el liberalismo “economicista”', start:'Empieza con “Hay liberales, por ejemplo, que creen que la economía…”', tags:[['arg','Argumento'],['op','Opinión del autor']],
+      resumen:'Critica a los liberales que creen que el mercado soluciona todo. Para él lo que diferencia a la civilización de la barbarie son las ideas y la cultura, no la economía. El mercado es el mejor mecanismo para producir riqueza, pero sin la dimensión cultural puede volverse una lucha en la que solo sobreviven los más fuertes.',
+      ejemplo:'Un ejemplo para pensar: un mercado funciona bien si hay confianza, reglas claras y normas que la gente respeta. Eso no lo crea el mercado solo.',
+      nota:'Es una crítica interna, de un liberal a otros liberales. Otros liberales la discutirían.' },
+    { id:'v4', title:'Tolerancia, desconfianza del poder e individuo', start:'Empieza con “El liberalismo es más, mucho más que eso…”', tags:[['op','Opinión del autor']],
+      resumen:'Para él el liberalismo es, ante todo, tolerancia y respeto al que piensa distinto. De ahí viene la desconfianza hacia todos los poderes. No se puede prescindir del poder, pero sí frenarlo y contrapesarlo para que no usurpe funciones. El individuo es la piedra miliar de la sociedad y sus derechos deben ser garantizados.',
+      ejemplo:null,
+      nota:'Aquí hay un criterio práctico útil: ante cualquier política, preguntar qué contrapesos tiene el poder que se otorga.' },
+    { id:'v5', title:'Colectivismo, Estados Unidos y América Latina', start:'Empieza con “El colectivismo, inevitable en los primeros tiempos…”', tags:[['arg','Argumento'],['dat','Dato (ejemplos)'],['op','Opinión del autor']],
+      resumen:'Sostiene que el colectivismo es una tara que reaparece (fascismo, comunismo, hoy nacionalismo y fundamentalismo). Alaba la democracia de EE.UU. por su apertura y capacidad de autocrítica, aunque critica la pena de muerte y la política antidrogas. Observa que ideas liberales empiezan a influir también a gobiernos de izquierda (menciona a Lula y a Kirchner) y desea un mundo de fronteras convertidas en puentes. Usa la historia de sus padres migrantes como ejemplo personal.',
+      ejemplo:null,
+      nota:'Las valoraciones sobre Lula, Kirchner o EE.UU. son del 2005 y del autor. Hoy habría que mirar datos y hechos actuales antes de usarlas.' }
+  ],
+  preguntas: [
+    { q:'¿Por qué, según Vargas Llosa, la libertad política y la económica son “anverso y reverso de una medalla”?', rub:'Porque las democracias que respetaron la libertad política pero rechazaron la económica produjeron pobreza, ineficiencia y corrupción; y las dictaduras que decían garantizar el mercado fracasaron porque no hay economía libre sin justicia independiente ni la crítica que solo permite la democracia.' },
+    { q:'¿Qué problema marca con la palabra “liberal”?', rub:'Significa cosas distintas según el lugar: en EE.UU. suena a izquierda; en América Latina y España se usa para descalificar (a veces como “neoliberal”). Además, ni los propios liberales acuerdan con rigor qué significa.' },
+    { q:'¿Qué crítica hace a los liberales que creen que el mercado lo soluciona todo?', rub:'Dice que hicieron más daño a la causa de la libertad que los marxistas. Lo que distingue civilización de barbarie son las ideas y la cultura; sin esa dimensión el mercado puede degenerar en una lucha donde sobreviven los más fuertes.' },
+    { q:'Según el autor, ¿qué es el liberalismo “básicamente”?', rub:'Tolerancia y respeto a los demás, sobre todo a quien piensa distinto. De ahí nace la desconfianza hacia todos los poderes, que hay que frenar y contrapesar.' },
+    { q:'¿Qué ideas de este texto son datos y cuáles son opiniones del autor?', rub:'Dato: el origen del término liberal en el siglo XIX y los usos distintos de la palabra; las menciones a hechos de gobiernos. Opinión: que la libertad es el valor supremo, que el liberalismo produce mayor progreso, que EE.UU. es la democracia más abierta, la valoración de Lula o Kirchner.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten su visión dirían…', [
+      'Un orden de libertades, con justicia independiente y democracia, es la base de cualquier desarrollo duradero.',
+      'La economía de mercado necesita cultura democrática; sin ella pierde legitimidad.',
+      'Los contrapesos al poder son lo que protege al individuo, gobierne quien gobierne.'
+    ]],
+    obj: ['Quienes lo critican (desde la izquierda y también desde otros liberales o conservadores) dirían…', [
+      'Decir que libertad política y económica son inseparables es discutible: hay casos de crecimiento con regímenes autoritarios y democracias con economías muy reguladas. (Es un debate empírico abierto.)',
+      'Si el mercado necesita tanta cultura e instituciones para no volverse una lucha de los más fuertes, entonces hay que aceptar un Estado activo que las construya.',
+      'Los liberales que Vargas Llosa critica (más economicistas) dirían que su postura es una mezcla de liberalismo con otras preocupaciones, y que el mercado, bien protegido, ya produce justicia.'
+    ]]
+  },
+  ctx: 'Texto: “¿Qué significa ser liberal?”, de Mario Vargas Llosa (conferencia, 2005, publicada por CADAL). Caso de La Pampa (apuntes de clase de Derecho Público Provincial): Constitución de 1952 con juicios por jurado; Constitución de 1960 vigente con principio de inocencia, hábeas corpus y amparo; reforma de 1994 con Consejo de la Magistratura, reelección del gobernador y derechos de tercera generación.'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'seve',
+  fecha: 'Es un texto de 1850 (Bastiat murió ese año). La edición del epub está organizada en capítulos con números romanos.',
+  primer: {
+    titulo: 'La herramienta: ver lo que no se ve',
+    quien: [
+      'Es uno de los últimos escritos de Bastiat (1850) y cabe en una idea: en economía, una medida produce una cadena de efectos, no uno solo. El primero se ve de inmediato. Los otros llegan después y no se ven. El mal economista mira solo el primero; el buen economista mira también los otros.',
+      'Es una herramienta de análisis, no una teoría completa. Sirve para evaluar cualquier política: “¿a quién beneficia a la vista, y quién la paga sin que se note?”. Leés solo los capítulos I, II, III, V, IX y XII.'
+    ],
+    ideas: [
+      'Lo que se ve: el beneficio concentrado y visible (un trabajador que cobra, una obra que se inaugura).',
+      'Lo que no se ve: lo que esa plata habría hecho si no se la hubieran sacado a alguien (otro empleo, otro gasto, otro negocio).',
+      'Hay que sumar ambos antes de decir que una medida “crea trabajo” o “es una buena inversión”.'
+    ],
+    recuadro: ['Cómo se aplica', 'Ejemplo hipotético: un municipio asfalta una calle y se ven las máquinas y los obreros. No se ve lo que esos vecinos habrían hecho con la plata que pagaron en tasas, ni si esa cuadra era la prioridad. Eso no quiere decir que la obra esté mal: quiere decir que hay que mirar las dos partes.']
+  },
+  glosario: [
+    ['Sofisma','Un razonamiento que parece correcto pero esconde un error. Bastiat usa la palabra para llamar a los argumentos que miran solo una parte.'],
+    ['Contribuyente','La persona que paga impuestos.'],
+    ['Crédito','Préstamo. Bastiat dice que, en el fondo, lo que se presta no es dinero sino los productos que ese dinero compra.'],
+    ['Derecho al trabajo','Idea de que el Estado debe garantizar empleo a quien lo pida. Bastiat la critica en el capítulo XII.'],
+    ['Talleres nacionales','Programa del gobierno francés de 1848 que daba empleo a desocupados, que Bastiat usa como ejemplo.'],
+    ['Costo de oportunidad (idea moderna)','Lo que se pierde por elegir una cosa en lugar de otra. Bastiat no usa esa palabra, pero es la idea central: lo que “no se ve”.']
+  ],
+  caso: {
+    titulo: 'Tasas municipales, servicios y el costo oculto',
+    lead: 'Un caso de los apuntes de clase de Derecho Público Provincial para practicar la mirada de Bastiat.',
+    items: [
+      { h:'Qué es una tasa municipal',
+        dice:'Una tasa es un tributo que paga un servicio público concreto (alumbrado, barrido, riego, inspecciones). Debe gravar la propiedad de un bien o una actividad onerosa y retribuir un servicio efectivamente prestado o puesto a disposición. Es irrelevante que al contribuyente no le interese el servicio. El costo del servicio debe guardar una “discreta relación” con lo que se factura, sin equivalencia estricta.',
+        criollo:'Si el municipio cobra una tasa, tiene que dar algo a cambio y el cobro no puede estar muy lejos de lo que cuesta darlo.' },
+      { h:'Límite al impuesto',
+        dice:'Los apuntes mencionan que el impuesto debe estar establecido por ley, respetar la igualdad (admitiendo progresividad) y no ser confiscatorio. Citan que la Corte Suprema, en el caso Candy (2009), consideró constitucional hasta el 33% como límite.',
+        criollo:'Hay una línea: el Estado no puede quedarse con más de cierta parte de lo que producís. Cuál es la línea justa es una discusión política y jurídica.' },
+      { h:'Un caso para aplicar',
+        dice:'Caso de clase: en un local bailable, un inspector detecta una salida de emergencia cerrada con candado, da diez días para corregirla y no clausura. Dos noches después hay un incendio y varias personas resultan heridas. Las víctimas demandan al municipio por falta de servicio; el municipio responde que la clausura inmediata solo procede ante peligro grave e inminente.',
+        criollo:'Acá lo que “se ve” es el costo de clausurar (un local cerrado, empleos suspendidos). Lo que “no se ve” hasta que pasa es el costo de no hacerlo. Es un buen ejemplo de que la regla de Bastiat sirve para mirar tanto los costos de actuar como los de no actuar.' }
+    ],
+    nota: 'Los datos y el caso provienen de apuntes de clase; verificalos antes de citarlos en público.',
+    preguntas: [
+      '¿Qué se ve y qué no se ve en la tasa por alumbrado y barrido que paga un vecino?',
+      'En el caso de la salida de emergencia, ¿quién paga el costo si el inspector no clausura? ¿Y si clausura?',
+      '¿Se te ocurre una obra pública reciente de La Pampa donde “lo que se ve” sea mucho y “lo que no se ve” no esté claro?'
+    ],
+    hipotesis: '¿Una obra pública que “genera trabajo” es siempre un buen negocio para la comunidad?'
+  },
+  secciones: [
+    { id:'e1', title:'I. El cristal roto', start:'Empieza con “¿Ha sido usted alguna vez testigo de la cólera de un buen burgués…?”', tags:[['arg','Argumento'],['dat','Ejemplo (parábola)']],
+      resumen:'Un chico rompe una ventana y los presentes consuelan al dueño: “la desdicha sirve para algo; hay que reparar y el cristalero trabaja”. Bastiat acepta que el cristalero cobra seis francos (lo que se ve). Pero esos seis francos el dueño ya no los puede gastar en otra cosa (lo que no se ve). Conclusión: la destrucción no crea riqueza, solo desplaza el gasto.',
+      ejemplo:'Es como decir que un incendio “es bueno” porque da trabajo a los albañiles. Da trabajo, pero se perdió una casa que ya existía.',
+      nota:'Es una parábola con números inventados: sirve para ilustrar un principio, no demuestra una cifra real.' },
+    { id:'e2', title:'II. El despido', start:'Empieza con “Lo que vale para un hombre vale para un pueblo…”', tags:[['arg','Argumento']],
+      resumen:'Bastiat acepta que si una nación necesita un ejército para su seguridad, es un sacrificio razonable. Su crítica es a quien dice que el gasto es una ventaja porque “mantiene a cien mil personas”. Distingue dos preguntas: si el servicio vale lo que cuesta, y si el gasto en sí es una virtud. Para él la segunda es la herejía.',
+      ejemplo:'Un hospital que se justifica por la seguridad sanitaria es una discusión. Un hospital que se justifica solo porque “da empleo” es la otra.',
+      nota:'Bastiat acá no se opone a que el Estado tenga ejército: se opone a justificarlo por el empleo que genera.' },
+    { id:'e3', title:'III. Los impuestos', start:'Empieza con “¿Nunca les ha sucedido oír decir: Los impuestos son el mejor emplazamiento…?”', tags:[['arg','Argumento'],['op','Opinión del autor']],
+      resumen:'Responde a quienes dicen que los impuestos son una lluvia fecunda que “hace vivir a muchas familias”. Lo que se ve: el funcionario que gasta y los proveedores que cobran. Lo que no se ve: el contribuyente al que le quitaron esa plata y que ya no puede gastarla. Si un funcionario gasta cien de más, un contribuyente gasta cien de menos.',
+      ejemplo:'Si la provincia sube una tasa y compra equipamiento, se ve el equipamiento. No se ve la heladera que no se compró un comerciante.',
+      nota:'Bastiat no dice que todo gasto público sea malo: dice que hay que preguntarse si ese gasto vale más que lo que el contribuyente habría hecho con esa plata.' },
+    { id:'e5', title:'V. Obras públicas', start:'Empieza con “Que una nación, después de haberse asegurado de que una gran empresa debe beneficiar a la comunidad…”', tags:[['arg','Argumento']],
+      resumen:'Si una obra beneficia a la comunidad y se financia con aportes comunes, nada más natural. Lo que lo irrita es el argumento “además es una manera de crear trabajo”. El camino da trabajo a unos obreros (se ve), pero priva de trabajo a otros, porque los fondos salieron de algún lado (no se ve). Cuenta el ejemplo de mil obreros que cobran por una carretera y de los millones que no “descienden de la luna” sino que se cobran en impuestos.',
+      ejemplo:'Una ruta se justifica por lo que mejora (menos tiempo de viaje, más producción), no por los obreros que emplea.',
+      nota:'Bastiat acepta la obra si el beneficio común es real. Lo que cuestiona es el empleo como justificación.' },
+    { id:'e9', title:'IX. El crédito', start:'Empieza con “Desde siempre, pero sobre todo en los últimos años, se ha buscado universalizar la riqueza universalizando el crédito…”', tags:[['arg','Argumento'],['dat','Contexto (1848)']],
+      resumen:'Critica a quienes proponían “universalizar la riqueza” universalizando el crédito. Dice que hay que olvidarse del dinero y mirar los productos: cuando alguien pide plata para comprar un carro, lo que se le presta en realidad es el carro. Siguiendo ese razonamiento, el crédito no crea cosas: las transfiere de quien las produjo a quien las usa (conclusión que se desprende de su argumento).',
+      ejemplo:'Un crédito a tasa baja para una cooperativa no “crea plata”: dirige recursos que otros no van a usar.',
+      nota:'Es una explicación sencilla del crédito, que ignora, por ejemplo, el rol de los bancos que crean dinero. Otras escuelas la discutirían (ver “Cómo lo leerían otros”).' },
+    { id:'e12', title:'XII. Derecho al trabajo, derecho al beneficio', start:'Empieza con “Hermanos, cotizad para proveerme de obreros a vuestro precio…”', tags:[['arg','Argumento'],['dat','Dato histórico (1848)']],
+      resumen:'Define el “derecho al trabajo” como socialismo elemental (que otros paguen mis obreros a un precio que fijo yo) y el “derecho al beneficio” como socialismo refinado (que otros paguen mis obreros a mi precio). Para él ambos viven de lo que se ve y mueren por lo que no se ve. Los talleres nacionales de 1848 en Francia le sirven como ejemplo de por qué ese derecho se desprestigió.',
+      ejemplo:'Un subsidio a una industria específica por “defender el empleo” se ve en los puestos preservados; no se ve en las demás actividades que no recibieron ese apoyo o en los consumidores que pagan más.',
+      nota:'Acá Bastiat opina sobre eventos de su época, desde su posición. Para evaluar los talleres nacionales conviene contrastar con otra fuente histórica.' }
+  ],
+  preguntas: [
+    { q:'Explicá con tus palabras la idea de “lo que se ve y lo que no se ve”.', rub:'Una medida económica tiene un primer efecto inmediato y visible, y otros posteriores que no se ven. El mal economista mira solo el primero; el buen economista incluye los demás.' },
+    { q:'En el cristal roto, ¿qué es lo que se ve y qué lo que no se ve?', rub:'Se ve que el cristalero cobra la reparación (seis francos). No se ve que el dueño ya no puede gastar esos seis francos en otra cosa. La destrucción no crea riqueza, solo cambia a quién va el gasto.' },
+    { q:'¿Qué diferencia marca Bastiat entre defender un gasto por su utilidad y defenderlo por el empleo que da?', rub:'Si el servicio (ejército, obra) vale lo que cuesta, es un sacrificio razonable. Decir que el gasto es una ventaja porque emplea gente es la “herejía”: pasa por alto que ese dinero se sacó a otros.' },
+    { q:'¿Cuál es el argumento sobre los impuestos y el gasto de los funcionarios?', rub:'Cuando un funcionario gasta cien de más, un contribuyente gasta cien de menos. El gasto del funcionario se ve; el del contribuyente no, porque se le impide hacerlo.' },
+    { q:'¿Qué dice Bastiat sobre el crédito y por qué lo ve como una ilusión?', rub:'Que no se presta dinero sino los productos que el dinero compra. Universalizar el crédito no crea riqueza; solo la transfiere. La ilusión es confundir valor monetario con productos y papel moneda con valor.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten el método de Bastiat dirían…', [
+      'Toda medida pública debe evaluarse por sus efectos completos, incluido lo que dejó de hacerse.',
+      '“Crea empleo” no alcanza como justificación: hay que preguntar qué empleos se perdieron.',
+      'El crédito dirigido y los subsidios trasladan recursos; no los multiplican por sí mismos.'
+    ]],
+    obj: ['Quienes lo cuestionan (keynesianos y economistas que defienden el gasto público anticíclico) dirían…', [
+      'En una recesión hay recursos ociosos (gente sin trabajo, fábricas sin usar). Ahí el gasto público puede emplear lo que de otro modo no se emplearía, y “lo que no se ve” es menor de lo que Bastiat supone.',
+      'El crédito y la banca pueden ampliar la producción real, no solo transferirla.',
+      'El método de mirar costos ocultos es válido, pero también hay beneficios que no se ven (educación, salud, infraestructura que dan frutos a largo plazo).'
+    ]]
+  },
+  ctx: 'Texto: “Lo que se ve y lo que no se ve”, de Frédéric Bastiat (1850). Se leen los capítulos I (El cristal roto), II (El despido), III (Los impuestos), V (Obras públicas), IX (El crédito) y XII (Derecho al trabajo, derecho al beneficio). Caso (apuntes de clase de Derecho Público Provincial): las tasas municipales retribuyen servicios divisibles efectivamente prestados o puestos a disposición, con una “discreta relación” entre costo y monto; el impuesto debe ser por ley, igualitario y no confiscatorio (los apuntes citan el caso Candy, 2009, con límite del 33%). Caso de clase “La salida de emergencia”: un inspector detecta una salida bloqueada, da diez días y no clausura; después hay un incendio con heridos; las víctimas demandan al municipio por falta de servicio.'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'constant',
+  fecha: 'Discurso pronunciado en 1819 en París. El PDF trae notas numeradas del traductor/editor.',
+  primer: {
+    titulo: 'Quién es Constant y qué propone',
+    quien: [
+      'Benjamin Constant (1767-1830) fue un pensador y político franco-suizo del liberalismo clásico. Pronunció este discurso en 1819, unos años después de la Revolución Francesa y de Napoleón, para explicar qué entendían por libertad los antiguos (griegos y romanos) y qué entendemos los modernos. Su preocupación: no repetir los errores de la Revolución, que quiso aplicar la libertad antigua a una sociedad moderna.'
+    ],
+    ideas: [
+      'Libertad de los antiguos: participar directamente y en común en el poder (votar leyes, juzgar, decidir la guerra), aunque la vida privada quedara sometida al grupo.',
+      'Libertad de los modernos: no estar sometido sino a las leyes, no ser detenido ni maltratado arbitrariamente, poder opinar, trabajar, asociarse, disponer de la propiedad y vivir la vida privada.',
+      'Ninguna reemplaza a la otra: hay que cuidar la libertad individual moderna sin renunciar a la participación política, que es su garantía.'
+    ],
+    recuadro: ['La idea en una imagen', 'En Atenas o Roma un ciudadano era como un soberano que votaba cada decisión, pero se le podía controlar la vida privada, hasta lo que hacía en su casa. Hoy, en un país grande, tu voto pesa poco, pero esperás que nadie te detenga sin motivo ni te diga qué creer o a qué dedicarte.']
+  },
+  glosario: [
+    ['Libertad de los antiguos','Participar activamente en el poder colectivo. Para Constant, iba junto con la sumisión total del individuo al grupo.'],
+    ['Libertad de los modernos','Disfrutar de la independencia privada y de derechos individuales protegidos por las leyes. Para él es la que prima hoy.'],
+    ['Ostracismo','En Atenas, un voto que podía desterrar a un ciudadano. Constant lo cita como ejemplo de la autoridad total de la sociedad sobre el individuo.'],
+    ['Censura','En Roma, magistrados que vigilaban las costumbres de las familias. También un ejemplo de poder sobre la vida privada.'],
+    ['Sistema representativo','Régimen donde los ciudadanos eligen representantes que deciden por ellos, en lugar de votar todo directamente. Constant lo ve como la forma moderna de organizar la libertad.'],
+    ['Autoridad del cuerpo social / soberanía','La idea de que “el pueblo” tiene poder total. Constant critica que Rousseau y Mably confundieron esa autoridad con la libertad.']
+  ],
+  caso: {
+    titulo: 'Participar y ser libres: la organización política de La Pampa',
+    lead: 'Constant opone participación política y libertad privada. Datos de los apuntes de clase de Derecho Público Provincial sobre cómo se organiza la participación en La Pampa.',
+    items: [
+      { h:'Cómo se elige la legislatura',
+        dice:'La Cámara de Diputados es elegida directamente por el pueblo, con distrito único (quien vive en Santa Rosa vota a los mismos diputados que quien vive en Trenel o Victorica), con un sistema proporcional para que estén representadas las minorías. Renovación total cada 4 años.',
+        criollo:'La Pampa es una sola “circunscripción”: todas y todos votan la misma lista. Es una forma moderna de representación, con garantías de minorías.' },
+      { h:'Autonomía municipal',
+        dice:'Según los apuntes, todo centro de población de más de 500 habitantes constituye un municipio (art. 115). El texto de la Constitución les reconoce autonomía política, administrativa, económica, financiera e institucional; pero, según los apuntes, en la práctica no ejercen la institucional (no hay cartas orgánicas propias) y rigen todos por la ley orgánica de municipalidades (1597). Los apuntes lo califican de autonomía “semiplena”.',
+        criollo:'Es participación a escala local: los vecinos eligen autoridades y deciden tasas y servicios, pero dentro de reglas hechas por la provincia. Es una versión chica de la libertad de los antiguos, siempre acotada por el nivel provincial.' },
+      { h:'Garantías frente al poder',
+        dice:'Los diputados tienen inmunidad de opinión y de arresto (art. 63). Los apuntes aclaran que no es impunidad: la inmunidad de arresto puede levantarse con dos tercios de los presentes.',
+        criollo:'Parte de la libertad moderna es que quien debate no sea perseguido por sus opiniones.' }
+    ],
+    nota: 'Datos de apuntes de clase de Derecho Público Provincial; verificá los artículos vigentes antes de citarlos.',
+    preguntas: [
+      '¿Qué aspectos de esta organización se parecen a la libertad “antigua” (participación) y cuáles a la “moderna” (protección de derechos)?',
+      'Constant diría que en un país grande el voto individual pesa poco. ¿Qué se podría hacer a escala municipal para que pese más?',
+      '¿Qué te parece que pierde un vecino si no puede dictarse la carta orgánica de su municipio?'
+    ],
+    hipotesis: '¿Qué es más importante para vos: poder participar en las decisiones públicas o que nadie se meta en tu vida privada?'
+  },
+  secciones: [
+    { id:'c1', title:'Dos tipos de libertad', start:'Empieza con “Señores: Me propongo exponerles algunas distinciones…”', tags:[['arg','Tesis central']],
+      resumen:'Anuncia que hay dos libertades que se confunden. La moderna es el derecho de cada uno a no estar sometido sino a las leyes, a no ser detenido, condenado ni maltratado por la voluntad arbitraria de otros, a opinar, escoger su industria y ejercerla, disponer de su propiedad, asociarse, ir y venir, y a influir en la administración del gobierno. Los antiguos casi no la conocieron.',
+      ejemplo:null,
+      nota:'Es el planteo central del discurso; lo demás lo desarrolla.' },
+    { id:'c2', title:'La libertad de los antiguos', start:'Empieza con la descripción de Esparta, Atenas y Roma', tags:[['arg','Argumento'],['dat','Dato histórico']],
+      resumen:'Entre los antiguos el ciudadano ejercía colectivamente el poder (votaba leyes, juzgaba, decidía guerras). Pero era esclavo en la vida privada: la sociedad controlaba incluso las costumbres de las familias. Pone como ejemplos Esparta, Atenas y Roma (donde los censores vigilaban a las familias).',
+      ejemplo:null,
+      nota:'Constant da su interpretación de la historia antigua. Los historiadores actuales discuten algunos de sus rasgos, por ejemplo cuánto comercio hubo en Atenas.' },
+    { id:'c3', title:'Por qué cambió: tamaño, comercio, fin de la esclavitud', start:'Empieza con “la extensión de un país disminuye…”', tags:[['arg','Argumento'],['dat','Dato histórico']],
+      resumen:'Da razones del cambio. 1) El tamaño: en un país grande, la influencia de cada uno es mínima, a diferencia de un ciudadano de Roma o Esparta. 2) El comercio sustituyó a la guerra como forma de relación entre pueblos y crea una circulación que escapa al control político. 3) Sin la esclavitud, los modernos tienen que trabajar y no tienen tiempo para estar siempre en la asamblea.',
+      ejemplo:'Por eso hoy delegamos: no podemos votar cada ley, así que elegimos representantes.',
+      nota:'Estos tres factores son explicaciones del autor; son verosímiles pero no se miden con datos en el texto.' },
+    { id:'c4', title:'El error de la Revolución: aplicar la libertad antigua', start:'Empieza con la crítica a Mably y Rousseau', tags:[['arg','Argumento'],['dat','Cita']],
+      resumen:'Dice que Mably y Rousseau confundieron la autoridad del cuerpo social con la libertad, y que quisieron que los ciudadanos estuvieran completamente sometidos para que “la nación fuera soberana”. Esos modelos antiguos, aplicados por la Revolución, atentaron contra la independencia individual. Critica instituciones como el ostracismo y la censura: no son compatibles con la vida moderna.',
+      ejemplo:null,
+      nota:'Constant critica a autores concretos y los lee de forma polémica. Para ser justos con ellos hay que leerlos directamente.' },
+    { id:'c5', title:'Peligros de cada libertad y cómo combinarlas', start:'Empieza con “El peligro de la libertad antigua consistía…” (parte final)', tags:[['arg','Argumento central'],['op','Opinión del autor']],
+      resumen:'Cada libertad tiene su peligro. La antigua: que, absorbidos en el poder social, los hombres menospreciaran los derechos individuales. La moderna: que, absorbidos en el disfrute privado, renunciemos a la participación política y dejemos el poder a otros. Su propuesta: no renunciar a ninguna. La libertad política es la garantía de la individual, y además educa moralmente a los ciudadanos.',
+      ejemplo:'Un vecino que solo paga sus tasas y nunca mira cómo se gastan deja en manos de otros decisiones que lo afectan.',
+      nota:'Que la participación “mejora moralmente” a los ciudadanos es una afirmación del autor, no demostrada.' }
+  ],
+  preguntas: [
+    { q:'¿Qué es para Constant la libertad de los modernos?', rub:'No estar sometido sino a las leyes; no ser detenido, condenado ni maltratado arbitrariamente; poder opinar, elegir y ejercer su industria, disponer de la propiedad, asociarse, circular, e influir en el gobierno.' },
+    { q:'¿Qué era la libertad de los antiguos y qué costo tenía para la vida privada?', rub:'Era ejercer colectivamente y de forma directa partes de la soberanía (votar, juzgar, decidir la guerra). Su costo: el individuo, soberano en lo público, estaba sometido en su vida privada (costumbres, familia, creencias).' },
+    { q:'Nombrá tres razones por las que los modernos necesitan otra libertad.', rub:'El tamaño de los países (la influencia individual es mínima), el comercio (reemplaza a la guerra y crea riqueza que escapa al control político) y la desaparición de la esclavitud (los modernos deben trabajar y no tienen tiempo para estar en la asamblea).' },
+    { q:'¿Cuál es el error que Constant le atribuye a Rousseau y Mably?', rub:'Confundir la autoridad del cuerpo social con la libertad. Sostuvieron que había que someter al individuo para que el pueblo fuera libre, aplicando un modelo antiguo a una sociedad moderna.' },
+    { q:'¿Por qué no hay que renunciar a la libertad política, según Constant?', rub:'Porque es la garantía de la libertad individual. Si renunciamos a participar, dejamos el poder en manos de otros, que pueden afectar esa libertad. Además educa moralmente a los ciudadanos.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten la distinción de Constant dirían…', [
+      'La libertad moderna se defiende con derechos individuales y también con participación: ambas se necesitan.',
+      'Un gobierno puede ser muy democrático y atropellar a las minorías; por eso importan las garantías individuales.',
+      'Quien no se involucra en lo público termina gobernado por otros.'
+    ]],
+    obj: ['Quienes lo critican (republicanismo cívico, comunitarismo, parte de la izquierda) dirían…', [
+      'La libertad no es solo “no interferencia”: también incluye ser dueño de las decisiones colectivas, y se pierde si la participación se atrofia.',
+      'La distinción es demasiado tajante: hay formas de participación directa hoy (presupuesto participativo, consultas) que combinan ambas.',
+      'Los derechos individuales dependen de condiciones materiales; si no se garantizan, la libertad moderna es formal.'
+    ]]
+  },
+  ctx: 'Texto: “Discurso sobre la libertad de los antiguos comparada con la de los modernos”, de Benjamin Constant (1819). Libertad antigua = participación directa en el poder colectivo con sumisión privada; libertad moderna = derechos individuales (no arbitrariedad, opinión, industria, propiedad, asociación) y representación. Causas del cambio: tamaño de los países, comercio, fin de la esclavitud. Riesgo moderno: renunciar a la participación política. Caso de La Pampa (apuntes de clase de Derecho Público Provincial): diputados elegidos en distrito único con representación proporcional y renovación total cada 4 años; municipios de más de 500 habitantes (art. 115) con autonomía “semiplena” sin carta orgánica propia; inmunidades parlamentarias del art. 63.'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'mill',
+  fecha: 'Mill publicó “Sobre la libertad” en 1859. Tu PDF es un extracto reproducido por el Movimiento Libertario de Costa Rica / Cato Institute.',
+  primer: {
+    titulo: 'Quién es Mill y qué propone',
+    quien: [
+      'John Stuart Mill (1806-1873) fue un filósofo y economista inglés. Su ensayo “Sobre la libertad” (1859) no trata del libre albedrío sino de la libertad social o civil: qué límites tiene el poder que la sociedad puede ejercer legítimamente sobre un individuo.',
+      'Ojo: Mill también es un autor clásico para el liberalismo igualitario, no solo para el clásico. Es un autor “puente”.'
+    ],
+    ideas: [
+      'El único motivo por el que se puede interferir en la libertad de alguien (por la fuerza o por la presión social) es protegerse de que dañe a otros.',
+      'Nadie puede ser obligado a hacer algo “por su propio bien”: se puede aconsejar o persuadir, pero no forzar.',
+      'El peligro no es solo el gobierno: también existe una “tiranía de la mayoría” y de la opinión social.'
+    ],
+    recuadro: ['El principio del daño', 'Ejemplo hipotético: se puede obligar a alguien a no manejar borracho porque pone en riesgo a otros. Según Mill, no se podría obligarlo a no fumar solo porque le hace mal a él (sí se lo puede aconsejar).']
+  },
+  glosario: [
+    ['Libertad civil o social','Los límites del poder de la sociedad sobre el individuo (no el libre albedrío).'],
+    ['Tiranía de la mayoría','Cuando la mayoría impone sus gustos y opiniones a las minorías, por ley o por presión social.'],
+    ['Principio del daño (o de la protección propia)','Solo es justificable limitar la libertad de alguien para evitar que dañe a otros.'],
+    ['Paternalismo','Obligar a alguien a hacer algo supuestamente por su propio bien. Mill lo rechaza para adultos en uso de sus facultades.'],
+    ['Utilidad','Mill considera la utilidad, en su sentido amplio y a largo plazo, como el criterio supremo en ética.'],
+    ['Costumbre','Hábito social. Mill dice que impide dudar de lo que parece natural y usurpa el lugar de la primera naturaleza.']
+  ],
+  caso: {
+    titulo: 'Poder de policía y razonabilidad: dónde está el límite',
+    lead: 'Mill pregunta cuándo el poder puede limitar a una persona. En el derecho argentino, los apuntes de clase de Derecho Público Provincial lo conectan con el poder de policía y el principio de razonabilidad.',
+    items: [
+      { h:'Poder de policía',
+        dice:'Es la facultad del Estado para crear leyes y normas que limitan los derechos de las personas, con la meta de cuidar la salud, la seguridad, la moral y el bienestar de toda la sociedad.',
+        criollo:'La lista incluye “moral” y “bienestar”, que son conceptos amplios. Mill aceptaría limitar para evitar daños a terceros, pero se opondría a limitar solo por “moral” o “bienestar” del propio individuo.' },
+      { h:'Razonabilidad (art. 28 de la Constitución Nacional)',
+        dice:'Según el fallo Ponce c/ San Luis (2005) citado en los apuntes, el límite fundamental de la autonomía de los municipios está en el principio de razonabilidad: las constituciones provinciales no pueden, bajo apariencia de reglamentar la autonomía, pasar los límites de lo racional y razonable.',
+        criollo:'“Razonable” quiere decir que una restricción tiene que tener un fin legítimo y ser proporcionada. Es una idea cercana a la de Mill: no cualquier limitación alcanza.' },
+      { h:'Un caso: la salida de emergencia',
+        dice:'En el caso de clase, un inspector detecta una salida de emergencia bloqueada y da diez días para corregirla. Hay un incendio y heridos. La ley permite la clausura inmediata solo ante “peligro grave e inminente”.',
+        criollo:'Acá el daño recae sobre terceros (los clientes del local). Para Mill, justifica la regulación; la discusión es de grado: ¿cuándo el riesgo es suficiente para clausurar?' }
+    ],
+    nota: 'Datos de apuntes de clase; el fallo y las normas se citan de ahí. Verificalos antes de usarlos en público.',
+    preguntas: [
+      'De la lista del poder de policía (salud, seguridad, moral, bienestar), ¿cuáles pasarían el filtro de Mill y cuáles no?',
+      'Pensá en una norma provincial o municipal reciente que limite una conducta (horarios, ruidos, uso del espacio público). ¿Protege a terceros o al propio individuo?',
+      '¿Qué te parece más peligroso: una ley que limita de más, o una inspección que limita de menos?'
+    ],
+    hipotesis: '¿Puede el Estado obligarte a hacer algo “por tu propio bien”?'
+  },
+  secciones: [
+    { id:'m1', title:'El problema: libertad contra autoridad', start:'Empieza con “El objeto de este ensayo no es el llamado libre arbitrio…”', tags:[['arg','Planteo'],['dat','Dato histórico']],
+      resumen:'Define su objeto: la libertad social o civil, es decir, los límites del poder que puede ejercer la sociedad sobre el individuo. Cuenta que la historia es una lucha entre libertad y autoridad: antes frente a gobernantes que eran un poder independiente del pueblo. Con la democracia pareció resuelto, pero no del todo.',
+      ejemplo:null,
+      nota:'Es su planteo del problema: la idea de que antes el enemigo era un gobernante ajeno al pueblo es una lectura histórica del autor.' },
+    { id:'m2', title:'La tiranía de la mayoría', start:'Empieza con “Pero en las teorías políticas y filosóficas… el éxito saca a la luz defectos…”', tags:[['arg','Argumento'],['op','Opinión del autor']],
+      resumen:'Cuando el pueblo gobierna, “el pueblo que ejerce el poder” no es siempre el mismo que sufre el poder: la voluntad del pueblo es en la práctica la de la parte más numerosa o activa. Por eso la mayoría puede oprimir. Además la sociedad puede ser un tirano más sutil: no solo por leyes sino por presión de la opinión, que penetra más en la vida.',
+      ejemplo:'Un barrio donde todos esperan que vayas a ciertos eventos o pienses de cierta manera ejerce una presión sin ninguna ley.',
+      nota:'La idea de que la opinión pública puede ser más opresiva que la ley es un argumento sociológico del autor; no la prueba con datos en el extracto.' },
+    { id:'m3', title:'Los límites y el poder de la costumbre', start:'Empieza con “Hay un límite a la intervención legítima de la opinión colectiva…”', tags:[['arg','Argumento']],
+      resumen:'Dice que encontrar el límite entre independencia individual e intervención social es indispensable, pero que casi todo está por hacer. Cada época y país tiene reglas distintas, y cada uno cree que las suyas son evidentes. La costumbre impide dudar. La gente suele imponer a los demás sus propios gustos, aunque no lo confiese.',
+      ejemplo:null,
+      nota:'Es una crítica a cómo se justifican las reglas sociales: útil para preguntarse “¿por qué creemos eso?”.' },
+    { id:'m4', title:'El principio', start:'Empieza con “El objeto de este ensayo es afirmar un sencillo principio…”', tags:[['arg','Tesis central']],
+      resumen:'Enuncia su principio: el único fin por el cual es justificable que la humanidad se entrometa en la libertad de acción de uno de sus miembros es la protección propia (evitar que dañe a otros). Su propio bien, físico o moral, no es justificación suficiente: se puede razonar, persuadir o aconsejar, pero no obligar. Se aplica a adultos en la madurez de sus facultades, no a niños.',
+      ejemplo:'Se puede aconsejar a un amigo que deje de fumar, pero no encerrarlo para que lo deje.',
+      nota:'Mill considera la utilidad (a largo plazo, “en su más amplio sentido”) como la base del principio, no un derecho natural.' },
+    { id:'m5', title:'Las tres libertades', start:'Empieza con “Pero hay una esfera de acción en la cual la sociedad… no tiene más que un interés indirecto…”', tags:[['arg','Argumento']],
+      resumen:'Describe el ámbito de la libertad humana: la libertad de conciencia (pensamiento, sentimiento, opinión, expresión), la libertad de gustos y proyectos de vida (obrar como queramos, sujetos a las consecuencias, aunque otros lo juzguen insensato), y la libertad de asociación. Dice que ninguna sociedad es libre si estas libertades no son respetadas en general.',
+      ejemplo:null,
+      nota:'La lista es de Mill; otros autores agregarían derechos sociales o económicos.' }
+  ],
+  preguntas: [
+    { q:'¿De qué trata el ensayo y de qué no trata?', rub:'No trata del libre albedrío sino de la libertad social o civil: la naturaleza y los límites del poder que la sociedad puede ejercer legítimamente sobre el individuo.' },
+    { q:'¿Qué quiere decir “tiranía de la mayoría” y por qué Mill la considera un peligro?', rub:'Que la mayoría (o la parte más activa del pueblo) puede oprimir a las minorías, y que la sociedad puede ser un tirano no solo por las leyes sino por la presión de la opinión, que penetra más en la vida.' },
+    { q:'Enunciá el principio de Mill con tus palabras.', rub:'La única justificación para interferir en la libertad de acción de alguien es evitar que dañe a otros. Su propio bien (físico o moral) no es justificación suficiente.' },
+    { q:'¿Para quiénes no rige el principio?', rub:'Para niños y jóvenes que no han llegado a la edad de plena madurez, y para quienes necesitan ser cuidados. Rige para adultos en uso de sus facultades.' },
+    { q:'Nombrá las libertades que Mill considera esenciales.', rub:'Libertad de conciencia y de expresión; libertad de gustos y proyectos de vida; y libertad de asociación entre individuos.' }
+  ],
+  posturas: {
+    def: ['Quienes defienden el principio del daño dirían…', [
+      'Los adultos son los mejores jueces de su propio interés; la libertad permite que cada uno pruebe y se equivoque.',
+      'Si el Estado puede limitar por “moral” o “bienestar”, siempre habrá una mayoría que justifique limitar a la minoría.',
+      'La libertad de opinión es necesaria para que la verdad se pruebe contra el error.'
+    ]],
+    obj: ['Quienes lo critican (paternalismo liberal, comunitaristas, conservadores) dirían…', [
+      'La línea entre dañarse a uno mismo y dañar a otros es borrosa: casi todo lo que hacemos afecta a alguien (familia, sistema de salud).',
+      'Algunas conductas (adicciones, apuestas) reducen la capacidad de decidir libremente; ahí cierta intervención protege la autonomía.',
+      'Las comunidades tienen valores compartidos que merecen protección, y no siempre se reducen a evitar un daño.'
+    ]]
+  },
+  ctx: 'Texto: extractos de “Sobre la libertad”, de John Stuart Mill (1859). Tesis: la única razón para limitar la libertad de alguien es evitar que dañe a otros; no alcanza su propio bien; vale para adultos; se critica la tiranía de la mayoría y de la opinión; libertades: conciencia, gustos y proyectos de vida, asociación. Caso (apuntes de clase de Derecho Público Provincial): poder de policía (limitar derechos para cuidar salud, seguridad, moral y bienestar); principio de razonabilidad del art. 28 CN según el fallo Ponce c/ San Luis (2005); caso de clase “La salida de emergencia”.'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'ley',
+  fecha: 'Texto de 1850. Es el más largo de Bastiat de esta lista: leelo en 3 o 4 tandas.',
+  primer: {
+    titulo: 'Qué propone Bastiat en La Ley',
+    quien: [
+      'Es el mismo Bastiat de “El Estado”, pero con la teoría completa. En vez de ironía, acá desarrolla una definición de qué es la ley y qué debería hacer. Es una obra de 1850, de un autor que vivió la revolución de 1848 en Francia y escribió en contra del socialismo de su época.'
+    ],
+    ideas: [
+      'Cada persona tiene derecho a defender su vida, su libertad y su propiedad. La ley es la organización colectiva de ese derecho de legítima defensa.',
+      'La ley se “pervierte” cuando, en vez de defender esos derechos, se usa para repartir ventajas: eso es lo que llama expoliación legal (quitarle a unos para dar a otros, con la ley como instrumento).',
+      'Si la ley hace solo lo que debe (impedir la injusticia), no hay motivo de conflicto político. Si empieza a repartir, todos quieren controlarla y la política se vuelve una pelea.'
+    ],
+    recuadro: ['La ley en sentido “negativo”', 'Para Bastiat la ley sirve para impedir que alguien dañe a otro (robo, fraude, violencia). No para hacer que las personas sean educadas, solidarias o morales. Eso lo deja a la iniciativa libre de cada persona y de la sociedad.']
+  },
+  glosario: [
+    ['Legítima defensa','Derecho de una persona a defender su vida, su libertad y su propiedad, incluso por la fuerza. Bastiat dice que la ley es la organización colectiva de ese derecho.'],
+    ['Expoliación (legal)','Quitar a unos el fruto de su trabajo para dárselo a otros. Es “legal” cuando se hace con una ley.'],
+    ['Proteccionismo / aranceles','Impuestos a los productos importados para favorecer a los productores locales. Bastiat los cita como expoliación legal.'],
+    ['Filantropía','Amor a la humanidad; ayuda a los demás. Bastiat dice que la “falsa filantropía” es una de las causas de la perversión de la ley, cuando se le pide a la ley que haga caridad por la fuerza.'],
+    ['Socialismo','En el texto, la doctrina de su época que quiere que el Estado organice la sociedad. Bastiat dice que parte de una idea de la humanidad como material que el legislador moldea.'],
+    ['Legislador','El que dicta leyes. Bastiat critica a los pensadores que lo ven como un “alfarero” frente a la arcilla de la humanidad.']
+  ],
+  caso: {
+    titulo: 'El poder de policía: ¿defender derechos o limitarlos?',
+    lead: 'Bastiat dice que la ley solo debería defender derechos. Pero los apuntes de clase de Derecho Público Provincial enseñan que el Estado también limita derechos. ¿Dónde está la línea?',
+    items: [
+      { h:'Poder de policía',
+        dice:'Es la facultad del Estado para crear leyes y normas que limitan los derechos de las personas. Su meta es cuidar la salud, la seguridad, la moral y el bienestar de toda la sociedad.',
+        criollo:'El Estado puede, por ejemplo, exigir salidas de emergencia en un local o prohibir ciertas actividades. Bastiat aceptaría lo que protege a otros de un daño; discutiría lo que obliga a alguien por su propio bien o por “moral”.' },
+      { h:'Reglas para el impuesto',
+        dice:'Según los apuntes, los impuestos deben establecerse por ley (los vota quien los paga, a través del Congreso), respetar la igualdad (admitiendo progresividad) y no ser confiscatorios (hasta el 33% en el criterio citado de la Corte).',
+        criollo:'Un impuesto “progresivo” hace pagar proporcionalmente más a quien más tiene. Para Bastiat, eso podría ser expoliación; para otros, es justicia. Es un punto de debate real.' },
+      { h:'Criterios de coparticipación',
+        dice:'Hay dos criterios para repartir fondos entre provincias: devolutivo (cada una recibe en proporción a lo que genera) o redistributivo (se procura mayor igualdad entre provincias). Según los apuntes, el sistema argentino usa el redistributivo.',
+        criollo:'Con el criterio redistributivo, las provincias más ricas aportan más de lo que reciben. Para Bastiat sería una forma de expoliación legal; otros dirían que es solidaridad federal.' }
+    ],
+    nota: 'Datos de apuntes de clase de Derecho Público Provincial. Los criterios de reparto y los topes pueden haber cambiado; verificalos antes de citarlos.',
+    preguntas: [
+      'De las tres reglas, ¿cuál se parece más a “la ley como defensa de derechos” y cuál a “la ley como reparto”?',
+      '¿El poder de policía entra en lo que Bastiat aceptaría? ¿Hasta dónde?',
+      '¿Quién gana y quién pierde con la coparticipación redistributiva? ¿Es lo mismo que “expoliación” para Bastiat?'
+    ],
+    hipotesis: '¿La ley debería limitarse a defender derechos, o también puede corregir desigualdades?'
+  },
+  secciones: [
+    { id:'l1', title:'La ley pervertida y el origen de los derechos', start:'Empieza con “La ley, ¡pervertida!…” y “La vida es un don de Dios”', tags:[['arg','Tesis central'],['op','Opinión del autor']],
+      resumen:'Abre con la denuncia: la ley fue apartada de su finalidad y convertida en instrumento de toda la codicia. Luego argumenta que las personas tienen vida, libertad y propiedad antes de que existan las leyes; las leyes no crean esos derechos, los protegen. De ahí deriva su definición: ¿qué es la ley? La organización colectiva del derecho individual de legítima defensa.',
+      ejemplo:null,
+      nota:'La tesis de que los derechos son anteriores a la ley es filosófica (iusnaturalismo). Otras tradiciones, como el positivismo jurídico, la discuten.' },
+    { id:'l2', title:'Cómo se pervierte la ley', start:'Empieza con “La ley se ha pervertido bajo la influencia de dos causas muy diferentes…”', tags:[['arg','Argumento'],['op','Opinión del autor']],
+      resumen:'Dos causas: el egoísmo sin inteligencia y la falsa filantropía. Parte de una inclinación humana, que cree universal: evitar el esfuerzo y vivir a costa de los demás. Si la ley está en manos de un grupo, ese grupo la usa para su beneficio. Cuando el voto se universaliza, todos buscan participar en la expoliación en lugar de terminarla.',
+      ejemplo:'Un arancel que encarece un producto importado beneficia al fabricante local y perjudica a los consumidores. Eso es lo que Bastiat llamaría expoliación legal.',
+      nota:'La idea de que la inclinación humana es “vivir a expensas del otro” es un supuesto del autor, no un dato demostrado.' },
+    { id:'l3', title:'Resultados de la expoliación legal', start:'Empieza con “Resultados de la expoliación legal”', tags:[['arg','Argumento']],
+      resumen:'Dice que no hay mayor desgracia que la ley convertida en instrumento de expoliación. Se destruye la idea de justicia: la gente confunde lo legal con lo legítimo. Si la expoliación es legal, se vuelve una cuestión política en la que cada grupo lucha por apoderarse de la ley. Y la ley pasa a provocar conflicto.',
+      ejemplo:'Piensa en una discusión por un subsidio: cada sector argumenta por qué debe recibirlo, y la discusión deja de ser sobre justicia y pasa a ser sobre poder.',
+      nota:'Bastiat da ejemplos de su época (esclavitud y aranceles en EE.UU.). Conviene verificar los hechos con una fuente independiente.' },
+    { id:'l4', title:'La ley como fuerza: concepto negativo, caridad, educación y moral', start:'Empieza con “La ley es la fuerza”, “La ley, concepto negativo”, “La ley y la caridad”, “La ley y la educación”', tags:[['arg','Argumento central']],
+      resumen:'La ley tiene la fuerza como sanción, por eso solo puede usarse para impedir la injusticia. Si impone un modo de trabajo, una enseñanza o una fe, sustituye la iniciativa libre por la voluntad del legislador. Aplica esto a tres casos: caridad (la ley no puede dar a unos sin quitar a otros), educación (puede dejar que se realice libremente o forzar a algunos a pagar la de otros) y moral. Distingue la organización natural (voluntaria) de la forzada.',
+      ejemplo:'Un ejemplo a debatir: una escuela pública gratuita. Para Bastiat implica quitar a unos para pagar a otros; para sus críticos, es una inversión que beneficia a toda la sociedad.',
+      nota:'La definición de “justicia” como mera ausencia de injusticia es una opción filosófica; otras corrientes dicen que la justicia incluye dar a cada uno lo necesario.' },
+    { id:'l5', title:'Los legisladores y los socialistas: la humanidad como arcilla', start:'Empieza con “Los socialistas quieren la conformidad forzada” y “Los legisladores pretenden moldear la humanidad”', tags:[['arg','Argumento'],['dat','Dato (citas de otros autores)']],
+      resumen:'Critica a una larga tradición de pensadores (cita a Rousseau, Bossuet, Fénelon y otros) que ven al legislador como un alfarero y a la humanidad como arcilla pasiva. Los socialistas, dice, tratan a las personas como un jardinero a sus árboles. Su respuesta: la humanidad tiene fuerzas propias, y el legislador es también un ser humano, no un ser superior.',
+      ejemplo:'Un plan que pretende “reeducar” hábitos de consumo o de ahorro por ley parte de que alguien sabe mejor que cada persona qué le conviene.',
+      nota:'Bastiat cita a sus adversarios de forma selectiva. Para ser justos con ellos habría que leer los textos completos.' },
+    { id:'l6', title:'Conclusión: la ley es la justicia', start:'Empieza con “La ley es la justicia…” (parte final)', tags:[['op','Tesis normativa']],
+      resumen:'Cierra con una idea repetida: la ley es la justicia. No debe ser otra cosa. Su respuesta a Lamartine: la segunda mitad de su programa (la fraternidad forzada) destruiría la primera (la libertad). Dice que hay que elegir entre expoliación parcial, universal o ninguna, y que él elige ninguna.',
+      ejemplo:null,
+      nota:'Es una posición de valores. Los datos y argumentos anteriores la apoyan, pero no la demuestran por sí solos.' }
+  ],
+  preguntas: [
+    { q:'¿Cómo define Bastiat la ley y de dónde la deriva?', rub:'La ley es la organización colectiva del derecho individual de legítima defensa. Lo deriva de que cada persona tiene derecho a defender su vida, su libertad y su propiedad, y puede delegar esa defensa en una fuerza común.' },
+    { q:'¿Qué es la “expoliación legal” y por qué la considera tan grave?', rub:'Es usar la ley para quitar a unos lo suyo y dárselo a otros. Es grave porque destruye la idea de justicia (se confunde lo legal con lo legítimo) y convierte la ley en objeto de lucha de todos los grupos.' },
+    { q:'Mencioná las dos causas de la perversión de la ley.', rub:'El egoísmo sin inteligencia y la falsa filantropía.' },
+    { q:'¿Por qué dice que la ley solo puede tener un carácter “negativo”?', rub:'Porque la ley tiene como sanción necesaria la fuerza. Si impone un modo de trabajo, una enseñanza o una fe, sustituye la voluntad individual por la del legislador. Solo es legítima cuando impide la injusticia.' },
+    { q:'Bastiat compara a los legisladores con alfareros y jardineros. ¿Qué crítica hace?', rub:'Dice que ciertos pensadores tratan a la humanidad como materia pasiva (arcilla o árboles) que el legislador moldea, y que los socialistas siguen esa idea. Bastiat sostiene que las personas tienen fuerzas propias y que el legislador es otro ser humano.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten la tesis de Bastiat dirían…', [
+      'La función esencial del Estado es garantizar derechos iguales; cuando reparte ventajas, los grupos con más poder terminan capturándolo.',
+      'Lo legal no es automáticamente justo: hay que preguntar si una ley protege derechos o reparte beneficios.',
+      'La caridad y la educación son más sanas cuando son voluntarias, porque respetan la libertad de quien paga y de quien recibe.'
+    ]],
+    obj: ['Quienes lo objetan (liberalismo igualitario, socialdemocracia, doctrina social) dirían…', [
+      'Definir la justicia solo como no dañar deja afuera la desigualdad de origen: sin educación y salud básicas, la igualdad de derechos es formal.',
+      'Los derechos mismos cuestan plata: proteger la propiedad requiere policía y jueces, que se pagan con impuestos. No hay línea clara entre “defender” y “repartir”.',
+      'La política de redistribución no es “expoliación” sino una decisión democrática sobre cómo repartir cargas y beneficios.'
+    ]]
+  },
+  ctx: 'Texto: “La Ley”, de Frédéric Bastiat (1850). Tesis: la ley es la organización colectiva del derecho individual de legítima defensa; se pervierte por egoísmo sin inteligencia y por falsa filantropía; la expoliación legal es usar la ley para que unos vivan a expensas de otros; la ley solo puede ser negativa (impedir la injusticia). Caso de La Pampa (apuntes de clase de Derecho Público Provincial): poder de policía (facultad del Estado de limitar derechos para cuidar salud, seguridad, moral y bienestar); impuestos por ley, igualdad (admitiendo progresividad) y no confiscatoriedad (límite del 33% citado en los apuntes, caso Candy, 2009); coparticipación con criterio redistributivo en el sistema argentino.'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'hayek',
+  fecha: 'Ensayo publicado en American Economic Review en 1945 (traducción al español de la edición del PDF).',
+  primer: {
+    titulo: 'Quién es Hayek y qué propone',
+    quien: [
+      'Friedrich A. Hayek (1899-1992) fue un economista y filósofo de la escuela austríaca, y ganó el Nobel de Economía en 1974. Este ensayo de 1945 es un clásico y se lo cita en cualquier debate sobre planificación y mercado.',
+      'Su pregunta no es “¿qué sistema es más justo?” sino “¿cómo se usa el conocimiento que está disperso entre millones de personas?”. Y su respuesta es que los precios ayudan a coordinar ese conocimiento.'
+    ],
+    ideas: [
+      'El problema económico de la sociedad no es solo asignar recursos que ya conocemos, sino usar conocimiento que nadie posee completo.',
+      'Hay un tipo de conocimiento clave: el de las circunstancias particulares de tiempo y lugar (quién necesita qué, dónde, ahora). Lo tiene la persona que está en el terreno, y no puede reunirse en una sola oficina.',
+      'El sistema de precios transmite esa información de forma resumida: te dice cuánto escasea algo sin que tengas que saber por qué.'
+    ],
+    recuadro: ['El ejemplo del estaño', 'Si aparece un nuevo uso del estaño o desaparece una fuente de suministro, sube su precio. Los usuarios de estaño no necesitan saber la causa: solo que tienen que economizarlo. El precio hace que miles de personas se adapten sin que nadie les dé una orden.']
+  },
+  glosario: [
+    ['Planificación central','Sistema donde una autoridad decide qué producir y cómo, para toda la economía.'],
+    ['Conocimiento disperso','Información fragmentada en la mente de millones de personas; nadie la tiene toda.'],
+    ['Conocimiento científico vs. conocimiento de circunstancias de tiempo y lugar','El primero es el de reglas generales (de expertos). El segundo es práctico y particular (quién necesita qué en este momento y lugar). Hayek dice que el segundo es igual de importante.'],
+    ['Sistema de precios','Mecanismo por el que los precios señalan la escasez y orientan a las personas a usar recursos de modo económico, sin que nadie decida desde arriba.'],
+    ['Descentralización','Que las decisiones las tomen quienes están en el terreno, no una autoridad central.'],
+    ['Equilibrio (supuesto teórico)','Modelo en que se supone que todos tienen un conocimiento más o menos perfecto. Hayek dice que ese supuesto nos ha impedido ver el verdadero rol de los precios.']
+  ],
+  caso: {
+    titulo: 'Federalismo, competencias y servicios públicos',
+    lead: 'La idea de Hayek (decidir donde está el conocimiento) conecta con el federalismo. Datos de los apuntes de clase de Derecho Público Provincial.',
+    items: [
+      { h:'Conservados y delegados',
+        dice:'En el sistema federal argentino las provincias conservan todo el poder que no delegaron a la Nación (poderes conservados), y las provincias no ejercen el poder delegado a Nación (poderes delegados).',
+        criollo:'Parte de las decisiones se toman cerca de la gente (provincias, municipios) y parte se concentran en Nación. Hayek diría que conviene acercar la decisión a quien tiene la información.' },
+      { h:'Problemas del federalismo según los apuntes',
+        dice:'Los apuntes mencionan duplicidad regulatoria (normas de Nación, provincia y municipio), duplicidad burocrática, la “lotería del código postal” (tener más o menos derechos según dónde se vive) y la dificultad para saber dónde juega cada nivel. Como ejemplo, ciertos servicios de cuidado infantil existen en CABA y no en La Pampa.',
+        criollo:'Descentralizar tiene un costo: más normas, más oficinas y diferencias entre provincias. Es un equilibrio entre “cerca de la gente” y “parejo para todos”.' },
+      { h:'Servicios públicos y monopolios',
+        dice:'Los apuntes citan el art. 42 de la Constitución Nacional: las autoridades proveerán a la defensa de la competencia contra toda forma de distorsión de los mercados, al control de los monopolios naturales y legales y a la calidad y eficiencia de los servicios públicos. Los apuntes agregan que el Estado debe controlar a los monopolios y proteger la competencia.',
+        criollo:'Un monopolio no tiene precios que lo disciplinen. Por eso hay un control del Estado. Es un punto donde Hayek y los defensores de la regulación pueden coincidir en el objetivo y discrepar en el método.' }
+    ],
+    nota: 'Datos de apuntes de clase de Derecho Público Provincial. El ejemplo de la “lotería del código postal” y el de CABA/La Pampa se toman tal cual de los apuntes.',
+    preguntas: [
+      '¿Qué información tiene una intendencia que Nación no tiene? ¿Qué información tiene Nación que una intendencia no tiene?',
+      'Si un servicio público es un monopolio (agua, energía), ¿qué hace las veces de “precio” que informe la escasez?',
+      '¿Hay alguna decisión hoy centralizada en Nación o en la provincia que, según vos, convendría decidir más cerca de la gente?'
+    ],
+    hipotesis: '¿Es mejor que las decisiones las tome quien tiene el conocimiento o quien tiene la visión de conjunto?'
+  },
+  secciones: [
+    { id:'h1', title:'El verdadero problema económico', start:'Empieza con “¿Cuál es el problema que queremos resolver cuando tratamos de construir un orden económico racional?”', tags:[['arg','Tesis central']],
+      resumen:'Dice que el problema no es asignar recursos dados (eso es un problema lógico que se resuelve con ecuaciones si se conoce todo). El problema real es que los “datos” no están dados a nadie en conjunto: están dispersos en la mente de muchas personas. Hay que usar de la mejor manera un conocimiento que ninguna persona posee entero.',
+      ejemplo:null,
+      nota:'Esta es la tesis del ensayo; todo lo demás la desarrolla.' },
+    { id:'h2', title:'Dos tipos de conocimiento', start:'Empieza con “…conocimiento de las circunstancias particulares de tiempo y lugar”', tags:[['arg','Argumento']],
+      resumen:'Hoy se da por supuesto que el conocimiento relevante es el científico (de reglas generales, que puede estar en manos de expertos). Hayek dice que existe otro, desorganizado pero importante: el de las circunstancias particulares de tiempo y lugar. Cada persona tiene alguna información única que solo puede usarse bien si se le dejan decidir a ella, o si participa activamente. Pone ejemplos: el que aprovecha viajes de barcos que irían vacíos, el corredor inmobiliario, el intermediario que aprovecha diferencias locales de precios.',
+      ejemplo:'Un comerciante de un pueblo sabe qué se vende y cuándo, algo que no aparece en ninguna estadística nacional.',
+      nota:'Que se desprecie este tipo de conocimiento es una observación del autor sobre la opinión de su época.' },
+    { id:'h3', title:'Por qué no se puede centralizar', start:'Empieza con “las estadísticas que debería usar tal autoridad central…”', tags:[['arg','Argumento']],
+      resumen:'Una autoridad central trabaja con estadísticas, que dejan de lado las pequeñas diferencias entre cosas parecidas. Pero justamente esas diferencias importan. Además, la economía cambia constantemente y esos cambios requieren decisiones en el terreno. Por eso la decisión debe ser descentralizada. Pero queda un problema: ¿cómo comunicar al que decide en el terreno lo que ocurre más lejos?',
+      ejemplo:null,
+      nota:'Es un argumento sobre límites del conocimiento, no sobre la mala fe de los planificadores.' },
+    { id:'h4', title:'El sistema de precios como comunicación', start:'Empieza con “Vale la pena considerar brevemente un ejemplo muy sencillo… el estaño”', tags:[['arg','Argumento central'],['dat','Ejemplo']],
+      resumen:'Explica con el ejemplo del estaño: el precio sube y esa señal basta para que miles de usuarios economicen sin saber por qué. El efecto se extiende a todo el sistema. El precio resume información que ninguna persona maneja entera, y lo hace sin que nadie lo diseñe. Dice que el sistema de precios es un mecanismo de comunicación y llama “maravilla” a que funcione así. Aclara que no surgió por un “milagro espontáneo”, como lo deforman sus críticos: el ser humano pudo desarrollar la división del trabajo porque encontró un método que lo hizo posible.',
+      ejemplo:'Cuando sube el precio de la soja o del combustible, miles de personas ajustan sus decisiones sin que nadie les explique qué pasó en el mundo.',
+      nota:'Que el sistema de precios surgió de la evolución y no del diseño es una tesis de Hayek, no un dato histórico demostrado en el texto.' },
+    { id:'h5', title:'Consecuencias para el debate sobre planificación', start:'Empieza con la referencia a Lange, Lerner y Schumpeter', tags:[['arg','Argumento'],['dat','Dato (menciones)']],
+      resumen:'Discute con los economistas que sostienen que el cálculo socialista se resolvió en teoría. Dice que esa respuesta parte del supuesto de que todos tenemos un conocimiento casi perfecto y por eso no ve la verdadera función de los precios. Sostiene que usamos constantemente reglas, símbolos y hábitos cuyo significado no comprendemos del todo, y que eso nos permite aprovechar conocimiento que ninguno posee.',
+      ejemplo:null,
+      nota:'Acá Hayek polemiza con autores concretos; para ser justo con ellos hay que leer sus textos.' }
+  ],
+  preguntas: [
+    { q:'¿Cuál es el problema económico central según Hayek?', rub:'No es asignar recursos dados, sino usar un conocimiento disperso que ninguna persona ni autoridad posee completo. Hay que lograr que ese conocimiento esté disponible para quien decide.' },
+    { q:'¿Qué diferencia hay entre conocimiento científico y conocimiento de circunstancias de tiempo y lugar?', rub:'El científico son reglas generales que pueden estar en manos de expertos. El otro es práctico, particular y desorganizado: quién necesita qué, dónde y cuándo. Lo tiene quien está en el terreno.' },
+    { q:'Explicá el ejemplo del estaño.', rub:'Si aparece un nuevo uso o desaparece una fuente de estaño, su precio sube. Los usuarios no necesitan saber la causa; la señal los lleva a economizarlo. El efecto se extiende por el sistema sin que nadie lo coordine desde arriba.' },
+    { q:'¿Por qué una autoridad central tendría dificultades para reemplazar al mercado?', rub:'Porque trabaja con estadísticas que dejan de lado las diferencias particulares, no puede reunir todo el conocimiento disperso y la economía cambia continuamente, lo que exige decisiones locales y rápidas.' },
+    { q:'¿Qué crítica hace Hayek al supuesto del “conocimiento perfecto”?', rub:'Que esa teoría supone que todos tienen un conocimiento casi perfecto y por eso no ve la función real de los precios: comunicar y coordinar un conocimiento que nadie tiene entero.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten el argumento de Hayek dirían…', [
+      'Ningún organismo puede reunir el conocimiento local de millones de personas; por eso conviene descentralizar y respetar las señales de precios.',
+      'Cuando se fijan precios por decreto, se pierde la información que el precio transmite.',
+      'La planificación central no falla por mala fe, falla por límites de conocimiento.'
+    ]],
+    obj: ['Quienes lo cuestionan (economía keynesiana, economía institucional, planificación indicativa) dirían…', [
+      'Los precios no siempre reflejan costos sociales (contaminación, monopolios), y el Estado necesita corregirlos.',
+      'Hoy hay datos masivos y tecnologías que cambian el problema de la información; la planificación podría ser más viable.',
+      'Aceptar el argumento de Hayek no implica rechazar toda regulación: puede haber intervenciones que usen señales de mercado (impuestos correctivos, regulación de monopolios).'
+    ]]
+  },
+  ctx: 'Texto: “El uso del conocimiento en la sociedad”, de Friedrich A. Hayek (1945). Tesis: el problema económico es usar conocimiento disperso que nadie posee entero; existe el conocimiento científico y el de circunstancias de tiempo y lugar; no se puede centralizar; el sistema de precios comunica información (ejemplo del estaño); se critica el supuesto de conocimiento perfecto de la teoría del equilibrio. Caso (apuntes de clase de Derecho Público Provincial): poderes conservados y delegados; problemas del federalismo (duplicidad regulatoria y burocrática, “lotería del código postal”); art. 42 CN sobre defensa de la competencia y control de monopolios naturales y legales.'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'rothbard',
+  fecha: 'Capítulo 3 de “El igualitarismo como una revuelta contra la Naturaleza y otros ensayos” (Mises Institute, 2000 [1974]).',
+  primer: {
+    titulo: 'Quién es Rothbard y qué propone',
+    quien: [
+      'Murray N. Rothbard (1926-1995) fue un economista estadounidense, discípulo de Mises y figura central del libertarismo. Es más radical que Bastiat: no solo quiere limitar el Estado, sino que sostiene que el Estado como institución es en esencia una organización de coerción.',
+      'Es un texto polémico y de una sola tesis. Conviene leerlo sabiendo que es una de las posturas más extremas dentro del liberalismo, no “la” postura liberal.'
+    ],
+    ideas: [
+      'El Estado no es “nosotros”: es una organización que mantiene el monopolio del uso de la fuerza sobre un territorio y se financia con impuestos obligatorios, no con intercambios voluntarios.',
+      'Hay dos formas de obtener riqueza: los medios económicos (producir e intercambiar) y los medios políticos (apoderarse por la fuerza de lo que otros produjeron). El Estado sería “la organización de los medios políticos”.',
+      'El Estado necesita legitimarse: para eso se apoya en intelectuales, tradición, miedo y privilegios para sus aliados.'
+    ],
+    recuadro: ['Una advertencia', 'Esto es lo que sostiene Rothbard, una postura libertaria. Muchos liberales (Bastiat, Mill, Hayek) aceptan que el Estado cumpla ciertas funciones legítimas (justicia, seguridad) y se oponen a llamarlo “agresión”. Lo vas a ver en “Cómo lo leerían otros”.']
+  },
+  glosario: [
+    ['Monopolio de la fuerza','Que solo el Estado puede usar legítimamente la coerción en un territorio. Rothbard lo toma como rasgo definitorio.'],
+    ['Medios económicos y medios políticos','Dos formas de obtener riqueza según Franz Oppenheimer, que Rothbard adopta: producir e intercambiar (económico) o apropiarse de lo producido por otros (político).'],
+    ['Legitimidad','Que la población acepte el gobierno y sus acciones como válidos. Sin ella, dice, un gobierno no dura.'],
+    ['Intelectuales del Estado','Académicos y escritores que, según Rothbard, producen justificaciones del poder a cambio de empleo y prestigio.'],
+    ['Soberanía','Idea de que el poder máximo reside en el pueblo o en el Estado. Para Rothbard, los conceptos creados para limitar al Estado terminan sirviéndole.'],
+    ['Libertarismo','Corriente que defiende la libertad individual y la propiedad privada hasta el extremo, y desconfía del Estado. Es distinta del liberalismo clásico.']
+  ],
+  caso: {
+    titulo: 'Límites al poder: la reelección y la intervención municipal',
+    lead: 'Rothbard dice que el Estado trasciende sus límites con ayuda de sus defensores. Dos episodios de los apuntes de clase de Derecho Público Provincial para analizar con ese lente, sin dar por cierta la tesis.',
+    items: [
+      { h:'La reelección del gobernador (1994 y 1999)',
+        dice:'Según los apuntes, la Constitución de 1960 no permitía reelección. La reforma de 1994 la habilitó. El texto vigente del art. 130 (modificado por la Convención de febrero de 1999, en vigor desde el 19/02/1999) dispone que el período 1995-1999 se considera el primero a los fines de la reelección del art. 74 (que permite un nuevo período consecutivo y, después, exige un intervalo de un período). Según los apuntes, eso permitió al gobernador en ejercicio acceder a un tercer mandato.',
+        criollo:'Un ejemplo de cómo cambian las reglas que limitan al poder. Para Rothbard, es típico: los límites originales se reinterpretan. Para otros, fue una reforma constitucional legítima, votada con los procedimientos previstos.' },
+      { h:'Intervención a un municipio (art. 119)',
+        dice:'El art. 119 permite al Poder Ejecutivo, con acuerdo de la Cámara, intervenir un municipio por hasta 180 días en caso de acefalía o subversión del régimen municipal, para restablecer el funcionamiento y convocar a elecciones. Los apuntes mencionan que en 2008 se intervino con esa norma.',
+        criollo:'Es un mecanismo excepcional con plazo y límites. Rothbard vería ahí cómo el poder central controla al local; un defensor del federalismo diría que es una garantía de continuidad institucional.' },
+      { h:'El caso Ponce (San Luis, 2005)',
+        dice:'Los apuntes cuentan que, ante una enmienda constitucional provincial que afectaba la autonomía municipal, la Corte dictó una cautelar ordenando suspender el proceso electoral; la provincia desobedeció, el intendente Ponce llamó a elecciones y durante 13 meses coexistieron dos intendentes, hasta que la Corte validó las convocadas por el municipio.',
+        criollo:'Un conflicto entre niveles de poder resuelto por un tribunal. Rothbard desconfía de que un juez estatal limite al propio Estado (“juez de su propia causa”); otros dirían que es justamente el sistema de frenos funcionando.' }
+    ],
+    nota: 'Los datos son de apuntes de clase de Derecho Público Provincial. Son hechos narrados de forma resumida: conviene consultar las fuentes originales antes de usarlos en un debate. Lo de “juez de su propia causa” es un tema del propio texto de Rothbard.',
+    preguntas: [
+      '¿Qué reglas limitaban al poder en cada caso y quién las cambió o aplicó?',
+      '¿Qué diría un defensor de Rothbard? ¿Y un defensor del sistema de frenos y contrapesos?',
+      '¿Qué dato adicional necesitarías para decidir si un cambio de reglas es una “trampa” o una reforma legítima?'
+    ],
+    hipotesis: '¿Es posible limitar al Estado con reglas escritas, o siempre termina corriendo los límites?'
+  },
+  secciones: [
+    { id:'r1', title:'Lo que el Estado no es', start:'Empieza con “El Estado es considerado casi universalmente como una institución de servicio público…”', tags:[['arg','Argumento'],['op','Opinión del autor']],
+      resumen:'Rechaza la idea de que el Estado sea “nosotros” o una familia que decide sus problemas comunes. Aunque representara a la mayoría, dice, si el 70% decidiera asesinar al 30% restante, seguiría siendo asesinato. Define el Estado como la organización que intenta mantener un monopolio del uso de la fuerza en un territorio y que se financia con coerción (impuestos), no con pagos voluntarios.',
+      ejemplo:'Comparalo con una empresa: nadie está obligado a comprarle. Con el Estado no se puede “dejar de comprar”.',
+      nota:'Que la tributación sea “coerción” y que eso sea “ilegítimo” son afirmaciones del autor; la mayoría de los juristas y de los liberales no las comparten.' },
+    { id:'r2', title:'Lo que el Estado es: medios económicos y políticos', start:'Empieza con “El hombre viene al mundo desnudo…”', tags:[['arg','Argumento central'],['dat','Dato (cita de Oppenheimer)']],
+      resumen:'El ser humano produce con su mente y su trabajo. Franz Oppenheimer señaló dos formas excluyentes de obtener riqueza: los medios económicos (producción e intercambio) y los medios políticos (apropiación por la fuerza del producto ajeno). El Estado es la organización de los medios políticos: la sistematización del proceso predatorio sobre un territorio.',
+      ejemplo:null,
+      nota:'Es el corazón de su tesis. La distinción de Oppenheimer es una clasificación; calificar a todo Estado como “predatorio” es opinión de Rothbard.' },
+    { id:'r3', title:'Cómo se preserva el Estado', start:'Empieza con “Una vez que el Estado ha sido establecido, el problema del grupo dominante es cómo mantener su dominio…”', tags:[['arg','Argumento'],['op','Opinión del autor']],
+      resumen:'La fuerza es su método, pero su problema de largo plazo es ideológico: necesita el apoyo de la mayoría. Lo consigue con privilegios para un grupo de seguidores (burocracia, nobleza), con la alianza de los intelectuales (que justifican el poder a cambio de un lugar), con el miedo a la alternativa, con la tradición, con la culpa (atacar el “materialismo”) y, en la época actual, con el prestigio de la “ciencia” y los expertos.',
+      ejemplo:null,
+      nota:'Aquí describe mecanismos y les atribuye intención. Algunos son plausibles y otros son discutibles: conviene preguntarse qué evidencia habría para cada uno.' },
+    { id:'r4', title:'Cómo el Estado trasciende sus límites', start:'Empieza con “Como el Estado trasciende sus límites”', tags:[['arg','Argumento'],['dat','Dato (cita de Jouvenel)']],
+      resumen:'Siguiendo a Bertrand de Jouvenel, dice que los hombres inventaron conceptos para limitar al Estado (soberanía, derechos naturales, Constitución) y que una y otra vez el Estado, con ayuda de sus aliados intelectuales, los transformó en instrumentos de su poder. Ejemplos: los derechos naturales de Locke se convirtieron en el “derecho a un trabajo”; la Constitución de EE.UU., con su Ley de Derechos, tampoco logró frenarlo.',
+      ejemplo:'Piensa en cualquier norma de “emergencia” que se prorroga una y otra vez.',
+      nota:'Esta es la sección más útil para el análisis práctico: ofrece un criterio para revisar cómo cambian con el tiempo las reglas que limitan al poder.' },
+    { id:'r5', title:'La legitimidad y el juez de su propia causa', start:'Empieza con “El profesor Black comienza su análisis señalando la crucial necesidad de legitimidad…”', tags:[['arg','Argumento'],['dat','Dato (cita de Black)']],
+      resumen:'Recoge el análisis del profesor Black: todo gobierno necesita legitimidad (aceptación mayoritaria), y en EE.UU., donde la teoría dice que el poder está limitado, la revisión judicial sirve para asegurar al público que los poderes crecientes del gobierno son constitucionales. Rothbard destaca que la Corte es parte del aparato estatal y que el propio Black admite que así el Estado es juez de su propia causa, aunque lo considera un “verdadero milagro”. Rothbard usa esto para sostener que ese control legitima al Estado en lugar de frenarlo.',
+      ejemplo:null,
+      nota:'Acá Rothbard cita una interpretación ajena (Black), que valora esa solución, y la usa a favor de su tesis. Conviene leer la fuente original para ver si es una lectura justa.' }
+  ],
+  preguntas: [
+    { q:'¿Cómo define Rothbard al Estado y por qué dice que “no es nosotros”?', rub:'Como la organización que intenta mantener un monopolio del uso de la fuerza en un territorio y que se financia con coerción (impuestos). Dice que no es “nosotros” porque no representa a la familia humana ni siquiera a la mayoría en un sentido preciso; aunque lo hiciera, la mayoría no podría legitimar cualquier cosa.' },
+    { q:'Explicá la distinción entre medios económicos y medios políticos.', rub:'Los económicos son la producción y el intercambio voluntario. Los políticos son la apropiación por la fuerza de lo producido por otros. Para Rothbard (siguiendo a Oppenheimer), el Estado es la organización de los medios políticos.' },
+    { q:'Nombrá tres formas en que el Estado, según Rothbard, se asegura apoyo.', rub:'Cualquiera de estas: privilegios a un grupo de seguidores, alianza con los intelectuales, miedo a la alternativa, tradición, culpa, prestigio de la ciencia y los expertos.' },
+    { q:'¿Qué quiere decir que el Estado “trasciende sus límites”?', rub:'Que los conceptos y reglas creados para limitar al Estado (soberanía, derechos naturales, constituciones) terminan siendo reinterpretados y usados para ampliar su poder, con ayuda de sus aliados intelectuales.' },
+    { q:'¿Qué problema ve con los tribunales que controlan al gobierno?', rub:'Que son parte del propio Estado: el gobierno termina siendo juez de su propia causa, y el control legitima su poder en lugar de limitarlo.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten la visión de Rothbard (libertarios) dirían…', [
+      'Es coherente: si la propiedad y la libertad son derechos, cobrar impuestos por la fuerza es una violación de esos derechos.',
+      'Los límites escritos siempre se estiran, y la historia lo muestra.',
+      'Un orden con instituciones competitivas y voluntarias protegería mejor los derechos que un monopolio de la fuerza.'
+    ]],
+    obj: ['Quienes lo critican (liberales clásicos, republicanos, igualitarios) dirían…', [
+      'Sin un monopolio legítimo de la fuerza, los conflictos se resolverían con más violencia, no menos. Bastiat y Mill aceptan un Estado limitado a justicia y seguridad.',
+      'La tributación puede justificarse como el precio de las instituciones que protegen derechos; no es “robo” si hay consentimiento democrático y reglas justas.',
+      'Que los límites se estiren no prueba que no sirvan: los controles de constitucionalidad, la prensa y las elecciones corrigen abusos. Hay datos de países donde esos controles funcionan.'
+    ]]
+  },
+  ctx: 'Texto: “Anatomía del Estado”, de Murray N. Rothbard (1974). Tesis: el Estado no es “nosotros”; es la organización que mantiene el monopolio de la fuerza en un territorio y se financia con coerción; hay dos formas de obtener riqueza (medios económicos y medios políticos, de Oppenheimer); el Estado se mantiene con ideología (intelectuales, tradición, miedo, culpa, ciencia), trasciende sus límites (Jouvenel) y es juez de su propia causa. Postura libertaria, más radical que Bastiat, Mill o Hayek. Caso (apuntes de clase de Derecho Público Provincial): reelección del gobernador en La Pampa (reformas de 1994 y 1999); intervención municipal del art. 119; caso Ponce (San Luis, 2005).'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'hazlitt',
+  fecha: 'Se lee solo una selección de capítulos: 1, 3, 4, 8, 9, 17 y 21. El libro se publicó en 1946; algunas cifras y ejemplos son de esa época.',
+  primer: {
+    titulo: 'Quién es Hazlitt y qué propone',
+    quien: [
+      'Henry Hazlitt (1894-1993) fue un periodista y economista estadounidense. Su libro “La economía en una lección” (1946) retoma el método de Bastiat, de “lo que se ve y lo que no se ve”, y lo aplica a políticas del siglo XX: obras públicas, impuestos, salario mínimo, inflación.',
+      'Está escrito para el público general. No es un tratado técnico, es un manual para detectar argumentos económicos engañosos.'
+    ],
+    ideas: [
+      'La lección: el arte de la economía consiste en mirar los efectos de una política no solo en el corto plazo ni sobre un solo grupo, sino a largo plazo y sobre toda la comunidad.',
+      'Todo lo que el Gobierno gasta lo paga alguien, hoy (impuestos) o mañana (deuda, inflación).',
+      'Los objetivos económicos deben ser la producción (lo que realmente tenemos para consumir) y no el empleo por sí mismo.'
+    ],
+    recuadro: ['La falacia que repite el libro', 'Hazlitt dice que el mal economista mira solo la consecuencia directa y visible, y el buen economista mira también las indirectas y lejanas. Es la misma estructura de Bastiat, con ejemplos nuevos.']
+  },
+  glosario: [
+    ['Consecuencias secundarias','Efectos que aparecen después del primero y que afectan a otros grupos. Para Hazlitt, ignorarlos es el origen de la mala economía.'],
+    ['Obras públicas','Construcciones financiadas por el Estado (rutas, puentes, edificios).'],
+    ['Financiación deficitaria','Que el Estado gaste más de lo que recauda, cubriendo la diferencia con deuda o emisión de dinero.'],
+    ['Salario mínimo','Remuneración mínima fijada por ley que un empleador debe pagar. Hazlitt dice que es “un precio” y la analiza como tal.'],
+    ['Inflación','Aumento general de los precios. Hazlitt la asocia con la emisión de dinero y con la confusión entre dinero y riqueza.'],
+    ['Pleno empleo','Situación en la que casi toda la gente que quiere trabajar tiene empleo. Hazlitt lo trata como consecuencia de la producción y no como un fin.'],
+    ['Poder adquisitivo','Capacidad de comprar bienes con una cantidad de dinero.']
+  ],
+  caso: {
+    titulo: 'Presupuesto, obras y coparticipación en La Pampa',
+    lead: 'Hazlitt dice que todo gasto público sale de impuestos presentes o futuros. Veamos cómo se reparte la plata en el sistema argentino, según los apuntes de clase de Derecho Público Provincial.',
+    items: [
+      { h:'Los impuestos no son solo recaudación',
+        dice:'Los apuntes dicen que el impuesto es un instrumento político de recaudación, pero también de política económica: los impuestos estimulan o desincentivan ciertos comportamientos.',
+        criollo:'Es la idea que Hazlitt desarrolla en el capítulo 4: un impuesto no solo saca plata, también cambia lo que la gente decide hacer.' },
+      { h:'Coparticipación primaria',
+        dice:'Según el gráfico de los apuntes (art. 3 de la ley 23.548), la coparticipación primaria reparte: Nación 42,34, provincias 54,66, Aportes del Tesoro Nacional 1,00 (ATN) y 2,00 para otro fondo (rotulado “Fondo C.” en el gráfico). Y la distribución secundaria entre provincias es redistributiva.',
+        criollo:'Los fondos se cobran a nivel nacional y se reparten. Eso significa que lo que una provincia gasta puede venir de impuestos que pagan otras. Es el tipo de “mano ruda” que no se ve cuando la provincia inaugura una obra.' },
+      { h:'Presupuesto y deuda en La Pampa',
+        dice:'Del art. 68 inc. 13 y art. 45 de la Constitución de La Pampa (ver caso del texto “El Estado”): el presupuesto no puede prever más gasto que el cálculo de recursos, y la deuda requiere dos tercios, tiene un tope de servicio de 25% de la renta ordinaria y, según el art. 46, no puede usarse para cubrir déficit de administración.',
+        criollo:'Son reglas que intentan evitar el problema que describe Hazlitt: gastar sin pensar de dónde sale la plata.' }
+    ],
+    nota: 'Datos de apuntes de clase de Derecho Público Provincial; las proporciones de la coparticipación pueden haber cambiado y el rótulo del último fondo viene tal cual de una foto de clase. Verificá en la ley vigente antes de citarlos.',
+    preguntas: [
+      '¿De dónde sale la plata de una obra provincial financiada con coparticipación? ¿Quién la paga?',
+      '¿Qué reglas de La Pampa limitan el problema que plantea Hazlitt (gastar sin financiamiento)? ¿Cuáles no lo limitan?',
+      'Pensá en una obra provincial reciente: ¿qué se ve y qué no se ve?'
+    ],
+    hipotesis: '¿Una provincia puede gastar más de lo que recauda sin que alguien lo pague?'
+  },
+  secciones: [
+    { id:'z1', title:'Cap. 1 · La lección', start:'Empieza con “La Economía se halla asediada por mayor número de sofismas…”', tags:[['arg','Tesis central'],['op','Opinión del autor']],
+      resumen:'La economía tiene muchos sofismas por dos razones: los intereses egoístas (cada sector defiende lo suyo) y la tendencia a mirar solo las consecuencias inmediatas o sobre un grupo. Esa es la falacia que pasa por alto las consecuencias secundarias. El mal economista ve lo inmediato; el buen economista, también lo lejano. La lección completa: examinar los efectos de una política a largo plazo y sobre todos los grupos.',
+      ejemplo:'Un descuento masivo en un negocio da alegría hoy; hay que preguntar cuánto cuesta a largo plazo, igual que con el exceso de dulces.',
+      nota:'Hazlitt dice que quienes defienden políticas “contratan a las mejores mentes sobornables”: es una afirmación fuerte de opinión.' },
+    { id:'z3', title:'Cap. 3 · Las obras públicas incrementan las cargas fiscales', start:'Empieza con “No existe en el mundo actual creencia más arraigada y contagiosa que la provocada por las inversiones estatales…”', tags:[['arg','Argumento'],['op','Opinión del autor']],
+      resumen:'Sostiene que se cree que la inversión estatal es la cura de todo mal, y que todo lo que obtenemos, aparte de los dones gratuitos de la naturaleza, se paga de alguna manera. Los gastos del gobierno se pagan con impuestos; aplazar el pago solo cambia la fecha. Los planes de “gastar sin impuestos” o de acumular deudas que nos debemos a nosotros mismos terminaron, dice, en bancarrota o inflación.',
+      ejemplo:null,
+      nota:'La afirmación de que esas políticas “conducen siempre” a bancarrota o inflación es general y no se prueba con datos en el pasaje.' },
+    { id:'z4', title:'Cap. 4 · Los impuestos desalientan la producción', start:'Empieza con “Existe todavía otro factor…”', tags:[['arg','Argumento']],
+      resumen:'Dice que no se trata de pasar plata “del bolsillo derecho al izquierdo”: se toma de A para dar a B. Los defensores de la inversión estatal hablan de los beneficios que recibe B y se olvidan de los costos que soporta A. Además, la carga fiscal recae sobre un sector limitado de contribuyentes, lo que desalienta la producción.',
+      ejemplo:'Un subsidio a un sector visible; no se ven los comerciantes que pagaron más impuestos y contrataron menos.',
+      nota:'Que los impuestos desalienten la producción es una tesis de Hazlitt: otros economistas discuten cuánto y en qué condiciones.' },
+    { id:'z8', title:'Cap. 8 · El licenciamiento de soldados y burócratas', start:'Empieza con “Cuando al finalizar las guerras se proyecta la desmovilización…”', tags:[['arg','Argumento']],
+      resumen:'Aborda el temor de que al despedir soldados o burócratas haya desempleo. Dice que con presupuesto equilibrado el Gobierno deja de sostenerlos y los contribuyentes pueden gastar lo que antes se les quitaba, lo que aumenta la demanda civil y genera empleo. Aclara que el caso de la financiación deficitaria es otra cuestión.',
+      ejemplo:'Si una provincia reduce un programa que empleaba a mucha gente, el costo que se ve es el desempleo inmediato; Hazlitt dice que no se ve el gasto que se libera.',
+      nota:'Es un argumento con supuestos fuertes (presupuesto equilibrado, que la industria privada absorba empleo). Los keynesianos discuten el tiempo y la velocidad de ese ajuste.' },
+    { id:'z9', title:'Cap. 9 · El fetichismo del “empleo total”', start:'Empieza con “El objetivo económico de las naciones, como el de los individuos, es lograr el máximo rendimiento con el mínimo esfuerzo…”', tags:[['arg','Argumento central'],['dat','Ejemplos']],
+      resumen:'Dice que el progreso económico consiste en obtener más producción con el mismo trabajo (el mulo, la rueda, el ferrocarril). Lo que hay que maximizar es la producción; el empleo es un medio, no un fin. El pleno empleo es consecuencia de la plena producción, no al revés: las tribus primitivas no tienen paro, pero son muy pobres.',
+      ejemplo:'Una obra hecha a mano “da más trabajo” que una hecha con máquinas, pero no es más riqueza para la comunidad.',
+      nota:'Que el empleo sea “medio y no fin” es una posición de valores. Otras corrientes valoran el trabajo por sí mismo (dignidad, ingresos estables).' },
+    { id:'z17', title:'Cap. 17 · Leyes del salario mínimo', start:'Empieza con “Hemos examinado anteriormente algunos de los perniciosos resultados…”', tags:[['arg','Argumento'],['op','Opinión del autor']],
+      resumen:'Argumenta que un salario es un precio y se rige por los mismos principios: fijar un mínimo por ley deja sin empleo a quienes valen menos que ese salario para un empleador, así que cambia el salario bajo por paro. La excepción: grupos que cobran por debajo de su valor de mercado, donde los sindicatos podrían actuar con menos daño. Dice que cuanto más ambiciosa es la ley, más probable que el perjuicio supere el beneficio.',
+      ejemplo:'Si el salario mínimo sube, un comercio chico puede decidir contratar a menos gente o formalizar menos.',
+      nota:'Es el capítulo más discutido: estudios empíricos posteriores encuentran resultados distintos según el caso. No lo uses como dato cerrado.' },
+    { id:'z21', title:'Cap. 21 · El hechizo de la inflación', start:'Empieza con “He considerado necesario advertir al lector, una y otra vez…”', tags:[['arg','Argumento'],['dat','Cita (Adam Smith)']],
+      resumen:'Dice que hasta ahora separó la inflación para analizarla después. Ahora explica por qué los gobiernos recurren a ella y por qué atrae a las masas: el error más fácil es confundir dinero con riqueza. Describe a los defensores más ingenuos (si el Estado emitiera dinero y lo repartiera, seríamos más ricos) y a otros más cautos que quieren emitir lo justo para cubrir supuestas “lagunas” de poder adquisitivo.',
+      ejemplo:null,
+      nota:'Acá Hazlitt resume y critica posiciones ajenas con cierta ironía. Para ser justo con ellas, conviene leerlas directamente.' }
+  ],
+  preguntas: [
+    { q:'¿Cuál es “la lección” de Hazlitt?', rub:'Que el buen economista evalúa los efectos de una política no solo inmediatos sino de largo plazo, y no solo sobre un grupo sino sobre toda la comunidad. El mal economista mira solo las consecuencias directas y visibles.' },
+    { q:'¿Por qué dice que las obras públicas no son “gratis”?', rub:'Porque todo lo que se obtiene se paga de alguna manera: los gastos del gobierno se financian con impuestos y aplazar el pago solo cambia la fecha. El dinero que va a B se sacó a A.' },
+    { q:'¿Qué relación plantea entre producción y empleo?', rub:'La producción es el fin; el empleo es el medio. El pleno empleo es consecuencia de la plena producción. Se puede tener empleo total sin producción plena (países pobres), pero no al revés.' },
+    { q:'¿Cómo argumenta contra el salario mínimo?', rub:'Dice que un salario es un precio. Si se fija un mínimo por encima de lo que el empleador valora el trabajo de alguien, esa persona no será contratada: se cambia salario bajo por paro. El efecto es más dañino cuanto más ambiciosa sea la ley.' },
+    { q:'¿Cuál es el error básico que, según Hazlitt, alimenta el “hechizo” de la inflación?', rub:'Confundir dinero con riqueza: pensar que si el Estado emite más dinero, la riqueza de todos aumenta.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten el enfoque de Hazlitt dirían…', [
+      'Antes de aprobar una política hay que preguntar quién paga y qué efectos tiene sobre otros grupos y a largo plazo.',
+      'El empleo no se crea por decreto: se genera cuando aumenta la producción.',
+      'La emisión de dinero para financiar gasto no crea riqueza, la traslada y erosiona el valor de la moneda.'
+    ]],
+    obj: ['Quienes lo critican (keynesianos, economía del comportamiento, estudios empíricos) dirían…', [
+      'En recesión, con capacidad ociosa, el gasto público puede aumentar la producción y el empleo, no solo trasladarlos.',
+      'Hay estudios empíricos que muestran efectos pequeños o ambiguos de ciertos salarios mínimos sobre el empleo.',
+      'Hazlitt ignora que ciertos bienes públicos y regulaciones producen beneficios que el mercado no genera por sí solo.'
+    ]]
+  },
+  ctx: 'Texto: “La economía en una lección”, de Henry Hazlitt (1946), capítulos 1, 3, 4, 8, 9, 17 y 21. Tesis: examinar consecuencias de largo plazo y sobre todos los grupos; todo gasto público se paga con impuestos presentes o futuros; el objetivo es la producción, el empleo es el medio; un salario es un precio y el salario mínimo causa paro; la inflación seduce por confundir dinero con riqueza. Caso (apuntes de clase de Derecho Público Provincial): los impuestos también son política económica; coparticipación primaria (art. 3 ley 23.548: Nación 42,34; provincias 54,66; ATN 1,00; otro fondo 2,00) con distribución redistributiva; presupuesto (art. 68 inc. 13 CLP) y límite de deuda (art. 45 CLP).'
+});
+
+</script>
+<script>
+TEXTS.push({
+  id: 'ravier',
+  fecha: 'Libro de Adrián O. Ravier. Se lee el Libro Tercero (“Regla monetaria versus discrecionalidad”), que en el PDF empieza hacia la página 218. Es el texto más técnico de la lista.',
+  primer: {
+    titulo: 'Quién es Ravier y de qué trata el Libro Tercero',
+    quien: [
+      'Adrián O. Ravier es un economista argentino de la escuela austríaca; su biblioteca es la fuente de varios de los PDF que tenés. Este libro trata del desempleo y la política monetaria. El Libro Tercero se ocupa de una pregunta concreta: cuando un banco central maneja la cantidad de dinero, ¿debe seguir una regla fija o decidir caso por caso (discrecionalidad)?',
+      'El propio autor aclara que su objetivo no es una contribución original sino renovar la defensa de una moneda libre frente a los argumentos modernos que defienden el monopolio público de la moneda.'
+    ],
+    ideas: [
+      'Durante el siglo XIX y hasta principios del XX regía el patrón oro (los billetes respaldados por oro), con precios bastante estables. La Primera Guerra Mundial lo terminó porque los gobiernos necesitaron imprimir moneda sin poder canjearla por metal.',
+      'Con el fin del patrón oro nace la gestión “científica” de las variables monetarias (Keynes) y el debate: reglas o discrecionalidad.',
+      'Ravier sostiene que, aun con la mejor intención, una autoridad monetaria no puede acertar con la cantidad de dinero correcta, porque no tiene la información necesaria: es la “pretensión del conocimiento” de Hayek.'
+    ],
+    recuadro: ['Regla vs. discrecionalidad, en simple', 'Regla: el banco central se compromete de antemano a una fórmula (por ejemplo, que el dinero crezca un porcentaje fijo por año). Discrecionalidad: el banco central decide mes a mes según la situación. Ejemplo hipotético: es como un conductor que decide antes de salir que va a ir a 80 km/h, frente a uno que ajusta la velocidad a cada situación del camino.']
+  },
+  glosario: [
+    ['Patrón oro','Sistema en el que cada billete se respalda con una cantidad de oro que se puede canjear.'],
+    ['Banco central / autoridad monetaria','Organismo que controla la emisión de dinero y las tasas de interés en un país.'],
+    ['Política monetaria “activa”','Cuando la autoridad decide emitir más o menos dinero o cambiar la tasa de interés. Ravier dice que tanto la regla como la discrecionalidad son activas.'],
+    ['Precios relativos','Precios de unos bienes comparados con otros. Ravier sostiene que cambiar la cantidad de dinero los distorsiona.'],
+    ['Expectativas racionales','Idea de que la gente anticipa las decisiones futuras de las autoridades, por lo que las políticas sorpresa dejan de funcionar.'],
+    ['Inconsistencia temporal (Kydland y Prescott)','Una política óptima hoy puede dejar de serlo mañana, y si la gente lo sabe, no cree en las promesas. Por eso proponen reglas.'],
+    ['Dinero libre / desnacionalización del dinero','Propuesta de Hayek: que distintas instituciones privadas compitan en emitir dinero en vez de que lo haga un monopolio público.']
+  ],
+  caso: {
+    titulo: 'Moneda, deuda y bancos públicos en el esquema argentino',
+    lead: 'La política monetaria es una competencia nacional, pero afecta a las provincias. Datos de los apuntes de clase de Derecho Público Provincial para conectar con el texto.',
+    items: [
+      { h:'El Congreso y la moneda',
+        dice:'Los apuntes citan el art. 75 inc. 19 de la Constitución Nacional: el Congreso debe proveer, entre otras cosas, a la productividad de la economía nacional, la generación de empleo y la defensa del valor de la moneda.',
+        criollo:'La Constitución fija objetivos amplios (empleo, valor de la moneda) pero no dice cómo. Esa es justamente la discusión de regla o discrecionalidad.' },
+      { h:'Un banco público como agente financiero',
+        dice:'En el caso Banco de La Pampa c/ Municipalidad de Santa Rosa (2017), según los apuntes, una ordenanza permitía abrir cuentas en cualquier entidad financiera, dando prioridad al Banco de La Pampa y otros. El banco planteó la inconstitucionalidad con base en el art. 14 de su carta orgánica, que lo define como agente financiero del Estado provincial y caja obligada para el ingreso de rentas fiscales, depósitos de reparticiones oficiales y depósitos judiciales.',
+        criollo:'Hay un banco público con depósitos obligados. Eso es un privilegio frente a la competencia de otras entidades. No es “emisión de moneda”, pero ilustra la discusión sobre monopolios públicos en el sistema financiero.' },
+      { h:'Deuda provincial',
+        dice:'El art. 45 de la Constitución de La Pampa exige dos tercios para un empréstito y limita el servicio anual de la deuda al 25% de la renta ordinaria; el art. 46 agrega que el crédito no puede usarse para cubrir déficit de administración (ver el caso de “El Estado”).',
+        criollo:'Es una regla fija (como las que Ravier discute para la moneda): se decide de antemano y limita a quien gobierna.' }
+    ],
+    nota: 'Datos de apuntes de clase de Derecho Público Provincial. No tenemos acá información sobre cómo funciona hoy la política monetaria nacional: para evaluarla hay que usar datos actuales del Banco Central.',
+    preguntas: [
+      'Los topes de deuda del art. 45 de La Pampa, ¿son una “regla” o una “discrecionalidad”? ¿Qué ventaja y qué riesgo tienen?',
+      '¿Qué diferencia hay entre una regla fiscal que limita a un gobierno y una autoridad monetaria que actúa por reglas?',
+      'Si la moneda la emite un monopolio público, ¿quién controla al controlador?'
+    ],
+    hipotesis: '¿Es mejor limitar a un gobierno con reglas fijas o dejarlo decidir según cada situación?'
+  },
+  secciones: [
+    { id:'a1', title:'Del patrón oro a la gestión “científica”', start:'Empieza con “Durante el siglo XIX y hasta comienzos del siglo XX ha regido en el mundo el sistema monetario del patrón oro…”', tags:[['dat','Dato histórico'],['arg','Argumento']],
+      resumen:'Cuenta que el patrón oro daba estabilidad de precios y funcionaba como freno a los manipuladores monetarios. No sobrevivió a la Primera Guerra: los gobiernos necesitaron imprimir moneda sin poder canjearla. Keynes, a sus treinta años, presenció el cambio y escribió su Tract (1923) y su Treatise (1930). Para Keynes el dinero inconvertible llegaba para quedarse, y había que gestionarlo “científicamente”.',
+      ejemplo:null,
+      nota:'Parte de lo que Ravier presenta (estabilidad del patrón oro) se apoya en citas de otros autores, y hay economistas que discuten esa lectura histórica.' },
+    { id:'a2', title:'El debate: regla o discrecionalidad', start:'Empieza con “La literatura sobre la materia considera dos orígenes para el debate en estudio…”', tags:[['dat','Dato histórico'],['arg','Argumento']],
+      resumen:'Plantea el debate: ¿las autoridades deben actuar “discrecionalmente” (sin una fórmula preestablecida) o con reglas? Menciona dos orígenes: la discusión de 1913 sobre la Reserva Federal y los trabajos de Henry Simons, que propuso un marco estable de reglas definidas por ley (1936). Por el otro lado, Keynes defendía la discrecionalidad en los medios para suavizar los ciclos.',
+      ejemplo:null,
+      nota:'Es una descripción histórica; las posiciones de cada autor las resume Ravier desde su punto de vista.' },
+    { id:'a3', title:'Friedman: de la discrecionalidad a la regla', start:'Empieza con “2.2 John Maynard Keynes, el joven Milton Friedman y la discrecionalidad”', tags:[['dat','Dato (citas)'],['arg','Argumento']],
+      resumen:'Muestra que Milton Friedman, de joven, promovió políticas parecidas a las que hoy se llamarían keynesianas (un artículo de 1948 que proponía financiar déficit con emisión). Con el tiempo cambió: concluyó que los rezagos entre una decisión monetaria y su efecto (de seis a nueve meses sobre el ingreso nominal y otro tramo sobre los precios) hacen que la discrecionalidad pueda amplificar los ciclos. Defendió una regla casi automática: que la cantidad de dinero crezca entre 3 y 5% anual.',
+      ejemplo:'Es como ajustar la ducha cuando el agua caliente tarda en llegar: si respondés a lo que sentís ahora, te pasás hacia el otro lado.',
+      nota:'Los datos del cambio de posición y los porcentajes son de Friedman citado por Ravier. Cómo evaluar “rezagos” es un debate empírico.' },
+    { id:'a4', title:'Expectativas racionales e independencia del banco central', start:'Empieza con “2.4 Expectativas racionales, inconsistencia dinámica e independencia del banco central”', tags:[['arg','Argumento'],['dat','Dato (autores y años)']],
+      resumen:'Presenta a Robert Lucas (las expectativas racionales hacen que las políticas sorpresa pierdan efecto) y a Kydland y Prescott (1977): una política óptima ahora puede no serlo después (“inconsistencia temporal”); de ahí la propuesta de reglas. Da un ejemplo: si el gobierno promete no ayudar a quienes construyen en zonas inundables, igual construyen porque saben que el gobierno los ayudará; la solución es prohibir construir ahí. Menciona a Barro y Gordon (1983) y la idea de credibilidad y de bancos centrales independientes.',
+      ejemplo:'Un gobierno que promete no rescatar bancos y luego los rescata pierde credibilidad: la próxima vez nadie le cree.',
+      nota:'Esto lo exponen autores y cita Ravier; son enfoques de la economía académica, no solo austríaca.' },
+    { id:'a5', title:'La crítica de Ravier: ni regla ni discrecionalidad', start:'Empieza con “Una primera reflexión que debemos ensayar al comentado debate…” y “Reflexiones sobre la política monetaria activa y discrecional”', tags:[['op','Posición del autor'],['arg','Argumento central']],
+      resumen:'Sostiene que tanto aplicar reglas como actuar discrecionalmente implican una política monetaria activa: cualquier cantidad de dinero que decida emitir la autoridad distorsiona los precios relativos. Cita a Alberto Benegas Lynch (h): si la autoridad decide emitir al 7,8% o contraer al 2,4%, se distorsionan los precios relativos; la gente hubiera preferido revelar sus preferencias. La autoridad “necesariamente se equivoca”, no por mala fe ni incompetencia sino por la naturaleza del problema. Apela a Hayek y a su “pretensión del conocimiento”. De ahí su defensa de la moneda libre.',
+      ejemplo:null,
+      nota:'Esta es la posición del autor, no el consenso. Economistas monetaristas y keynesianos la discuten.' }
+  ],
+  preguntas: [
+    { q:'¿Qué era el patrón oro y por qué se terminó, según Ravier?', rub:'Sistema donde los billetes se respaldaban con oro canjeable. Se terminó con la Primera Guerra Mundial: los gobiernos necesitaron imprimir moneda sin poder canjearla por metal.' },
+    { q:'¿En qué consiste el debate entre regla y discrecionalidad?', rub:'En si la autoridad monetaria debe actuar con una fórmula preestablecida (regla) o decidir caso por caso para alcanzar un objetivo (discrecionalidad).' },
+    { q:'¿Cómo cambió de posición Milton Friedman y por qué?', rub:'De joven promovió políticas activas, incluso financiar déficit con emisión. Después defendió reglas porque los rezagos entre una decisión monetaria y su efecto hacen que la discrecionalidad pueda amplificar los ciclos; propuso que el dinero crezca entre 3 y 5% anual.' },
+    { q:'¿Qué es la inconsistencia temporal (Kydland y Prescott) y qué solución sugiere?', rub:'Que una política óptima hoy puede no serlo mañana; si la gente lo sabe, no cree en las promesas. Por eso es mejor atar las manos con reglas. Ejemplo: prohibir construir en zonas inundables.' },
+    { q:'¿Cuál es la crítica propia de Ravier a ambos enfoques?', rub:'Que tanto la regla como la discrecionalidad son políticas monetarias activas que distorsionan los precios relativos; la autoridad no puede acertar la cantidad correcta por falta de conocimiento (pretensión del conocimiento). De ahí su defensa de una moneda libre.' }
+  ],
+  posturas: {
+    def: ['Quienes comparten la visión de Ravier (austríacos) dirían…', [
+      'Ningún organismo puede conocer la cantidad óptima de dinero; cada decisión distorsiona precios relativos.',
+      'Un monopolio de la moneda en manos del Estado invita a emitir por razones políticas.',
+      'La competencia entre monedas o bancos disciplinaría más que cualquier regla.'
+    ]],
+    obj: ['Quienes lo critican (monetaristas, keynesianos, economía académica dominante) dirían…', [
+      'Un banco central con reglas claras o independencia funciona bien en la práctica y ha reducido la inflación en muchos países.',
+      'Sin una autoridad que actúe como prestamista de última instancia, las crisis financieras serían peores.',
+      'La moneda libre es una propuesta teórica sin experiencias extendidas que muestren que funcionaría mejor.'
+    ]]
+  },
+  ctx: 'Texto: “En busca del pleno empleo”, de Adrián O. Ravier, Libro Tercero: “Regla monetaria versus discrecionalidad”. Contenido: fin del patrón oro, Keynes y la gestión “científica”, el debate regla vs discrecionalidad (Simons, Keynes, Friedman con crecimiento del dinero del 3 al 5% anual), expectativas racionales (Lucas), inconsistencia temporal (Kydland y Prescott 1977), credibilidad (Barro y Gordon 1983), y la posición de Ravier: tanto la regla como la discrecionalidad son políticas activas que distorsionan precios relativos, y la autoridad no puede acertar (pretensión del conocimiento de Hayek); defensa de la moneda libre. Caso (apuntes de clase de Derecho Público Provincial): art. 75 inc. 19 CN (defensa del valor de la moneda); caso Banco de La Pampa c/ Municipalidad de Santa Rosa (2017); art. 45 CLP (deuda).'
+});
+
+</script>
+<script>
+"use strict";
+
+const PHASES = [
+  {id:'caso',    name:'Partida', min:5,  sub:'5 min'},
+  {id:'leer',    name:'Leer',    min:25, sub:'25 min'},
+  {id:'chequeo', name:'Chequeo', min:10, sub:'10 min'},
+  {id:'aplicar', name:'Aplicar', min:15, sub:'15 min'},
+  {id:'resumen', name:'Resumen', min:5,  sub:'5 min'}
+];
+const RULES = 'Sos un tutor de lectura de liberalismo para Thiago, secretario de la juventud en La Pampa, que es principiante. Respondé en español argentino (voseo), directo y conciso, sin saludos ni frases de cortesía; empezá la respuesta con "Thiago,". Explicá los términos técnicos en simple. No inventes datos, citas ni atribuciones: usá solo el material que te paso, y si algo no está ahí, decí que no lo sabés. Cuando un tema sea debatido entre escuelas o autores, presentá cada postura como la defenderían sus propios defensores, sin tomar partido.';
+const BYID = {}; TEXTS.forEach(t => { BYID[t.id] = t; });
+const META = {}; LIB.items.forEach(m => { META[m.id] = m; });
+const NIVEL = {1:'Fácil', 2:'Medio', 3:'Difícil'};
+const driveFile = id => 'https://drive.google.com/file/d/' + id + '/view';
+const driveFolder = id => 'https://drive.google.com/drive/folders/' + id;
+
+/* ---------- estado + persistencia ---------- */
+const KEY = 'lib-v2';
+let CAN_STORE = true;
+try { localStorage.setItem('lib-test','1'); localStorage.removeItem('lib-test'); } catch(e){ CAN_STORE = false; }
+let S = { texts:{}, last:'' };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+try { // migración del prototipo anterior (solo Bastiat, El Estado)
+  if (!S.texts.estado) { const old = localStorage.getItem('lib-bastiat-estado-v1'); if (old) S.texts.estado = JSON.parse(old); }
+} catch(e){}
+S.texts = S.texts || {};
+function T(id){
+  if (!S.texts[id]) S.texts[id] = { hyp:'', read:{}, ans:{}, fb:{}, sum:{tesis:'',a1:'',a2:'',obj:''}, sumfb:'', deb:[], side:'def', t:0 };
+  const x = S.texts[id];
+  x.read = x.read || {}; x.ans = x.ans || {}; x.fb = x.fb || {}; x.deb = x.deb || [];
+  x.sum = x.sum || {tesis:'',a1:'',a2:'',obj:''}; x.side = x.side || 'def';
+  return x;
+}
+let dbRef = null, saveTimer = null;
+function setSaveMsg(t){ const e = document.getElementById('savest'); if (e) e.textContent = t; }
+function scheduleSave(){
+  S.t = Date.now();
+  setSaveMsg('guardando…');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(async () => {
+    const json = JSON.stringify(S);
+    const where = [];
+    try { localStorage.setItem(KEY, json); where.push('este navegador'); } catch(e){}
+    if (dbRef) { try { await dbRef.set({ json }); where.push('tu cuenta'); } catch(e){} }
+    setSaveMsg(where.length ? 'guardado · ' + where.join(' + ') : 'este navegador no deja guardar: usá Exportar mi progreso');
+  }, 700);
+  if (typeof refreshProgress === 'function' && cur) refreshProgress();
+}
+async function initDb(){
+  try {
+    if (!(window.claude && claude.use)) return;
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id();
+    dbRef = db.collection('data/users/' + id).doc('liberalismo');
+    const snap = await dbRef.get();
+    const d = snap && (typeof snap.data === 'function' ? snap.data() : snap);
+    if (d && d.json) {
+      const remote = JSON.parse(d.json);
+      if ((remote.t || 0) > (S.t || 0)) { S = Object.assign(S, remote); S.texts = S.texts || {}; route(); }
+    }
+    setSaveMsg('sincronizado con tu cuenta');
+  } catch(e){ /* sin db: sigue con localStorage */ }
+}
+
+/* ---------- helpers ---------- */
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'value') e.value = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return e;
+}
+const HAS_AI = !!(window.claude && claude.use);
+function put(el, ...kids){ for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; el.append(k); } return el; }
+const link = (href, text, cls) => h('a', { href, target:'_blank', rel:'noopener', class: cls || 'mini' }, text);
+async function ask(input, out, btn){
+  const sample = (window.claude && claude.use) ? await claude.use('sample') : null;
+  if (!sample) { out.textContent = 'Esta vista no puede consultar a Claude. Abrí la página desde claude.ai.'; out.classList.add('has'); return null; }
+  if (btn) btn.disabled = true;
+  out.classList.add('has');
+  out.textContent = 'Pensando…';
+  try {
+    const r = await sample(input, { cache:false, onText: ({text}) => { out.textContent = text; } });
+    out.textContent = r.text;
+    return r.text;
+  } catch(e) {
+    out.textContent = e && e.code === 'not_granted' ? 'Tenés que autorizar la consulta a Claude para usar esta función.'
+      : e && e.code === 'rate_limited' ? 'Demasiadas consultas seguidas. Esperá un momento y probá de nuevo.'
+      : 'No pude consultar a Claude: ' + ((e && e.message) || 'error desconocido');
+    return null;
+  } finally { if (btn) btn.disabled = false; }
+}
+function ctxOf(id){
+  const t = BYID[id], m = META[id];
+  return 'Texto: ' + m.title + ' (' + m.author + '). ' + t.ctx + '\nResumen de secciones: ' +
+    t.secciones.map((s,i) => (i+1) + ') ' + s.title + ': ' + s.resumen).join(' | ');
+}
+function areaCard(label, ph, get, set, rows){
+  const ta = h('textarea', { placeholder:ph, value:get(), 'aria-label':label });
+  ta.addEventListener('input', () => { set(ta.value); scheduleSave(); });
+  return h('div', {class:'field'}, h('span', {}, label), ta);
+}
+function progressOf(id){
+  const t = BYID[id]; if (!t) return 0;
+  const x = S.texts[id]; if (!x) return 0;
+  const nr = t.secciones.filter(s => x.read && x.read[s.id]).length;
+  const na = t.preguntas.filter((q,i) => (x.ans && (x.ans[i] || '').trim().length > 0)).length;
+  const hs = (x.sum && (x.sum.tesis || '').trim()) ? 1 : 0;
+  return (nr / t.secciones.length + na / t.preguntas.length + hs + ((x.hyp || '').trim() ? 1 : 0) + ((x.deb || []).length ? 1 : 0)) / 5;
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const app = document.getElementById('app'); app.replaceChildren();
+  const done = LIB.items.filter(m => progressOf(m.id) >= 0.99).length;
+  put(app, h('header', {},
+    h('div', {class:'eyebrow'}, 'Compañero de lectura · Liberalismo'),
+    h('h1', {}, 'Una hora por día, para entender de verdad'),
+    h('div', {class:'meta'}, 'Thiago · de lo más fácil a lo más difícil · cada texto tiene partida con casos de La Pampa, lectura guiada, chequeo, aplicación al debate y resumen. ', h('b', {}, done + ' de ' + LIB.items.length + ' terminados'), '. ', h('span', {id:'savest', class:'small'}, ''))
+  ));
+
+  if (!CAN_STORE && !HAS_AI) put(app, h('div', {class:'warn'}, 'Atención: este navegador no permite guardar el progreso (pasa al abrir el archivo desde algunas apps de archivos). Abrí la versión online en Chrome, o usá “Exportar mi progreso” antes de cerrar.'));
+  // Progreso: exportar / importar
+  const imp = h('input', {type:'file', accept:'.json,application/json', style:'display:none', 'aria-label':'Importar progreso'});
+  imp.addEventListener('change', () => {
+    const f = imp.files && imp.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || typeof d !== 'object' || !d.texts) throw 0; S = Object.assign({texts:{}, last:''}, d); scheduleSave(); route(); } catch(e) { setSaveMsg('el archivo no es un progreso válido'); } };
+    rd.readAsText(f);
+  });
+  const expBtn = h('button', {class:'btn sec', onclick: () => {
+    const a = h('a', {href:'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(S)), download:'progreso-liberalismo.json'});
+    document.body.append(a); a.click(); a.remove();
+  }}, 'Exportar mi progreso');
+  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Tu progreso'), h('h2', {}, 'Guardado y copia de seguridad'),
+    h('p', {class:'lead'}, 'Todo lo que escribís y marcás se guarda en este navegador, en este dispositivo. No pasa solo a otro dispositivo: para eso exportalo y después importalo en el otro.'),
+    h('div', {class:'row'}, expBtn, h('button', {class:'btn sec', onclick: () => imp.click()}, 'Importar progreso'), imp),
+    HAS_AI ? h('div', {class:'small'}, 'Estás dentro de claude.ai: además se guarda en tu cuenta.') : h('div', {class:'small'}, 'Las funciones con Claude son opcionales y solo aparecen si abrís la guía desde claude.ai. Todo lo demás funciona sin conexión.')));
+
+  // Drive
+  const drv = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Tus textos en Drive'), h('h2', {}, 'Acceso a la carpeta'),
+    h('p', {class:'lead'}, 'Los epub son para la tablet; los PDF son los originales. Se abren en Drive (necesitás estar con tu cuenta).'));
+  Object.values(LIB.folders).forEach(f => put(drv, h('div', {class:'driverow'}, h('div', {}, h('b', {}, f.name), h('div', {class:'small'}, f.sub)), link(driveFolder(f.id), 'Abrir carpeta ↗', 'btn sec'))));
+  put(app, drv);
+
+  // plan
+  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Plan'), h('h2', {}, 'Orden de lectura'),
+    h('p', {class:'lead'}, 'Ritmo sugerido: un texto corto por día o uno largo en 3 o 4 tandas. Si un día estás cansado, hacé solo Partida y Leer; el Chequeo y el Resumen podés dejarlos para el día siguiente.')));
+  LIB.items.forEach(m => {
+    const pr = progressOf(m.id), g = !!BYID[m.id];
+    const it = h('button', { class:'item', onclick: () => { location.hash = '#/' + m.id; } },
+      h('div', {class:'nm'}, m.n + '. ' + m.title),
+      h('div', {class:'au'}, m.author + ' · ' + m.corriente + ' · ' + m.area),
+      h('div', {}, h('span', {class:'chip nv'}, NIVEL[m.nivel]), h('span', {class:'chip nv'}, m.modo === 'completo' ? 'Completo' : 'Solo partes'), h('span', {class:'chip nv'}, '~' + m.mins + ' min de lectura')),
+      h('div', {class:'small'}, m.porque),
+      h('div', {class:'bar'}, h('i', {style:'width:' + Math.round(pr*100) + '%'}))
+    );
+    put(app, it);
+  });
+
+  // extras
+  const ex = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Opcionales'), h('h2', {}, 'Para más adelante (sin guía todavía)'));
+  LIB.extras.forEach(e => put(ex, h('div', {class:'driverow'}, h('div', {}, h('b', {}, e.title), h('div', {class:'small'}, e.author + ' · ' + e.porque)),
+    h('div', {class:'links'}, link(driveFile(e.epub), 'epub ↗'), link(driveFile(e.pdf), 'pdf ↗')))));
+  put(app, ex);
+
+  // corrientes
+  const co = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Mapa'), h('h2', {}, 'Corrientes en esta lista'));
+  LIB.corrientes.forEach(c => put(co, h('div', {class:'q'}, h('b', {}, c[0]), h('p', {}, c[1]))));
+  put(co, h('div', {class:'small'}, 'Cada texto marca qué es argumento, qué es dato y qué es opinión del autor, y presenta las posturas contrarias como las defenderían sus propios defensores.'));
+  put(app, co);
+
+  put(app, h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Pendientes'), h('h2', {}, 'Lo que falta'),
+    h('ul', {},
+      h('li', {}, 'Alberdi: el PDF de la biblioteca de Ravier no se pudo descargar desde acá (el sitio no es accesible). Para tenerlo en epub hay que subirlo vos.'),
+      h('li', {}, 'Los casos de La Pampa salen de apuntes de clase de Derecho Público Provincial: antes de citarlos en público, verificá el texto vigente.'),
+      h('li', {}, 'Mill: tu PDF es solo un extracto, no el libro completo.'))));
+}
+
+/* ---------- TEXTO ---------- */
+let cur = null, curPhase = 'caso', remaining = 0, tick = null;
+const R = {}; // refs por panel
+
+function renderText(id){
+  const t = BYID[id], m = META[id];
+  const app = document.getElementById('app'); app.replaceChildren();
+  if (!m) { location.hash = '#/'; return; }
+  if (!t) { put(app, h('a', {class:'back', href:'#/'}, '← Biblioteca'), h('div', {class:'card'}, h('h2', {}, m.title), h('p', {}, 'Esta guía todavía no está hecha.'))); return; }
+  cur = id; S.last = id;
+  const x = T(id);
+  put(app, h('a', {class:'back', href:'#/'}, '← Biblioteca'),
+    h('header', {},
+      h('div', {class:'eyebrow'}, 'Texto ' + m.n + ' de ' + LIB.items.length + ' · ' + NIVEL[m.nivel]),
+      h('h1', {}, m.title),
+      h('div', {class:'meta'}, h('b', {}, m.author + ' (' + m.year + ')'), ' · ' + m.corriente + ' · área: ' + m.area + ' · lectura de unos ' + m.mins + ' min', h('br'), t.fecha || '')
+    ),
+    h('div', {class:'phases'},
+      h('div', {class:'phaserow', id:'phaserow'}),
+      h('div', {class:'timerbar'}, h('span', {class:'t', id:'tm'}, '05:00'), h('button', {class:'mini', id:'tmgo', onclick: toggleTimer}, 'Iniciar'), h('button', {class:'mini', onclick: resetTimer}, 'Reiniciar'), h('span', {class:'save', id:'savest'}, ''))
+    ),
+    ...PHASES.map(p => h('section', {class:'panel', id:'p-' + p.id}))
+  );
+  buildCaso(t, x); buildLeer(t, x, m); buildChequeo(t, x, id); buildAplicar(t, x, id); buildResumen(t, x, id);
+  const row = document.getElementById('phaserow');
+  PHASES.forEach(p => row.append(h('button', {class:'ph', id:'ph-' + p.id, onclick: () => goto(p.id)}, h('span', {class:'dot'}), p.name, h('small', {}, p.sub))));
+  goto('caso'); refreshProgress();
+  window.scrollTo(0, 0);
+}
+
+function buildCaso(t, x){
+  const p = document.getElementById('p-caso');
+  const pr = t.primer, ca = t.caso;
+  const hyp = h('textarea', { placeholder:'Escribí 2 o 3 líneas con lo que pensás. No hay respuesta incorrecta: después de leer la vas a comparar.', value:x.hyp, 'aria-label':'Mi hipótesis antes de leer' });
+  hyp.addEventListener('input', () => { x.hyp = hyp.value; scheduleSave(); });
+  put(p, 
+    h('div', {class:'card'},
+      h('div', {class:'eyebrow'}, 'Paso 1 · Antes de leer'),
+      h('h2', {}, pr.titulo),
+      pr.quien.map(s => h('p', {}, s)),
+      h('h3', {}, 'La propuesta, en tres ideas'),
+      h('ol', {}, pr.ideas.map(s => h('li', {}, s))),
+      h('div', {class:'ejemplo'}, h('b', {}, pr.recuadro[0]), h('div', {}, pr.recuadro[1])),
+      h('div', {class:'warn'}, 'Esto es lo que sostiene el autor, resumido a partir del texto. Otras corrientes lo discuten, y las vemos después de leer.')
+    ),
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Paso 2'), h('h2', {}, 'Palabras que vas a necesitar'), h('p', {class:'lead'}, 'Tocá la que no conozcas.')),
+    t.glosario.map(g => h('details', {}, h('summary', {}, h('span', {class:'n'}, '·'), h('span', {class:'tt'}, g[0]), h('span', {class:'chev'}, '›')), h('div', {class:'body'}, h('p', {}, g[1])))),
+    h('div', {class:'card'},
+      h('div', {class:'eyebrow'}, 'Paso 3 · Caso de La Pampa'),
+      h('h2', {}, ca.titulo), h('p', {class:'lead'}, ca.lead),
+      ca.items.map(i => h('div', {class:'q'},
+        h('div', {class:'qn'}, i.h),
+        h('p', {}, h('b', {}, 'Qué dice: '), i.dice),
+        h('p', {}, h('b', {}, 'En criollo: '), i.criollo),
+        i.ejemplo ? h('div', {class:'ejemplo'}, h('b', {}, 'Ejemplo'), h('div', {}, i.ejemplo)) : null)),
+      h('div', {class:'small'}, ca.nota)
+    ),
+    h('div', {class:'card'},
+      h('h3', {}, 'Preguntas para llevar a la lectura'),
+      h('ol', {}, ca.preguntas.map(s => h('li', {}, s))),
+      h('div', {class:'field'}, h('span', {}, 'Mi hipótesis antes de leer: ' + ca.hipotesis), hyp),
+      h('div', {class:'row'}, h('button', {class:'btn', onclick: () => goto('leer')}, 'Listo, a leer →'))
+    )
+  );
+}
+
+function buildLeer(t, x, m){
+  const p = document.getElementById('p-leer');
+  const head = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Leé en tu epub'), h('h2', {}, m.modo === 'completo' ? 'Texto completo' : 'Solo estas partes'),
+    h('p', {}, m.modo === 'completo' ? 'Lo leés entero. ' + m.porque : m.partes + ' ' + m.porque + (m.esencial ? ' Tenés una versión recortada en epub con solo estas partes.' : '')),
+    m.nota ? h('div', {class:'warn'}, m.nota) : null,
+    h('div', {class:'links'}, m.esencial ? link(driveFile(m.esencial), 'Abrir epub esencial ↗', 'btn') : null, link(driveFile(m.epub), m.esencial ? 'Epub completo ↗' : 'Abrir epub en Drive ↗', m.esencial ? 'btn sec' : 'btn'), link(driveFile(m.pdf), 'Abrir PDF ↗', 'btn sec'), link(driveFolder(LIB.folders.epub.id), 'Carpeta epub ↗', 'btn sec')),
+    h('p', {class:'lead'}, 'Abrí cada sección y marcala cuando la termines. La sección te dice cómo empieza en el epub, qué argumenta el autor y qué es dato u opinión.'));
+  put(p, head);
+  t.secciones.forEach((s, i) => {
+    const d = h('details', {class: x.read[s.id] ? 'read' : ''},
+      h('summary', {}, h('span', {class:'n'}, String(i+1)),
+        h('span', {}, h('span', {class:'tt'}, s.title), h('span', {class:'st'}, s.start)),
+        h('span', {class:'chev'}, '›')),
+      h('div', {class:'body'},
+        h('div', {}, s.tags.map(tg => h('span', {class:'chip ' + tg[0]}, tg[1]))),
+        h('p', {}, s.resumen),
+        s.ejemplo ? h('div', {class:'ejemplo'}, h('b', {}, 'Ejemplo'), h('div', {}, s.ejemplo)) : null,
+        h('div', {class:'warn'}, h('b', {}, 'Ojo: '), s.nota),
+        (() => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.read[s.id];
+          cb.addEventListener('change', () => { x.read[s.id] = cb.checked; d.classList.toggle('read', cb.checked); scheduleSave(); });
+          return h('label', {class:'chk'}, cb, 'Terminé esta sección'); })()
+      ));
+    put(p, d);
+  });
+  // preguntarle a Claude
+  const q = h('textarea', { placeholder:'Anotá una frase que no entendiste o una duda. Queda guardada para revisarla después.', value:x.dudas || '', 'aria-label':'Dudas de la lectura' });
+  q.addEventListener('input', () => { x.dudas = q.value; scheduleSave(); });
+  const out = h('div', {class:'out'});
+  const btn = HAS_AI ? h('button', {class:'btn sec', onclick: () => {
+    const v = q.value.trim(); if (!v) return;
+    ask(RULES + '\n\n' + ctxOf(t.id) + '\n\nThiago pregunta mientras lee: ' + v + '\nExplicale en simple, con un ejemplo corto. Si no está en el material, decí que no lo sabés.', out, btn);
+  }}, 'Preguntarle a Claude') : null;
+  put(p, h('div', {class:'card'}, h('h3', {}, '¿Algo no se entiende?'), h('div', {class:'field'}, q), btn ? h('div', {class:'row'}, btn) : h('div', {class:'small'}, 'Tus dudas quedan guardadas. Si seguís sin entender, releé el glosario de la Partida o llevá la duda a claude.ai.'), out));
+  put(p, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('caso')}, '← Partida'), h('button', {class:'btn', onclick: () => goto('chequeo')}, 'Chequeo →')));
+}
+
+function buildChequeo(t, x, id){
+  const p = document.getElementById('p-chequeo');
+  x.self = x.self || {}; x.shown = x.shown || {};
+  const card = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Chequeo'), h('h2', {}, '5 preguntas'),
+    h('p', {class:'lead'}, 'Contestá con tus palabras, sin mirar el texto. Recién cuando escribas tu respuesta podés ver el criterio de corrección y compararte vos mismo.'));
+  const tally = h('div', {class:'small', style:'margin:6px 0 10px'});
+  const upd = () => { const v = Object.values(x.self); tally.textContent = 'Autoevaluación: ' + v.filter(z => z === 'si').length + ' bien · ' + v.filter(z => z === 'med').length + ' a medias · ' + v.filter(z => z === 'no').length + ' para repasar'; };
+  upd(); put(card, tally);
+  t.preguntas.forEach((qq, i) => {
+    const ta = h('textarea', { placeholder:'Tu respuesta…', value:x.ans[i] || '', 'aria-label':'Respuesta ' + (i+1) });
+    ta.addEventListener('input', () => { x.ans[i] = ta.value; scheduleSave(); });
+    const crit = h('div', {class:'out'});
+    const rate = h('div', {class:'row'});
+    const paint = () => { rate.replaceChildren(); [['si','Lo tenía'],['med','A medias'],['no','No lo tenía']].forEach(([k,l]) => rate.append(h('button', {class:'btn ' + (x.self[i] === k ? '' : 'sec'), onclick: () => { x.self[i] = k; scheduleSave(); paint(); upd(); }}, (x.self[i] === k ? '✓ ' : '') + l))); };
+    const show = () => { crit.classList.add('has'); crit.replaceChildren(h('b', {}, 'Criterio: '), qq.rub); paint(); };
+    if (x.shown[i] || x.self[i]) show();
+    const btn = h('button', {class:'btn', onclick: () => {
+      if (!(x.ans[i] || '').trim()) { crit.classList.add('has'); crit.textContent = 'Escribí primero tu respuesta; después te muestro el criterio.'; return; }
+      x.shown[i] = true; scheduleSave(); show();
+    }}, 'Ver criterio y compararme');
+    const aiOut = h('div', {class:'out' + (x.fb[i] ? ' has' : '')}); aiOut.textContent = x.fb[i] || '';
+    const ai = HAS_AI ? h('button', {class:'btn sec', onclick: async () => {
+      const a = (x.ans[i] || '').trim(); if (!a) { aiOut.textContent = 'Escribí primero tu respuesta.'; aiOut.classList.add('has'); return; }
+      const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nPregunta: ' + qq.q + '\nCriterio de corrección (no lo copies textual): ' + qq.rub + '\nRespuesta de Thiago: ' + a + '\nCorregí en máximo 5 líneas: qué acertó, qué falta o está mal y cómo mejorarla. No pongas puntaje.', aiOut, ai);
+      if (r) { x.fb[i] = r; scheduleSave(); }
+    }}, 'Corregir con Claude (opcional)') : null;
+    put(card, h('div', {class:'q'}, h('div', {class:'qn'}, 'Pregunta ' + (i+1)), h('p', {}, qq.q), h('div', {class:'field'}, ta), h('div', {class:'row'}, btn, ai), crit, rate, (ai || x.fb[i]) ? aiOut : null));
+  });
+  put(p, card, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('leer')}, '← Leer'), h('button', {class:'btn', onclick: () => goto('aplicar')}, 'Aplicar →')));
+}
+
+function buildAplicar(t, x, id){
+  const p = document.getElementById('p-aplicar');
+  x.app = x.app || {};
+  const colDef = h('div', {class:'col'}, h('h4', {}, t.posturas.def[0]), t.posturas.def[1].map(s => h('p', {}, '• ' + s)));
+  const colObj = h('div', {class:'col'}, h('h4', {}, t.posturas.obj[0]), t.posturas.obj[1].map(s => h('p', {}, '• ' + s)));
+  const solo = h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Practicá solo'), h('h2', {}, 'Aplicalo a La Pampa'),
+    h('p', {class:'lead'}, 'Respondé con tus palabras. No hay respuesta única: usá las dos posturas de arriba para contrastar.'));
+  (t.caso.preguntas || []).forEach((qq, i) => {
+    const ta = h('textarea', { placeholder:'Tu respuesta…', value:x.app[i] || '', 'aria-label':'Aplicación ' + (i+1) });
+    ta.addEventListener('input', () => { x.app[i] = ta.value; scheduleSave(); });
+    put(solo, h('div', {class:'q'}, h('div', {class:'qn'}, 'Pregunta ' + (i+1)), h('p', {}, qq), h('div', {class:'field'}, ta)));
+  });
+  const st = h('textarea', { placeholder:'Escribí tu defensa en 3 líneas, la mejor objeción que te harían y cómo la responderías.', value:x.steel || '', 'aria-label':'Ejercicio de debate' });
+  st.addEventListener('input', () => { x.steel = st.value; scheduleSave(); });
+  put(solo, h('div', {class:'q'}, h('div', {class:'qn'}, 'Ejercicio de debate'), h('p', {}, 'Elegí una de las dos posturas y defendela. Después ponete del lado contrario y escribí su mejor argumento, como lo diría alguien que de verdad lo cree.'), h('div', {class:'field'}, st)));
+  const cards = [h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cómo lo leerían otros'), h('h2', {}, 'Dos posturas'), h('p', {class:'lead'}, 'Cada una como la defenderían sus propios defensores. No hay una “correcta” acá.'),
+      h('div', {class:'two'}, colDef, colObj)), solo];
+  if (HAS_AI) {
+    const chat = h('div', {class:'chat'});
+    const renderChat = () => { chat.replaceChildren(); x.deb.forEach(m => chat.append(h('div', {class:'bub ' + (m.r === 'u' ? 'u' : 'a')}, h('span', {class:'who'}, m.r === 'u' ? 'Vos' : 'Claude'), m.t))); };
+    renderChat();
+    const side = h('select', { 'aria-label':'Qué postura defiende Claude', style:'font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)' },
+      h('option', {value:'def'}, 'Claude defiende al autor'), h('option', {value:'obj'}, 'Claude defiende a los críticos'));
+    side.value = x.side;
+    side.addEventListener('change', () => { x.side = side.value; scheduleSave(); });
+    const inp = h('textarea', { placeholder:'Tu argumento o tu respuesta', 'aria-label':'Tu mensaje' });
+    const out = h('div', {class:'out'});
+    const send = h('button', {class:'btn', onclick: async () => {
+      const v = inp.value.trim(); if (!v) return;
+      x.deb.push({r:'u', t:v}); inp.value = ''; renderChat(); scheduleSave();
+      const postura = side.value === 'def' ? t.posturas.def : t.posturas.obj;
+      const hist = x.deb.map(m => (m.r === 'u' ? 'Thiago: ' : 'Claude: ') + m.t).join('\n');
+      const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nEstamos practicando un debate. Claude defiende la postura: ' + postura[0] + ' ' + postura[1].join(' ') + '\nPresentala como la defenderían sus propios defensores, sin tomar partido personal. Respondé en máximo 6 líneas, con un argumento concreto y cerrá con una pregunta.\n\nConversación:\n' + hist, out, send);
+      if (r) { x.deb.push({r:'a', t:r}); out.classList.remove('has'); out.textContent = ''; renderChat(); scheduleSave(); }
+    }}, 'Enviar');
+    cards.push(h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Opcional · solo en claude.ai'), h('h2', {}, 'Debatí con Claude'),
+      h('div', {class:'row'}, side), chat, h('div', {class:'field'}, inp), h('div', {class:'row'}, send), out,
+      h('div', {class:'small'}, 'Claude solo usa el material de esta guía. Si te inventa algo, no lo uses.')));
+  }
+  put(p, cards, h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('chequeo')}, '← Chequeo'), h('button', {class:'btn', onclick: () => goto('resumen')}, 'Resumen →')));
+}
+
+function buildResumen(t, x, id){
+  const p = document.getElementById('p-resumen');
+  x.chk = x.chk || {};
+  const f = (k, label, ph) => areaCard(label, ph, () => x.sum[k], v => { x.sum[k] = v; }, 3);
+  const out = h('div', {class:'out' + (x.sumfb ? ' has' : '')}); out.textContent = x.sumfb || '';
+  const btn = HAS_AI ? h('button', {class:'btn sec', onclick: async () => {
+    if (!(x.sum.tesis || '').trim()) { out.textContent = 'Escribí al menos la tesis.'; out.classList.add('has'); return; }
+    const r = await ask(RULES + '\n\n' + ctxOf(id) + '\n\nResumen de 5 líneas de Thiago.\nTesis: ' + x.sum.tesis + '\nArgumento 1: ' + x.sum.a1 + '\nArgumento 2: ' + x.sum.a2 + '\nObjeción: ' + x.sum.obj + '\nHipótesis que tenía antes de leer: ' + (x.hyp || '(no escribió)') + '\nCorregí: ¿la tesis es la del autor?, ¿los argumentos son del autor?, ¿la objeción es la mejor de la otra postura? Máximo 6 líneas.', out, btn);
+    if (r) { x.sumfb = r; scheduleSave(); }
+  }}, 'Corregir con Claude (opcional)') : null;
+  const ref = h('div', {class:'out'});
+  const refBtn = h('button', {class:'btn', onclick: () => {
+    if (!(x.sum.tesis || '').trim()) { ref.classList.add('has'); ref.textContent = 'Escribí primero al menos la tesis.'; return; }
+    ref.classList.add('has');
+    ref.replaceChildren(h('b', {}, 'Ideas centrales del autor (para comparar):'), h('ol', {}, t.primer.ideas.map(s => h('li', {}, s))), h('b', {}, t.posturas.obj[0]), h('ul', {}, t.posturas.obj[1].map(s => h('li', {}, s))));
+  }}, 'Comparar con la guía');
+  const chks = [['own','Mi tesis es la del autor, no una opinión mía'],['args','Mis dos argumentos son del autor'],['objok','Mi objeción es la mejor de la otra postura'],['words','Lo escribí con mis palabras, sin copiar']];
+  const chkBox = h('div', {}, chks.map(([k,l]) => { const cb = h('input', {type:'checkbox'}); cb.checked = !!x.chk[k]; cb.addEventListener('change', () => { x.chk[k] = cb.checked; scheduleSave(); }); return h('label', {class:'chk'}, cb, l); }));
+  put(p,
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Cierre'), h('h2', {}, 'Resumen de 5 líneas'), h('p', {class:'lead'}, 'Tesis, dos argumentos y una objeción, con tus palabras.'),
+      x.hyp ? h('div', {class:'ejemplo'}, h('b', {}, 'Mi hipótesis inicial'), h('div', {}, x.hyp)) : null,
+      f('tesis', 'Tesis (1 línea)', 'Lo central que sostiene el autor.'),
+      f('a1', 'Argumento 1', 'Una razón que da el autor.'),
+      f('a2', 'Argumento 2', 'Otra razón que da el autor.'),
+      f('obj', 'Objeción', 'La mejor objeción que le harían (de “Cómo lo leerían otros”).'),
+      h('div', {class:'row'}, refBtn, btn), ref, out, h('h3', {}, 'Autoevaluación'), chkBox),
+    h('div', {class:'nav'}, h('button', {class:'btn sec', onclick: () => goto('aplicar')}, '← Aplicar'), h('a', {class:'btn', href:'#/'}, 'Volver a la biblioteca'))
+  );
+}
+
+/* ---------- navegación, temporizador, progreso ---------- */
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0');
+function showTime(){ const e = document.getElementById('tm'); if (e) e.textContent = fmt(Math.max(remaining,0)); }
+function stopTimer(){ clearInterval(tick); tick = null; const b = document.getElementById('tmgo'); if (b) b.textContent = 'Iniciar'; }
+function resetTimer(){ stopTimer(); remaining = PHASES.find(p => p.id === curPhase).min * 60; showTime(); }
+function toggleTimer(){
+  if (tick) { stopTimer(); return; }
+  if (remaining <= 0) resetTimer();
+  document.getElementById('tmgo').textContent = 'Pausar';
+  tick = setInterval(() => { remaining--; showTime(); if (remaining <= 0) stopTimer(); }, 1000);
+}
+function goto(id){
+  curPhase = id;
+  PHASES.forEach(p => { const pn = document.getElementById('p-' + p.id), b = document.getElementById('ph-' + p.id);
+    if (pn) pn.classList.toggle('on', p.id === id); if (b) b.classList.toggle('on', p.id === id); });
+  resetTimer();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function refreshProgress(){
+  if (!cur) return;
+  const t = BYID[cur], x = T(cur);
+  const dn = {
+    caso: !!(x.hyp || '').trim(),
+    leer: t.secciones.every(s => x.read[s.id]),
+    chequeo: t.preguntas.every((q,i) => (x.ans[i] || '').trim()),
+    aplicar: x.deb.length > 0,
+    resumen: !!(x.sum.tesis || '').trim()
+  };
+  PHASES.forEach(p => { const b = document.getElementById('ph-' + p.id); if (b) b.classList.toggle('done', !!dn[p.id]); });
+}
+function route(){
+  stopTimer();
+  const m = location.hash.match(/^#\/(\w+)/);
+  if (m && META[m[1]]) renderText(m[1]); else { cur = null; renderHome(); }
+}
+window.addEventListener('hashchange', route);
+route();
+initDb();
+
+(function(){
+  var MODES=[['', 'Auto'],['light','Claro'],['dark','Oscuro'],['bw','Papel B/N']];
+  var btn=document.createElement('button'); btn.className='themebtn'; btn.type='button';
+  function cur(){ var t=''; try{t=localStorage.getItem('lib-theme')||''}catch(e){} return t; }
+  function apply(t){
+    if(t) document.documentElement.setAttribute('data-theme',t); else document.documentElement.removeAttribute('data-theme');
+    try{ if(t) localStorage.setItem('lib-theme',t); else localStorage.removeItem('lib-theme'); }catch(e){}
+    var m=MODES.filter(function(x){return x[0]===t})[0]||MODES[0];
+    btn.textContent='Tema: '+m[1];
+  }
+  btn.addEventListener('click',function(){
+    var i=0; MODES.forEach(function(x,k){ if(x[0]===cur()) i=k; });
+    apply(MODES[(i+1)%MODES.length][0]);
+  });
+  document.body.appendChild(btn); apply(cur());
+})();
+</script>
+</body>
+</html>
