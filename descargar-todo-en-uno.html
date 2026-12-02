@@ -6,11 +6,11 @@
 <title>Compañero de lectura · Liberalismo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{var __t=localStorage.getItem('lib-theme');if(__t)document.documentElement.setAttribute('data-theme',__t)}catch(e){}</script>
+<script>try{var __t=localStorage.getItem('lib-theme');document.documentElement.setAttribute('data-theme',__t||'mar')}catch(e){}</script>
 <style>
 :root{
-  --bg:#f5f0e6; --card:#fffdf8; --ink:#2a2620; --muted:#6b6358; --line:#e1d8c4;
-  --accent:#8a3b1f; --accent-ink:#fff; --soft:#f0e8d7;
+  --bg:#f2f6fb; --card:#ffffff; --ink:#14202e; --muted:#5a6878; --line:#d6e0ec;
+  --accent:#1f5fa8; --accent-ink:#fff; --soft:#e8f0f9;
   --arg:#1d4f8a; --dat:#2f6b3a; --op:#8a5a00;
   --argbg:#e5eef9; --datbg:#e4f1e6; --opbg:#f8eed6;
   --serif:"Newsreader", Georgia, "Times New Roman", serif;
@@ -18,17 +18,22 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme]){
-    --bg:#1b1916; --card:#25221e; --ink:#ece6da; --muted:#a79f90; --line:#3a352d;
-    --accent:#e08a5f; --accent-ink:#1b1916; --soft:#2d2924;
+    --bg:#0e1621; --card:#162231; --ink:#e6edf5; --muted:#9fb0c3; --line:#26364a;
+    --accent:#6aa7ff; --accent-ink:#0e1621; --soft:#1c2b3d;
     --arg:#8dbbf0; --dat:#8fcf9b; --op:#e6b960;
-    --argbg:#1f2a38; --datbg:#1f2e23; --opbg:#352c18;
+    --argbg:#1b2a40; --datbg:#1c2e27; --opbg:#352c18;
   }
 }
 
-@media all{:root[data-theme="dark"]{--bg:#1b1916; --card:#25221e; --ink:#ece6da; --muted:#a79f90; --line:#3a352d;
-    --accent:#e08a5f; --accent-ink:#1b1916; --soft:#2d2924;
+@media all{:root[data-theme="dark"]{--bg:#0e1621; --card:#162231; --ink:#e6edf5; --muted:#9fb0c3; --line:#26364a;
+    --accent:#6aa7ff; --accent-ink:#0e1621; --soft:#1c2b3d;
     --arg:#8dbbf0; --dat:#8fcf9b; --op:#e6b960;
-    --argbg:#1f2a38; --datbg:#1f2e23; --opbg:#352c18;}}
+    --argbg:#1b2a40; --datbg:#1c2e27; --opbg:#352c18;}}
+
+:root[data-theme="mar"]{--bg:#f2f6fb;--card:#fff;--ink:#14202e;--muted:#5a6878;--line:#d6e0ec;--accent:#1f5fa8;--accent-ink:#fff;--soft:#e8f0f9}
+:root[data-theme="bosque"]{--bg:#f1f6f0;--card:#fff;--ink:#1a2a1e;--muted:#566858;--line:#d3e1d0;--accent:#2e6b3b;--accent-ink:#fff;--soft:#e5efe2}
+:root[data-theme="arena"]{--bg:#f5f0e6;--card:#fffdf8;--ink:#2a2620;--muted:#6b6358;--line:#e1d8c4;--accent:#8a3b1f;--accent-ink:#fff;--soft:#f0e8d7}
+:root[data-theme="light"]{--bg:#f2f6fb;--card:#fff;--ink:#14202e;--muted:#5a6878;--line:#d6e0ec;--accent:#1f5fa8;--accent-ink:#fff;--soft:#e8f0f9}
 /* Modo papel: blanco y negro para e-reader / modo lectura */
 :root[data-theme="bw"]{
   --bg:#fff; --card:#fff; --ink:#000; --muted:#222; --line:#000;
@@ -76,7 +81,7 @@ a{color:var(--accent)}
 .save{margin-left:auto;font-size:12px}
 .panel{display:none}
 .panel.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 14px;box-shadow:0 1px 2px rgba(20,40,70,.06),0 6px 18px rgba(20,40,70,.05)}
 .card h2{font-size:22px;margin:0 0 6px;font-weight:600}
 .card h3{font-size:18px;margin:14px 0 4px;font-weight:600}
 .lead{color:var(--muted);margin:0 0 10px}
@@ -1513,7 +1518,7 @@ function progressOf(id){
 
 /* ---------- HOME ---------- */
 function renderHome(){
-  const app = document.getElementById('app'); app.replaceChildren(); app.className = 'home';
+  const app = document.getElementById('app'); app.replaceChildren(); app.classList.add('home');
   const done = LIB.items.filter(m => progressOf(m.id) >= 0.99).length;
   put(app, h('header', {},
     h('div', {class:'eyebrow'}, 'Compañero de lectura · Liberalismo'),
@@ -1586,7 +1591,7 @@ const R = {}; // refs por panel
 
 function renderText(id){
   const t = BYID[id], m = META[id];
-  const app = document.getElementById('app'); app.replaceChildren(); app.className = '';
+  const app = document.getElementById('app'); app.replaceChildren(); app.classList.remove('home');
   if (!m) { location.hash = '#/'; return; }
   if (!t) { put(app, h('a', {class:'back', href:'#/'}, '← Biblioteca'), h('div', {class:'card'}, h('h2', {}, m.title), h('p', {}, 'Esta guía todavía no está hecha.'))); return; }
   cur = id; S.last = id;
@@ -1625,8 +1630,8 @@ function buildCaso(t, x){
       h('div', {class:'ejemplo'}, h('b', {}, pr.recuadro[0]), h('div', {}, pr.recuadro[1])),
       h('div', {class:'warn'}, 'Esto es lo que sostiene el autor, resumido a partir del texto. Otras corrientes lo discuten, y las vemos después de leer.')
     ),
-    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Paso 2'), h('h2', {}, 'Palabras que vas a necesitar'), h('p', {class:'lead'}, 'Tocá la que no conozcas.')),
-    t.glosario.map(g => h('details', {}, h('summary', {}, h('span', {class:'n'}, '·'), h('span', {class:'tt'}, g[0]), h('span', {class:'chev'}, '›')), h('div', {class:'body'}, h('p', {}, g[1])))),
+    h('div', {class:'card'}, h('div', {class:'eyebrow'}, 'Paso 2'), h('h2', {}, 'Palabras que vas a necesitar'), h('p', {class:'lead'}, 'Tocá la que no conozcas.'),
+      t.glosario.map(g => h('details', {}, h('summary', {}, h('span', {class:'n'}, '·'), h('span', {class:'tt'}, g[0]), h('span', {class:'chev'}, '›')), h('div', {class:'body'}, h('p', {}, g[1]))))),
     h('div', {class:'card'},
       h('div', {class:'eyebrow'}, 'Paso 3 · Caso de La Pampa'),
       h('h2', {}, ca.titulo), h('p', {class:'lead'}, ca.lead),
@@ -1813,7 +1818,7 @@ function buildResumen(t, x, id){
 function renderPampa(){
   cur = null;
   const app = document.getElementById('app'); app.replaceChildren();
-  const P = window.PAMPA; app.className = '';
+  const P = window.PAMPA; app.classList.remove('home');
   put(app, h('a', {class:'back', href: S.last && META[S.last] ? '#/' + S.last : '#/'}, '← Volver'),
     h('header', {}, h('div', {class:'eyebrow'}, 'Contexto'), h('h1', {}, 'Cómo funciona La Pampa'), h('div', {class:'meta'}, P.intro)));
   P.secciones.forEach(s => {
@@ -1859,9 +1864,9 @@ route();
 initDb();
 
 (function(){
-  var MODES=[['', 'Auto'],['light','Claro'],['dark','Oscuro'],['bw','Papel B/N']];
+  var MODES=[['mar', 'Mar'],['bosque','Bosque'],['arena','Arena'],['dark','Noche'],['bw','Papel B/N']];
   var btn=document.createElement('button'); btn.className='themebtn'; btn.type='button';
-  function cur(){ var t=''; try{t=localStorage.getItem('lib-theme')||''}catch(e){} return t; }
+  function cur(){ var t=''; try{t=localStorage.getItem('lib-theme')||''}catch(e){} return t||'mar'; }
   function apply(t){
     if(t) document.documentElement.setAttribute('data-theme',t); else document.documentElement.removeAttribute('data-theme');
     try{ if(t) localStorage.setItem('lib-theme',t); else localStorage.removeItem('lib-theme'); }catch(e){}
